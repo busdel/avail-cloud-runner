@@ -281,6 +281,7 @@ avail-omics advise  --out results
 | [docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) | Cohort cards, leakage controls, models, factorial designs, limitations |
 | [docs/WEBAPP.md](docs/WEBAPP.md) | Web app tour, privacy model, screenshots |
 | [docs/PACKAGE_INTERFACE.md](docs/PACKAGE_INTERFACE.md) | CLI, Python API, output contract, figure exports |
+| [container/README.md](container/README.md) | OCI image build, smoke test and test plan |
 
 ## Data & tools
 
