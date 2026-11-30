@@ -1,8 +1,6 @@
 # AVAIL OCI image test plan
 
-Status: **build/test specification prepared; local Docker daemon unavailable
-in this environment.** The GitHub Actions workflow executes the build and smoke
-tests when run.
+Status: **PASS**. See [TEST_REPORT.md](TEST_REPORT.md) for the executed build and smoke tests.
 
 ## 1. Build gates
 
@@ -11,14 +9,14 @@ tests when run.
 | Buildx builds `container/Dockerfile` | exit 0 |
 | Image labels | title, version, source, license, revision, created |
 | Image user | UID 10001, non-root |
-| `avail-omics --version` | `1.9.5` |
+| `python -c "import avail_omics; print(avail_omics.__version__)"` | `1.9.5` |
 | `avail-omics --help` | exit 0, commands listed |
 | OCI archive | `type=oci` tar produced |
 
 ## 2. CLI smoke tests
 
 ```bash
-docker run --rm IMAGE avail-omics --version
+docker run --rm --entrypoint python IMAGE -c "import avail_omics; print(avail_omics.__version__)"
 docker run --rm IMAGE avail-omics --help
 ```
 

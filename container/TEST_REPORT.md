@@ -1,0 +1,47 @@
+# OCI image test report
+
+Date: 2026-11-30
+Image: `avail-omics:1.9.5`
+Image ID: `sha256:9b40810056133f54645c1e8c42f1d53bbaaa462a603b11f1a348b95987924314`
+OCI archive: `avail-omics-1.9.5.oci.tar`
+OCI archive SHA-256: `4d200a227eedc55b0b1c5ff5fb847255aa29af23e94c123e6821dade7fb53fb0`
+OCI manifest: `sha256:ec2e5bfd6614318f6019fa4169d311280bcc253534a5f7b782f6adf0ee14df99`
+Size: 654 MB
+Docker: 29.1.3; Buildx: 0.39.1
+
+## Results
+
+| Check | Result |
+|---|---|
+| Build image | PASS |
+| OCI layout archive | PASS (`oci-layout`, `index.json`, blobs) |
+| Run as non-root | PASS (`uid=10001(avail)`) |
+| Import `avail_omics` | PASS, version **1.9.5** |
+| `avail-omics --help` | PASS |
+| Synthetic `run-generic` | PASS |
+| Output tables | PASS (`meta_benchmark_results.tsv`, `per_class_auc.tsv`, `loo_predictions.tsv`) |
+| Figure exports | PASS (`fig1`–`fig7` PDF/PNG/TIFF where estimable) |
+| Security | No secrets or patient data baked into image |
+
+## Known limitation
+
+The image installs the **core** package, not `[deep]`. PyTorch/TabNet/TabPFN/TabICL
+optional models are therefore not bundled; the generic pipeline falls back or
+skips them and reports this in the log. For the full deep zoo, build with:
+
+```dockerfile
+RUN python -m pip install --no-cache-dir "avail-omics[deep]==1.9.5"
+```
+
+This is documented rather than hidden. The web platform image is separate
+(`render/Dockerfile`) and is not this CLI image.
+
+## Reproduce
+
+```bash
+docker build -f container/Dockerfile -t avail-omics:1.9.5 .
+docker run --rm --entrypoint id avail-omics:1.9.5
+docker run --rm --entrypoint python avail-omics:1.9.5 -c 'import avail_omics; print(avail_omics.__version__)'
+docker run --rm -v "$PWD/testdata:/work/data:ro" -v "$PWD/out:/results" \
+  avail-omics:1.9.5 run-generic --data-root /work/data --out /results
+```
