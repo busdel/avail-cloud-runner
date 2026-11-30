@@ -49,3 +49,10 @@ possible.
 See [TEST_PLAN.md](TEST_PLAN.md). The GitHub workflow
 `.github/workflows/oci-image.yml` builds the OCI archive and runs the smoke
 test.
+
+## Deep image
+
+`container/Dockerfile.deep` contains PyTorch/TabNet/TabPFN/TabICL and is
+much larger (~3.3 GB OCI archive). See `container/DEEP_IMAGE.md` and
+`container/TEST_REPORT_DEEP.md`. TabPFN still needs `TABPFN_TOKEN` and a
+one-time license acceptance at runtime.
