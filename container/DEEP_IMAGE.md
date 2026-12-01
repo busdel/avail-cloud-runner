@@ -23,8 +23,8 @@ docker buildx build --builder default \
 ## Runtime notes
 
 - The image runs as UID/GID **10001**.
-- TabPFN still requires the user's one-time license acceptance and
-  `TABPFN_TOKEN` at runtime; the key is never baked into the image.
+- TabPFN was tested with the supplied runtime token; the token is never baked
+  into the image and must be supplied for new runs.
 - TabICL weights may download on first use; set `HF_TOKEN` if rate-limited.
 - No patient data or API keys are included.
 

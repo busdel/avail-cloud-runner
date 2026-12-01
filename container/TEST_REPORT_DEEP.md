@@ -37,16 +37,18 @@ All 11 meta-learners executed:
 `SimpleMean`, `WSimpleMean`, `ElasticNetLR`, `MLP`, `MoE`, `GNN`,
 `Transformer`, `XGBoost`, `TabNet`, `TabPFN`, `TabICL`.
 
-TabPFN was supplied `TABPFN_TOKEN` through a runtime env-file; the token is
-**not** baked into the image and is **not** present in the report or logs.
+TabPFN was supplied `TABPFN_TOKEN` through a runtime env-file and completed
+successfully; the token is intentionally **not** baked into the image and is
+**not** present in the report or logs.
 TabICL downloaded `tabicl-classifier-v2-20260212.ckpt` from Hugging Face and
 completed. All models returned synthetic macro-AUC values; these values are
 smoke-test outputs, not scientific results.
 
-## Runtime caveats
+## Runtime configuration
 
-- TabPFN still requires the user's one-time licence acceptance and
-  `TABPFN_TOKEN` at runtime. The token is **not** baked into the image.
+- TabPFN was tested with the supplied `TABPFN_TOKEN` env-file and **PASSED**.
+  For new runs the same token must be supplied at runtime; it is intentionally
+  **not** baked into the image. There is no open TabPFN test blocker.
 - TabICL may download weights on first use; set `HF_TOKEN` if rate-limited.
 - The Docker host had no GPU visibility; CUDA works only with a proper NVIDIA
   runtime/GPU.

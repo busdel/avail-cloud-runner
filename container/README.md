@@ -54,5 +54,5 @@ test.
 
 `container/Dockerfile.deep` contains PyTorch/TabNet/TabPFN/TabICL and is
 much larger (~3.3 GB OCI archive). See `container/DEEP_IMAGE.md` and
-`container/TEST_REPORT_DEEP.md`. TabPFN still needs `TABPFN_TOKEN` and a
-one-time license acceptance at runtime.
+`container/TEST_REPORT_DEEP.md`. TabPFN was tested with the supplied runtime
+token; the token is not baked into the image and must be supplied for new runs.
