@@ -23,7 +23,9 @@ Archive size: 3.3 GB
 | `pytorch_tabnet` import | PASS |
 | `avail-omics --help` | PASS |
 | Non-root UID | PASS, 10001 |
-| End-to-end synthetic `run-generic` | PASS, 30 samples, 30 LOO folds, all 11 meta-learners |
+| End-to-end synthetic `run-generic` | **PASS**, 30 samples, 30 LOO folds, all 11 meta-learners |
+| TabPFN with runtime token | **PASS**; weights downloaded; no licence error |
+| TabICL with downloaded checkpoint | **PASS** |
 | Output tables | PASS |
 | Figure exports | PASS, 6 of 7 figures; `fig6` skipped because the synthetic biomarker table was empty |
 | Secrets/patient data | none baked into image |
@@ -35,16 +37,16 @@ All 11 meta-learners executed:
 `SimpleMean`, `WSimpleMean`, `ElasticNetLR`, `MLP`, `MoE`, `GNN`,
 `Transformer`, `XGBoost`, `TabNet`, `TabPFN`, `TabICL`.
 
-TabICL downloaded its checkpoint from Hugging Face during the test and completed.
-TabPFN hit `TabPFNLicenseError` because the one-time licence acceptance/token
-was not supplied in the container; the pipeline logged the warning and fell
-back for that model. TabPFN is therefore **present and importable but not
-independently validated end-to-end** in this run.
+TabPFN was supplied `TABPFN_TOKEN` through a runtime env-file; the token is
+**not** baked into the image and is **not** present in the report or logs.
+TabICL downloaded `tabicl-classifier-v2-20260212.ckpt` from Hugging Face and
+completed. All models returned synthetic macro-AUC values; these values are
+smoke-test outputs, not scientific results.
 
 ## Runtime caveats
 
-- TabPFN requires the user's one-time licence acceptance and `TABPFN_TOKEN`
-  at runtime. The token is **not** baked into the image.
+- TabPFN still requires the user's one-time licence acceptance and
+  `TABPFN_TOKEN` at runtime. The token is **not** baked into the image.
 - TabICL may download weights on first use; set `HF_TOKEN` if rate-limited.
 - The Docker host had no GPU visibility; CUDA works only with a proper NVIDIA
   runtime/GPU.
