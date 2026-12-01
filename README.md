@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="logo.png" width="140" alt="AVAIL-AI logo">
-</p>
-
 <h1 align="center">AVAIL-AI</h1>
 <p align="center"><b>Availability-Aware Multi-Omics Integration &amp; Learning</b><br>
 Every subject with at least one modality contributes to the model &mdash; no complete-case discard; all-missing subjects are explicitly reported.</p>
