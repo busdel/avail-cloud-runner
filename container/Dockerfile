@@ -19,6 +19,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MPLBACKEND=Agg \
     AVAIL_OFFLINE=0
 
+RUN apt-get update \
+ && apt-get -y dist-upgrade \
+ && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --system --gid 10001 avail \
  && useradd --system --uid 10001 --gid avail --create-home --home-dir /home/avail avail
 

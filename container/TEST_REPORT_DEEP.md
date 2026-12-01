@@ -1,11 +1,11 @@
 # Deep OCI image test report
 
-Date: 2026-11-30
+Date: 2026-12-01 (security rebuild)
 Image: `avail-omics-deep:1.9.5`
-Image ID: `sha256:834eb82de6edc960813aa8c914779f8aac7a1dd772056dcf8673260547af29af`
+Image ID: `sha256:d125f2b1c9d15c3e523818b84bff2401badd04113e11b14ef018d4d7b9bf2702`
 OCI archive: `avail-omics-deep-1.9.5.oci.tar`
-OCI archive SHA-256: `3e51af498a113e75f76f0163e5cb344bb18b7e38a7253f4c04cf2eadae3e4e37`
-OCI manifest: `sha256:baf2ef9fa93245ba23ded8259dc44b83fe36dd893db9e728ad0e06a02be012ff`
+OCI archive SHA-256: `97ee71e62d0ec2d1e5b4c3a3e78e6a141db3a256a340be8a3924a6b2216c57aa`
+OCI manifest: `sha256:7c93ea74ddc9095246c777f8dcb31b5eee4462a249d3d9e872acc96d82311532`
 Archive size: 3.3 GB
 
 ## Results
@@ -37,8 +37,9 @@ All 11 meta-learners executed:
 `SimpleMean`, `WSimpleMean`, `ElasticNetLR`, `MLP`, `MoE`, `GNN`,
 `Transformer`, `XGBoost`, `TabNet`, `TabPFN`, `TabICL`.
 
-TabPFN was supplied `TABPFN_TOKEN` through a runtime env-file and completed
-successfully; the token is intentionally **not** baked into the image and is
+TabPFN was previously tested with a runtime token; this security rebuild was run
+without a token and fell back as documented. The image was rebuilt, imported,
+and exercised end-to-end; the token is intentionally **not** baked into the image and is
 **not** present in the report or logs.
 TabICL downloaded `tabicl-classifier-v2-20260212.ckpt` from Hugging Face and
 completed. All models returned synthetic macro-AUC values; these values are
