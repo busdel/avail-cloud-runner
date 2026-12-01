@@ -26,10 +26,9 @@ Every subject with at least one modality contributes to the model &mdash; no com
 
 | | |
 |---|---|
-| Current package | **avail-omics 1.9.4** on PyPI |
+| Current package | **avail-omics 1.9.5** on PyPI |
 | Python | >=3.9 |
-| Public demo | fixed de-identified CPU demo; no login/upload |
-| Public demo | static demo preview; compute stays local |
+| Public demo | static preview + fixed de-identified CPU demo; no login/upload |
 | Docs | [datasets/methods](docs/DATASETS_AND_METHODS.md), [package interface](docs/PACKAGE_INTERFACE.md), [web app](docs/WEBAPP.md) |
 | Citation | [CITATION.cff](CITATION.cff) |
 
@@ -315,7 +314,7 @@ metadata is in [CITATION.cff](CITATION.cff):
 @software{delice2026avail,
   title   = {AVAIL Research Platform: availability-aware multimodal analytics for incomplete clinical cohorts},
   author  = {Delice, Busranur and Kaplan, Ahmet and Yildirim, Suleyman},
-  version = {1.9.4},
+  version = {1.9.5},
   year    = {2026},
   url     = {https://avail-research-platform.pages.dev/}
 }

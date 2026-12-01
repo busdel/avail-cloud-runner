@@ -46,9 +46,10 @@ possible.
   public web endpoint.
 
 ## Verification
-See [TEST_PLAN.md](TEST_PLAN.md). The GitHub workflow
-`.github/workflows/oci-image.yml` builds the OCI archive and runs the smoke
-test.
+See [TEST_PLAN.md](TEST_PLAN.md). The local workflow template
+`.github/workflows/oci-image.yml` is included in the package but is not yet
+enabled on GitHub for this release (the push token lacks `workflow` scope);
+build with the commands above or run the included smoke test.
 
 ## Deep image
 
