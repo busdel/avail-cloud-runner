@@ -77,7 +77,7 @@ missingness handled as data instead of discarded or fabricated.
   bundle can also act as a worker (`python run_me.py --serve`) so the web page
   dispatches jobs straight to your machine, no pip install needed.
 
-## Current evidence snapshot (11-model, 2026-11)
+## Current evidence snapshot (11-model, 2026-12)
 
 These are the current reference results, not universal performance claims.
 See [docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) for definitions.
@@ -87,6 +87,7 @@ See [docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) for definitions
 | MetaCardis paired ΔAUC | −0.003 [−0.009, 0.002] | no difference |
 | AVAIL application paired ΔAUC | +0.014 [−0.107, 0.122] | inconclusive |
 | AVAIL HC vs PDD | 0.850 all / 0.795 complete | dedicated binary contrast |
+| HMP2 / IBD 3-class | 0.633 all / 0.557 complete | external method-validation cohort |
 | ds004392 3-class | 0.386 | imaging-only failure audit |
 | ds004392 binary PDD vs rest | 0.850–0.900, exploratory | 5 PDD cases; not validation |
 
@@ -99,8 +100,8 @@ and reproducible evaluation protocol are the contribution.
 - ds004392 has only five PDD cases; binary PDD results are exploratory.
 - ds004856 has zero positive complete cases; it is a coverage audit only.
 - The AVAIL cohort is an application/regression check, not external validation.
-- Factorial-grid evidence is reported for the active cohorts; archived
-  cross-disease analyses are not part of the current scope.
+- Factorial-grid evidence is reported for the active cohorts; ds005892 is
+  archived and is not part of the current scope.
 
 ## Validation suite and coverage audit
 
@@ -178,6 +179,24 @@ mydata/
 Outputs: `meta_benchmark_results.tsv`, `per_class_auc.tsv`, `loo_predictions.tsv`,
 `biomarkers_top20_per_modality.tsv`, `diff_abundance_*.tsv`, publication figures,
 and the AI advisor report (with PubMed literature).
+
+## OCI images and security posture
+
+Prebuilt OCI archives are published with the
+[v1.9.5 release](https://github.com/busdel/avail-cloud-runner/releases/tag/v1.9.5):
+
+- **Core**: `avail-omics-1.9.5.oci.tar`
+- **Deep**: `avail-omics-deep-1.9.5.oci.tar` (split into three release parts)
+- **Hardened optional**: trixie-based core/deep variants with **0 Critical**;
+  53/54 High base-image findings remain and are documented.
+
+The main images are **research-grade**, non-root, CLI-only artifacts. They are
+not hardened internet-facing services and do not contain patient data or API
+keys. Python dependencies have no known vulnerabilities in the audit. High
+findings are Debian base-image packages, mostly without a fixed version; no
+Trivy ignore file is used. The internal audit and external pentest scope are
+included in the release/package documentation; an independent test has not
+yet been performed. See [container/README.md](container/README.md).
 
 ## Library interface
 
