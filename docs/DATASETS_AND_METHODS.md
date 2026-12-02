@@ -10,6 +10,7 @@ data are redistributed.
 | Cohort | n | Purpose |
 |---|---:|---|
 | **MetaCardis** | 1087 (complete-case 536) | reproduction and natural informative missingness |
+| **HMP2 / IBD** | 131 (complete-block 82) | external method-validation cohort |
 | **AVAIL cohort** | 150 (147 with >=1 modality) | end-to-end software use; no new biology |
 | **OpenNeuro ds004392** | 53 with imaging | imaging-only transfer / failure audit |
 | **OpenNeuro ds004856** | 295 labelled (complete-case 60) | complete-case bias only; no performance claim |
@@ -21,6 +22,13 @@ data are redistributed.
 - The complete-case arm is a separately trained model on the complete subjects.
 - Source/access: MetaCardis consortium data; access conditions apply. The
   repository does not redistribute raw subject data.
+
+### HMP2 / IBD
+- Role: external method-validation cohort; 3-class CD/UC/nonIBD.
+- `n=131`; complete-block `n=82`; three modality blocks.
+- The all-available and separately trained complete-block arms are kept
+  distinct. This is not a new biological claim.
+- Source/access: HMP2/IBD Multi'omics Database; derived aggregate tables only.
 
 ### OpenNeuro ds004392
 - Role: imaging-only failure audit; not a performance-validation cohort.
@@ -132,7 +140,7 @@ the reference protocol also reports the n=147 sensitivity.
   population-inference claims.
 
 ## 3. Reproducibility
-- Package: `avail-omics` (PyPI 1.9.4).
+- Package: `avail-omics` (PyPI 1.9.5).
 - Commands: `avail-omics run-generic`, `avail-omics figures`,
   `avail-omics compare`, `avail-omics report`.
 - Source result folders are named in the tables. Random seed defaults are 42;
@@ -146,5 +154,6 @@ the reference protocol also reports the n=147 sensitivity.
   claim.
 - AVAIL cohort results are an application/regression check, not external
   validation.
+- HMP2/IBD is a method-validation cohort, not a new biological claim.
 - Factor effects are cohort-specific and should not be read as universal
   architecture recommendations.

@@ -57,3 +57,11 @@ build with the commands above or run the included smoke test.
 much larger (~3.3 GB OCI archive). See `container/DEEP_IMAGE.md` and
 `container/TEST_REPORT_DEEP.md`. TabPFN was tested with the supplied runtime
 token; the token is not baked into the image and must be supplied for new runs.
+
+## Hardened optional images
+
+`Dockerfile.core.trixie` and `Dockerfile.deep.hardened` build the optional
+Debian trixie variants. They have 0 Critical findings but still have High
+base-image findings. See `TEST_REPORT_HARDENED.md`,
+`TEST_REPORT_DEEP_HARDENED.md` and `HARDENED_TRIVY_SUMMARY.md`. These are
+separate optional artifacts, not the main release images.
