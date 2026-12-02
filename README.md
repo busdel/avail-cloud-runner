@@ -188,7 +188,8 @@ Prebuilt OCI archives are published with the
 - **Core**: `avail-omics-1.9.5.oci.tar`
 - **Deep**: `avail-omics-deep-1.9.5.oci.tar` (split into three release parts)
 - **Hardened optional**: trixie-based core/deep variants with **0 Critical**;
-  53/54 High base-image findings remain and are documented.
+  53/54 High base-image findings remain and are documented. These are in the
+  separate hardened delivery package, not in the main release assets.
 
 The main images are **research-grade**, non-root, CLI-only artifacts. They are
 not hardened internet-facing services and do not contain patient data or API
