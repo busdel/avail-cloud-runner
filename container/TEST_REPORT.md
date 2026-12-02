@@ -6,7 +6,7 @@ Image ID: `sha256:642751c2f9f580d4de0e250537ce80e519e9deb1bd5eabfd2589dc865d9103
 OCI archive: `avail-omics-1.9.5.oci.tar`
 OCI archive SHA-256: `15a6f4f624fa0a236ace9f14826d452f95e313f9b146fa657019ef31c3d3a5cd`
 OCI manifest: `sha256:2e15bf6e7c142bd56ad79b2316b39d3880e472c44a3d1357f812636bca88df29`
-Size: 656 MB
+Size: 656 MiB (686,934,016 bytes)
 Docker: 29.1.3; Buildx: 0.39.1
 
 ## Results
