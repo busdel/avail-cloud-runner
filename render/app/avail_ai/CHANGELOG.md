@@ -1,3 +1,7 @@
+## 1.10.0
+- Deterministic fusion advisor (`fusion-advise` / `fusion-run`), optional
+  `advisor-agent` extra, and package version aligned with PyPI 1.10.0.
+
 ## 1.0.18
 - Worker: CORS support (`--allow-origin`, default `*`) and OPTIONS preflight, enabling direct browser-to-worker dataset upload from the AVAIL "Bring your own GPU" page without routing data through a hosted server.
 

@@ -23,10 +23,12 @@ from . import figures
 from .networks import NETWORK_FAMILIES, abbrev_network, abbrev_brain_label
 from .llm import LLMClient, PROVIDERS
 from .advisor import Advisor
+from .fusion_advisor import diagnose, recommend, run_fusion
 
-__version__ = "1.0.18"
+__version__ = "1.10.0"
 __all__ = [
     "run_pipeline", "figures", "LLMClient", "Advisor", "PROVIDERS",
+    "diagnose", "recommend", "run_fusion",
     "NETWORK_FAMILIES", "abbrev_network", "abbrev_brain_label",
     "load_labels", "load_confounders", "load_modalities", "load_named_features",
     "CLRTransformer", "NetworkFeatureExtractor", "ANOVAFDRSelector",

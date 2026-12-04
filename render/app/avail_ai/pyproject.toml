@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "avail-omics"
-version = "1.0.18"
+version = "1.10.0"
 description = "AVAIL-omics: availability-aware multimodal integration for clinical cohorts with missing modalities."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -47,6 +47,8 @@ imaging = [
     "nilearn>=0.10",
     "nibabel>=5.0",
 ]
+# Optional agent layer for the deterministic fusion advisor.
+advisor-agent = ["langchain>=0.3", "langgraph>=0.2"]
 # Optional TimesFM representation layer for the imaging adapter.
 timesfm = ["timesfm"]
 # Optional PyRadiomics block (Python <=3.12 recommended for the build).

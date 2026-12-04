@@ -14,25 +14,36 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-BLUE, ORANGE, GREEN, VERM, SKY = "#0072B2", "#E69F00", "#009E73", "#D55E00", "#56B4E9"
-GRID, EDGE, MUTED = "#E6ECF2", "#C9D3DE", "#7D8B9A"
+# P1-style shared palette: muted clinical tones, redundant with labels.
+BLUE, ORANGE, GREEN, VERM, SKY = "#3D6F9E", "#E2A33D", "#1F7A6D", "#C74B4A", "#5BA99B"
+GRID, EDGE, MUTED = "#E9EEF2", "#C9D3DE", "#5C6670"
+INK = "#263238"
 
 plt.rcParams.update({
     "figure.facecolor": "white", "axes.facecolor": "white",
-    "font.size": 12, "axes.titlesize": 15, "axes.titleweight": "bold",
-    "axes.labelsize": 12, "axes.edgecolor": EDGE,
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
+    "font.size": 9.5, "axes.titlesize": 11.5, "axes.titleweight": "bold",
+    "axes.titlelocation": "left", "axes.titlepad": 8,
+    "axes.labelsize": 9.0, "axes.edgecolor": EDGE,
     "axes.spines.top": False, "axes.spines.right": False,
-    "xtick.labelsize": 11, "ytick.labelsize": 11.5,
-    "axes.unicode_minus": False,
+    "xtick.labelsize": 8.3, "ytick.labelsize": 8.5,
+    "axes.unicode_minus": False, "pdf.fonttype": 42, "ps.fonttype": 42,
+    "lines.linewidth": 1.25, "lines.markersize": 5,
+    "legend.frameon": False,
 })
 
 
 def _save(fig, out_dir, name, source=None):
-    # provenance is carried by the UI captions and the downloadable tables
-    fig.savefig(Path(out_dir) / f"{name}.png", dpi=200,
-                bbox_inches="tight", facecolor="white")
+    # P1-style publication exports: vector PDF + high-resolution PNG/TIFF.
+    out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out / f"{name}.pdf", bbox_inches="tight", facecolor="white")
+    fig.savefig(out / f"{name}.png", dpi=600, bbox_inches="tight",
+                facecolor="white")
+    fig.savefig(out / f"{name}.tiff", dpi=600, bbox_inches="tight",
+                facecolor="white", pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
-    print(f"  + {name}.png", flush=True)
+    print(f"  + {name} (pdf/png/tiff)", flush=True)
 
 
 def _lolli(ax, labels, values, colors, labels_right=True, fmt="{:.3f}"):

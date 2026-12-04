@@ -109,7 +109,7 @@ WantedBy=default.target
 
 The public `/byo` page sends the data ZIP **directly from the browser to
 your worker**; the hosted server never receives it. This needs worker
-v1.0.18+ (CORS):
+v1.10.0+ (CORS):
 
 ```bash
 pip install -U avail-omics

@@ -23,7 +23,10 @@ warnings.filterwarnings("ignore")
 def _shap_top(mod_name, X, y, names, patients, K, top_k=20):
     from sklearn.model_selection import StratifiedKFold
     from xgboost import XGBClassifier
-    import shap
+    try:
+        import shap
+    except ImportError:
+        shap = None
 
     if K == 2:
         clf = XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.05,
@@ -36,21 +39,23 @@ def _shap_top(mod_name, X, y, names, patients, K, top_k=20):
     try:
         skf = StratifiedKFold(n_splits=min(5, max(2, len(y) // 10)), shuffle=True,
                               random_state=0)
-        shaps = np.zeros(X.shape[1])
-        for tr, te in skf.split(X, y):
-            clf.fit(X[tr], y[tr])
-            ex = shap.TreeExplainer(clf)
-            shaps += np.abs(ex.shap_values(X[te])).mean(axis=(0, 2)) \
-                if K > 2 else np.abs(ex.shap_values(X[te])).mean(axis=0)
-        imp = shaps / max(1, skf.get_n_splits())
+        if shap is not None:
+            shaps = np.zeros(X.shape[1])
+            for tr, te in skf.split(X, y):
+                clf.fit(X[tr], y[tr])
+                ex = shap.TreeExplainer(clf)
+                shaps += np.abs(ex.shap_values(X[te])).mean(axis=(0, 2)) \
+                    if K > 2 else np.abs(ex.shap_values(X[te])).mean(axis=0)
+            imp = shaps / max(1, skf.get_n_splits())
+        else:
+            imps = np.zeros(X.shape[1])
+            for tr, _ in skf.split(X, y):
+                clf.fit(X[tr], y[tr])
+                imps += np.asarray(clf.feature_importances_, dtype=float)
+            imp = imps / max(1, skf.get_n_splits())
     except Exception:
         clf.fit(X, y)
-        try:
-            ex = shap.TreeExplainer(clf)
-            vals = ex.shap_values(X)
-            imp = np.abs(vals).mean(axis=(0, 2)) if K > 2 else np.abs(vals).mean(axis=0)
-        except Exception:
-            imp = np.abs(np.asarray(clf.feature_importances_))
+        imp = np.abs(np.asarray(clf.feature_importances_))
     idx = np.argsort(imp)[::-1][:top_k]
     rows = []
     for i in idx:

@@ -33,11 +33,11 @@ mpl.rcParams.update({
 })
 sns.set_style("white")
 
-CPAL = ['#2E5A87', '#5B9279', '#C77D9D', '#B0A7C9', '#3D2E5F',
-        '#4393C3', '#4DAC26', '#D6604D', '#8C6D31', '#666666', '#762A83']
-POS_C = '#B4525C'
-NEG_C = '#2E5A87'
-GOLD = '#E6AB02'
+CPAL = ['#3D6F9E', '#E2A33D', '#1F7A6D', '#C74B4A', '#5BA99B',
+        '#6E88A6', '#C77F1E', '#97A1AC', '#263238', '#5C6670', '#762A83']
+POS_C = '#C74B4A'
+NEG_C = '#3D6F9E'
+GOLD = '#C77F1E'
 
 
 def _panel(ax, letter):

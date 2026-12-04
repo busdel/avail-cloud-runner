@@ -125,7 +125,7 @@ WantedBy=default.target
 
 The web app exposes a public `/byo` page that sends the data ZIP
 **directly from the browser to your worker**; the hosted server never
-receives it. This needs CORS support in the worker (v1.0.18+):
+receives it. This needs CORS support in the worker (v1.10.0+):
 
 ```bash
 pip install -U avail-omics

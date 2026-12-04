@@ -14,6 +14,9 @@
 - **Documentation / Tutorial**: generic AVAIL layout, run-it-yourself path,
   Docker, and Colab instructions.
 - **Dr. AVAIL / Imageomics**: research-only assistant and imaging context.
+- **Fusion advisor**: deterministic `fusion-advise` / `fusion-run` commands
+  for choosing between equal-weight SimpleMean and reliability-weighted
+  availability fusion. The public demo does not execute them.
 - **Download / About / References**: package, data-protection statement, and
   citations.
 

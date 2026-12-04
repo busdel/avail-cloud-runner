@@ -388,8 +388,9 @@ pip install "avail-omics[deep]"   # + neural &amp; foundation meta-learners
 avail-omics run-generic --data-root my_data --out results
 avail-omics robustness  --data-root my_data --out results  # leak-free permutation
 avail-omics sensitivity --data-root my_data --out results  # modality ablation
+avail-omics fusion-advise --base base.tsv --labels labels.tsv --out advisor
 avail-omics figures     --out results</pre>
-<p style="color:var(--muted);font-size:.85rem;margin-bottom:0">PyPI v1.0.18 · MIT license · Python 3.10-3.12 ·
+<p style="color:var(--muted);font-size:.85rem;margin-bottom:0">PyPI v1.10.0 · MIT license · Python 3.9-3.12 ·
 <a href="https://pypi.org/project/avail-omics/" target="_blank" style="color:var(--blue)">pypi.org/project/avail-omics</a> ·
 input layout identical to this platform (metadata.tsv + features/*.tsv) ·
 <a href="/docs/byo" style="color:var(--blue)">bring your own GPU server →</a></p>

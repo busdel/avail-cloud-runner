@@ -140,9 +140,9 @@ the reference protocol also reports the n=147 sensitivity.
   population-inference claims.
 
 ## 3. Reproducibility
-- Package: `avail-omics` (PyPI 1.9.5).
+- Package: `avail-omics` (PyPI 1.10.0).
 - Commands: `avail-omics run-generic`, `avail-omics figures`,
-  `avail-omics compare`, `avail-omics report`.
+  `avail-omics compare`, `avail-omics report`, `avail-omics fusion-advise`.
 - Source result folders are named in the tables. Random seed defaults are 42;
   RF = 300 trees; LOO and fold counts are reported beside each analysis.
 - All figures are generated from checked-in source tables and deterministic

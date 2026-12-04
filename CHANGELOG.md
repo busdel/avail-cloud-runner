@@ -1,3 +1,12 @@
+## 1.10.0
+- Deterministic fusion advisor: `avail-omics fusion-advise` recommends
+  SimpleMean or Reliability-Weighted Availability Fusion (RWAF) from
+  held-out base predictions.
+- `avail-omics fusion-run` applies the selected rule with weights normalised
+  over available modalities only; no zero-filled vector enters the denominator.
+- Optional `[advisor-agent]` extra adds a LangGraph explanation layer; the
+  deterministic advisor never requires an LLM.
+
 ## 1.9.5
 - Package metadata lists all three authors and co-maintainers.
 - Figure-output styling and documentation updates.

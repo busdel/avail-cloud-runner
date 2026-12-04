@@ -140,7 +140,7 @@ Use de-identified/derived features; you control the receiving machine and its lo
       });
     }catch(e){
       return fail('Network/CORS error. Check the worker URL, its HTTPS tunnel, and that '+
-                  'the worker is v1.0.18+ (CORS). Update with: pip install -U avail-omics');
+                  'the worker is v1.10.0+ (CORS). Update with: pip install -U avail-omics');
     }
     var txt=await r.text();
     if(!r.ok){return fail('Worker error ('+r.status+'): '+txt.slice(0,400));}

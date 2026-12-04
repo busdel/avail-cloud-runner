@@ -41,6 +41,61 @@ def _cmd_advise(args):
     return 0
 
 
+def _cmd_fusion_advise(args):
+    from .fusion_advisor.diagnostics import diagnose_from_tables
+    from .fusion_advisor.recommend import recommend
+    from .fusion_advisor.report import write_json, write_html
+    from pathlib import Path
+
+    diag = diagnose_from_tables(args.base, args.labels)
+    rec = recommend(diag, tau=args.tau)
+    out = Path(args.out)
+    write_json(diag, rec, out)
+    write_html(diag, rec, out)
+    print(f"strategy={rec.strategy} dispersion={rec.dispersion:.3f} "
+          f"confidence={rec.confidence}")
+    print(f"saved: {out}")
+    return 0
+
+
+def _cmd_fusion_run(args):
+    from .fusion_advisor.diagnostics import diagnose_from_tables, load_base_tables
+    from .fusion_advisor.recommend import recommend
+    from .fusion_advisor.fusion import run_fusion
+    from pathlib import Path
+    import pandas as pd
+
+    diag = diagnose_from_tables(args.base, args.labels)
+    rec = recommend(diag, tau=args.tau)
+    strategy = rec.strategy if args.strategy == "auto" else args.strategy
+    if strategy not in {"simple_mean", "rwaf"}:
+        raise SystemExit(f"strategy must be auto, simple_mean or rwaf; got {strategy}")
+    ids, mods, P, A, y = load_base_tables(args.base, args.labels)
+    reliability = [x.reliability for x in diag.per_modality]
+    pred = run_fusion(P, A, reliability, strategy, beta=args.beta,
+                      epsilon=args.epsilon)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for i, pid in enumerate(ids):
+        row = {"patient": pid, "predicted_class": int(pred[i].argmax())}
+        for k, val in enumerate(pred[i]):
+            row[f"p_{k}"] = float(val)
+        rows.append(row)
+    pd.DataFrame(rows).to_csv(out / "predictions.tsv", sep="\t", index=False)
+    summary = {
+        "strategy": strategy,
+        "recommended": rec.to_dict(),
+        "beta": args.beta,
+        "epsilon": args.epsilon,
+        "n": len(ids),
+    }
+    (out / "fusion_summary.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8")
+    print(f"strategy={strategy} saved: {out}")
+    return 0
+
+
 def _cmd_hyper(args):
     from .advisor import Advisor
     llm = LLMClient(api_key=args.api_key, provider=args.provider,
@@ -108,6 +163,28 @@ def _cmd_radiomics(args):
     return 0
 
 
+def _cmd_compare(args):
+    from .compare import compare_results
+    entries = []
+    for item in args.entry:
+        if "=" in item:
+            label, path = item.split("=", 1)
+        else:
+            label, path = Path(item).name, item
+        complete = None
+        if "::" in path:
+            path, complete = path.split("::", 1)
+        entry = {"label": label, "results": path}
+        if complete:
+            entry["complete_results"] = complete
+        entries.append(entry)
+    df = compare_results(entries, args.out, exclude_gnn=not args.include_gnn)
+    print(df[["cohort", "n_all", "n_complete", "mean_all", "mean_complete"]]
+          .round(3).to_string(index=False))
+    print(f"Done. Comparison written to {args.out}")
+    return 0
+
+
 def _cmd_sensitivity(args):
     from .robustness import sensitivity_subsets
     sensitivity_subsets(args.data_root, args.out,
@@ -146,6 +223,95 @@ def _cmd_status(args):
         print(f'API key: configured ({len(key)} chars)')
     else:
         print('API key: NOT configured. Run: avail set-key')
+    return 0
+
+
+def _cmd_report(args):
+    from .advisor_report import run as report_run
+    return report_run(args.out, args.context)
+
+
+def _cmd_chat(args):
+    from .chat import run as chat_run
+    return chat_run(args.out, args.question)
+
+
+def _cmd_export_r(args):
+    from .export import export_r
+    export_r(args.out, data_root=args.data_root, dest=args.dest,
+             taxonomy=args.taxonomy)
+    return 0
+
+
+def _cmd_plot(args):
+    from . import viz
+    import sys as _sys
+    out = Path(args.out)
+    dest = Path(args.out_dir) if args.out_dir else out / 'viz'
+    kinds = [k.strip().lower() for k in args.type.split(',') if k.strip()]
+    for kind in kinds:
+        try:
+            if kind == 'network':
+                viz.plot_network(out, data_root=args.data_root,
+                                 out_path=dest / 'network',
+                                 top_n=args.top_n, threshold=args.threshold,
+                                 largest_component=args.largest_component,
+                                 method=args.method)
+            elif kind in ('roc', 'calibration', 'roc_calibration'):
+                viz.plot_roc_calibration(out, out_path=dest / 'roc_calibration',
+                                         model=args.model)
+            elif kind in ('availability', 'coverage'):
+                if not args.data_root:
+                    print('[viz] availability needs --data-root; skipped')
+                    continue
+                viz.plot_availability(args.data_root, out_path=dest / 'availability')
+            elif kind == 'umap':
+                if not args.data_root:
+                    print('[viz] umap needs --data-root; skipped')
+                    continue
+                viz.plot_umap(args.data_root, out_path=dest / 'umap',
+                              group_col=args.group_col, modality=args.modality)
+            elif kind == 'volcano':
+                viz.plot_volcano(out, out_path=dest / 'volcano',
+                                 comparison=args.comparison,
+                                 modality=args.modality,
+                                 q_thresh=args.q_thresh,
+                                 fc_thresh=args.fc_thresh)
+            elif kind == 'forest':
+                viz.plot_forest(out, out_path=dest / 'forest', table=args.table)
+            elif kind in ('module_panels', 'modules_panels'):
+                if not args.data_root:
+                    print('[viz] module_panels needs --data-root; skipped')
+                    continue
+                viz.plot_module_panels(
+                    args.data_root, out_path=dest / 'module_panels',
+                    modality=args.modality, top_n=args.top_n,
+                    threshold=args.threshold, method=args.method,
+                    max_modules=args.max_modules, label_top=args.label_top)
+            elif kind in ('module_summary', 'modules_summary'):
+                if not args.data_root:
+                    print('[viz] module_summary needs --data-root; skipped')
+                    continue
+                viz.plot_module_summary(
+                    args.data_root, out_path=dest / 'module_summary',
+                    modality=args.modality, top_n=args.top_n,
+                    threshold=args.threshold, max_modules=args.max_modules,
+                    method=args.method)
+            elif kind in ('network_modules', 'modules'):
+                if not args.data_root:
+                    print('[viz] network_modules needs --data-root; skipped')
+                    continue
+                viz.plot_network_modules(
+                    args.data_root, out_path=dest / 'network_modules',
+                    modality=args.modality, top_n=args.top_n,
+                    threshold=args.threshold, max_modules=args.max_modules,
+                    taxonomy=args.taxonomy, hub_top=args.hub_top,
+                    label_top=args.label_top, method=args.method,
+                    combined=args.combined)
+            else:
+                print(f'[viz] unknown type {kind!r}; skipped')
+        except Exception as e:
+            print(f'[viz] {kind}: {type(e).__name__}: {str(e)[:250]}')
     return 0
 
 
@@ -253,6 +419,30 @@ def main(argv=None):
     a.add_argument('--model', default=None)
     a.set_defaults(func=_cmd_advise)
 
+    fa = sub.add_parser(
+        'fusion-advise',
+        help='deterministic fusion advisor (diagnose + recommend; no LLM)')
+    fa.add_argument('--base', required=True,
+                    help='long TSV with patient, modality, p_0, p_1, ...')
+    fa.add_argument('--labels', required=True, help='TSV with patient and y')
+    fa.add_argument('--out', required=True)
+    fa.add_argument('--tau', type=float, default=0.10)
+    fa.set_defaults(func=_cmd_fusion_advise)
+
+    fr = sub.add_parser(
+        'fusion-run',
+        help='run SimpleMean or reliability-weighted availability fusion')
+    fr.add_argument('--base', required=True,
+                    help='long TSV with patient, modality, p_0, p_1, ...')
+    fr.add_argument('--labels', required=True, help='TSV with patient and y')
+    fr.add_argument('--out', required=True)
+    fr.add_argument('--strategy', default='auto',
+                    choices=['auto', 'simple_mean', 'rwaf'])
+    fr.add_argument('--tau', type=float, default=0.10)
+    fr.add_argument('--beta', type=float, default=2.0)
+    fr.add_argument('--epsilon', type=float, default=0.3)
+    fr.set_defaults(func=_cmd_fusion_run)
+
     h = sub.add_parser('hyper', help='LLM-driven hyperparameter suggestions')
     h.add_argument('--space', default=None, help='JSON dict {param: [choices]}')
     h.add_argument('--history', default=None, help='JSON list [[params, metric], ...]')
@@ -262,6 +452,71 @@ def main(argv=None):
     h.add_argument('--base-url', default=None)
     h.add_argument('--model', default=None)
     h.set_defaults(func=_cmd_hyper)
+
+    rp = sub.add_parser('report',
+                        help='AI advisor report (llm_advisor.md/json) for an '
+                             'existing results directory; needs an LLM key')
+    rp.add_argument('--out', required=True, help='results directory')
+    rp.add_argument('--context', default='Parkinson disease',
+                    help='disease/context for literature queries')
+    rp.set_defaults(func=_cmd_report)
+
+    ch = sub.add_parser('chat', aliases=['agent'],
+                        help='results-grounded Dr. AVAIL chat agent '
+                             '(needs an LLM key)')
+    ch.add_argument('--out', required=True, help='results directory')
+    ch.add_argument('--question', default=None,
+                    help='ask one question and exit')
+    ch.set_defaults(func=_cmd_chat)
+
+    cp = sub.add_parser('compare',
+                        help='compare meta-benchmark results across cohorts')
+    cp.add_argument('--entry', action='append', required=True,
+                    help='LABEL=ALL_DIR[::COMPLETE_DIR] (repeatable)')
+    cp.add_argument('--out', required=True, help='output directory')
+    cp.add_argument('--include-gnn', action='store_true',
+                    help='include GNN in model summaries (default: exclude)')
+    cp.set_defaults(func=_cmd_compare)
+
+    pl = sub.add_parser('plot', help='soft-palette figures: network, '
+                                    'ROC/calibration, availability')
+    pl.add_argument('--out', required=True, help='results directory')
+    pl.add_argument('--data-root', default=None,
+                    help='generic data root (metadata + features/) for network/availability')
+    pl.add_argument('--out-dir', default=None,
+                    help='output directory (default: <out>/viz)')
+    pl.add_argument('--type', default='network,roc,availability,umap,volcano,forest',
+                    help='comma list: network,network_modules,module_panels,module_summary,roc,availability,umap,volcano,forest')
+    pl.add_argument('--model', default=None, help='model for ROC/calibration')
+    pl.add_argument('--group-col', default=None, help='metadata group column')
+    pl.add_argument('--modality', default=None, help='restrict UMAP/volcano to one modality')
+    pl.add_argument('--comparison', default=None, help='volcano comparison')
+    pl.add_argument('--q-thresh', type=float, default=0.05)
+    pl.add_argument('--fc-thresh', type=float, default=1.0)
+    pl.add_argument('--table', default=None, help='forest table (effect + CI)')
+    pl.add_argument('--max-modules', type=int, default=6)
+    pl.add_argument('--taxonomy', default=None, help='TSV mapping feature -> group/taxon')
+    pl.add_argument('--hub-top', type=int, default=2)
+    pl.add_argument('--label-top', type=int, default=6)
+    pl.add_argument('--top-n', type=int, default=24)
+    pl.add_argument('--threshold', type=float, default=0.30)
+    pl.add_argument('--largest-component', action='store_true',
+                    help='network: draw only the largest connected component')
+    pl.add_argument('--method', default='sparcc',
+                    choices=['sparcc', 'spearman', 'pearson'],
+                    help='correlation method (sparcc = CLR approximation)')
+    pl.add_argument('--combined', action='store_true',
+                    help='network_modules: single combined network with cross-module edges')
+    pl.set_defaults(func=_cmd_plot)
+
+    ex = sub.add_parser('export-r',
+                        help='export results + feature tables for R '
+                             '(phyloseq/vegan/SpiecEasi/NetCoMi/igraph)')
+    ex.add_argument('--out', required=True, help='results directory')
+    ex.add_argument('--data-root', default=None, help='generic data root')
+    ex.add_argument('--dest', default=None, help='output folder (default: <out>/r_export)')
+    ex.add_argument('--taxonomy', default=None, help='optional feature -> taxon TSV')
+    ex.set_defaults(func=_cmd_export_r)
 
     args = p.parse_args(argv)
     if not args.command:
