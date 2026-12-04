@@ -1,3 +1,15 @@
+## 1.10.0
+- New deterministic fusion advisor: `avail-omics fusion-advise` derives
+  per-modality reliability from held-out base predictions, reports the
+  reliability-dispersion diagnostic, and recommends SimpleMean or
+  Reliability-Weighted Availability Fusion (RWAF).
+- New `avail-omics fusion-run` applies the recommended rule, normalising
+  weights over available modalities only and returning a uniform posterior
+  when no modality is available.
+- Optional `[advisor-agent]` extra adds a LangGraph explanation layer; the
+  deterministic advisor never requires an LLM.
+- No analysis or reported result changes to the existing pipeline.
+
 ## 1.9.4
 - Collision-QA pass: ROC legend moved outside, availability heatmap cells use a
   colorbar instead of overlapping numbers, and module-panel labels meet the

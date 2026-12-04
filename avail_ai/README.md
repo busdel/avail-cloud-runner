@@ -82,6 +82,25 @@ avail-omics plot --out results --data-root mydata \
 Outputs are PDF + 400 dpi PNG in `results/viz/` by default, using a muted,
 colour-vision-friendly palette. Missing inputs are reported explicitly.
 
+## Deterministic fusion advisor (no LLM required)
+
+`avail-omics fusion-advise` diagnoses a base-prediction table and recommends
+either equal-weight SimpleMean or Reliability-Weighted Availability Fusion
+(RWAF). RWAF weights each modality by its fold-internal reliability
+(`max(AUC - 0.5, 0)`), normalises over available modalities only, and never
+treats a zero-filled unavailable vector as evidence.
+
+```bash
+avail-omics fusion-advise --base base.tsv --labels labels.tsv --out advisor_out
+avail-omics fusion-run --base base.tsv --labels labels.tsv --out fusion_out
+```
+
+The base table is long-form with `patient`, `modality`, and posterior columns
+`p_0`, `p_1`, ...; the labels table has `patient` and `y`. The advisor writes
+`recommendation.json` and `report.html`. The optional
+`pip install "avail-omics[advisor-agent]"` extra adds a LangGraph wrapper for
+explanation only; the decision remains deterministic.
+
 ## AI advisor report and results agent (bring your own key)
 
 The package ships the same LLM layer used by the web interface. Keys are

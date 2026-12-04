@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "avail-omics"
-version = "1.9.5"
+version = "1.10.0"
 description = "AVAIL-omics: availability-aware multimodal integration for clinical cohorts with missing modalities."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -45,6 +45,8 @@ dependencies = [
 [project.optional-dependencies]
 # Optional UMAP for the visualization toolkit; PCA fallback works without it.
 viz = ["umap-learn>=0.5"]
+# Optional agent layer for the fusion advisor (LangGraph explanation only).
+advisor-agent = ["langchain>=0.3", "langgraph>=0.2"]
 # Neural (MLP/MoE/GNN/Transformer) and deep-tabular meta-learners.
 deep = [
     "torch>=1.13",
