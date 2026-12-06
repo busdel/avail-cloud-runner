@@ -257,17 +257,12 @@ def _external_validation_summary():
          "· discards 51% of the cohort non-randomly · paired comparison to "
          "the availability-aware arm above",
          "https://doi.org/10.1038/s41591-022-01688-4"),
-        ("ds004392 · PD cognitive spectrum (Neurocon)",
-         "ds004392_results", "ds004392_results",
-         "n=58 · rs-fMRI (Schaefer-100 summaries) + Hoehn & Yahr + "
-         "cognitive domains · PD-NC / PD-MCI / PDD · same pipeline, no code "
-         "changes (clinical + imaging composite)",
-         "https://openneuro.org/datasets/ds004392"),
-        ("ds005892 · PD-MCI (OpenNeuro)",
-         "ds005892_results", "ds005892_results",
-         "n=55 · rs-fMRI · HC / PD-NC / PD-MCI portability of the "
-         "imaging-only stack",
-         "https://openneuro.org/datasets/ds005892"),
+        ("ds000030 · boundary cohort (OpenNeuro)",
+         "ds030_results", "ds030_results",
+         "n=272 · T1w + DWI + resting-state summaries · controls / "
+         "schizophrenia / bipolar / ADHD · RWAF 0.629 versus SimpleMean "
+         "0.613; interval crosses zero",
+         "https://openneuro.org/datasets/ds000030"),
     ]
     for title, d1, d2, desc, url in specs:
         best = None

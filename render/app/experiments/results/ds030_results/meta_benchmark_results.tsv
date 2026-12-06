@@ -1,0 +1,5 @@
+model	subgroup	macro_auc
+RWAF	all	0.6290
+SimpleMean	all	0.6131
+XGBoost	all	0.6213
+RandomForest	all	0.6427

@@ -203,8 +203,8 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
  <div class="hero-in">
   <span class="pill"><span class="dot"></span>Availability-aware · Multi-omics · AI-assisted</span>
   <h1>Integrate <span class="grad">incomplete multi-omics data</span><br>without dropping measured subjects.</h1>
-  <p>16S rRNA · shotgun metagenomics · KEGG modules · fMRI connectivity · any tabular omics layer.
-  Eleven meta-learners, four audited cohorts, SHAP biomarkers, deterministic fusion advisor, optional local Gemma explanation  -  fully automated.</p>
+  <p>Four clinical cohorts, ten fusion strategies, MCAR/MAR/MNAR simulations and a deterministic fusion advisor.
+  Optional local or hosted Gemma explains the recommendation; it never changes the decision.</p>
   <div class="term" id="term"></div>
   <div class="cta">
    <a class="btn btn-primary" href="#upload">Run the demo</a>
@@ -216,10 +216,10 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
   </div>
   <div class="quick" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin-top:2rem">
    <a class="qcard" href="#upload">{{ icon('zap','ic') }}<b>Demo</b><small>fixed de-identified cohort</small></a>
-   {% if not demo_only %}<a class="qcard" href="{{ url_for('imaging_page') }}">{{ icon('brain','ic') }}<b>Imaging</b><small>T1 / rs-fMRI → features</small></a>{% endif %}
-   <a class="qcard" href="{{ url_for('results') }}">{{ icon('chart','ic') }}<b>Comparisons</b><small>benchmark on your data</small></a>
+   <a class="qcard" href="{{ url_for('results') }}">{{ icon('chart','ic') }}<b>Fusion audit</b><small>four cohorts, conditional RWAF</small></a>
+   <a class="qcard" href="#assistant">{{ icon('brain','ic') }}<b>Gemma</b><small>local or hosted explanation</small></a>
    <button class="qcard" type="button" style="width:100%"
-           onclick="document.querySelector('#upload h3').scrollIntoView({behavior:'smooth'});">{{ icon('zap','ic') }}<b>Demo</b><small>fixed de-identified cohort</small></button>
+           onclick="document.querySelector('#formats h2').scrollIntoView({behavior:'smooth'});">{{ icon('package','ic') }}<b>Data contract</b><small>metadata + features/*.tsv</small></button>
   </div>
   <form method="post" action="{{ url_for('demo') }}" id="demoform"></form>
   <div class="stats">
@@ -256,20 +256,20 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
 <div class="eyebrow">Pipeline</div>
 <h2 class="sec"><span class="num">1</span>How it works</h2>
 <div class="steps">
- <div class="card"><div class="icon">{{ icon('package','ic') }}</div><h3>Upload any omics layers</h3>
- <p><code>metadata.tsv</code> + one feature table per layer in <code>features/</code>  -  any names, any number. Missing modalities welcome.</p></div>
- <div class="card"><div class="icon">{{ icon('brain','ic') }}</div><h3>Or drop raw imaging</h3>
- <p>NIfTI/DICOM in, model-ready features out: Schaefer connectivity + PyRadiomics (T1) + ALFF/fALFF/ReHo texture - automatically, then fused like any other layer.</p></div>
- <div class="card"><div class="icon">{{ icon('search','ic') }}</div><h3>Validation</h3>
- <p>Instant data-quality check  -  class balance, coverage, warnings  -  before anything runs.</p></div>
- <div class="card"><div class="icon">{{ icon('zap','ic') }}</div><h3>Automated benchmark</h3>
- <p>Leak-free LOO base learners → MLP, MoE, GNN, Transformer, XGBoost, TabNet, TabPFN, TabICL + SHAP biomarkers + figures.</p></div>
- <div class="card"><div class="icon">{{ icon('brain','ic') }}</div><h3>Report + PubMed evidence</h3>
- <p>Model recommendation, biomarker plausibility with real literature citations, and an optional assistant for your results.</p></div>
+ <div class="card"><div class="icon">{{ icon('package','ic') }}</div><h3>Base specialists</h3>
+ <p><code>metadata.tsv</code> plus one feature table per modality. Each specialist is fitted on the subjects where that modality exists.</p></div>
+ <div class="card"><div class="icon">{{ icon('layers','ic') }}</div><h3>Availability matrix</h3>
+ <p>Missing modalities are tracked explicitly. No zero-filled vector is treated as evidence, and no subject is silently dropped.</p></div>
+ <div class="card"><div class="icon">{{ icon('chart','ic') }}</div><h3>Fusion audit</h3>
+ <p>SimpleMean, Router, RWAF, flags+LR, XGBoost, Random Forest, MLP and ModDrop are compared on the same folds.</p></div>
+ <div class="card"><div class="icon">{{ icon('flask','ic') }}</div><h3>Missingness simulation</h3>
+ <p>MCAR, MAR and MNAR at 20-60% missingness; complete-case, zero-fill, mean, KNN, MICE, flags and RWAF.</p></div>
+ <div class="card"><div class="icon">{{ icon('brain','ic') }}</div><h3>Advisor + explanation</h3>
+ <p>Reliability dispersion chooses SimpleMean or RWAF. Gemma can explain the result; the decision stays deterministic.</p></div>
 </div>
 </div>
 
-<div class="section">
+<div class="section" id="assistant">
 <div class="eyebrow">Assistant</div>
 <h2 class="sec">{{ icon('brain','ic') }} Where the AI steps in</h2>
 <div class="aisteps">
@@ -330,8 +330,7 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
 <div class="section">
 <div class="eyebrow">Evidence</div>
 <h2 class="sec">Comparisons &amp; external validation</h2>
-<p style="color:var(--muted);font-size:.95rem">Eight optional comparisons run on <b style="color:var(--ink)">your own data</b> after the pipeline:
-14-strategy missing-data benchmark · bootstrap CIs · missingness-recovery · optuna tuning · calibrated fusion · ordinal-aware fusion · availability-aware prediction sets · decision curves (net benefit).
+<p style="color:var(--muted);font-size:.95rem">The current audit is deliberately conditional. RWAF gained in AVAIL and MetaCardis, was not stable in HMP2, and was exploratory in ds000030. Complete-case, zero-fill, mean, KNN, MICE, flags+LR and four tabular baselines are reported beside it.
 <a href="{{ url_for('results') }}">See the comparison suite →</a></p>
 </div>
 
@@ -450,8 +449,8 @@ S003        0.15           0.002</pre>
   <label style="font-size:.88rem"><input type="checkbox" name="decision" value="1" form="demoform"> Decision curves (net benefit)</label>
    </div>
  {% if demo_bundle %}
-   <label style="display:block;font-size:.88rem;margin:.45rem 0"><input type="checkbox" name="demo_set" value="ds004392" form="demoform">
-   use the real public cohort instead (ds004392, CC0: rs-fMRI summaries + Hoehn &amp; Yahr + cognitive domains)</label>
+   <label style="display:block;font-size:.88rem;margin:.45rem 0"><input type="checkbox" name="demo_set" value="ds000030" form="demoform">
+   use the OpenNeuro ds000030 boundary cohort (CC0: T1w + DWI + resting-state summaries; controls, schizophrenia, bipolar, ADHD)</label>
    {% endif %}
    <label style="display:block;font-size:.88rem;margin:.45rem 0"><input type="checkbox" name="demo_set" value="synthetic" form="demoform">
    use the synthetic example instead (illustrative only)</label>
