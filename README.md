@@ -148,6 +148,8 @@ Docker/Colab or a user-owned worker. Screenshots and the privacy model are in
 
 **PyPI: [avail-omics](https://pypi.org/project/avail-omics/)** (latest: **v1.10.0**, MIT, Python **>=3.9**) &mdash; `pip install avail-omics`
 
+**Colab:** [open the AVAIL-omics notebook](https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb) to run the ds000030 excerpt and the fusion advisor without a local install.
+
 **Release status:** use **1.10.0**. Earlier `1.0.x`–`1.9.2` releases are
 yanked; `1.9.3`, `1.9.4` and `1.9.5` remain available as prior stable releases.
 

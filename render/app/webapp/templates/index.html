@@ -210,6 +210,7 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
    <a class="btn btn-primary" href="#upload">Run the demo</a>
    <a class="btn btn-ghost" href="{{ url_for('template_zip') }}">Example dataset</a>
    <a class="btn btn-ghost" href="/video" target="_blank">{{ icon('film','ic') }} Watch the video</a>
+   <a class="btn btn-ghost" href="https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb" target="_blank" rel="noopener">Open in Colab</a>
    {% if public_url %}
    <a class="btn btn-ghost" href="{{ public_url }}" target="_blank">Public link ↗</a>
    {% endif %}
@@ -217,6 +218,7 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
   <div class="quick" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin-top:2rem">
    <a class="qcard" href="#upload">{{ icon('zap','ic') }}<b>Demo</b><small>fixed de-identified cohort</small></a>
    <a class="qcard" href="{{ url_for('results') }}">{{ icon('chart','ic') }}<b>Fusion audit</b><small>four cohorts, conditional RWAF</small></a>
+   <a class="qcard" href="https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb" target="_blank" rel="noopener">{{ icon('flask','ic') }}<b>Colab</b><small>run the notebook</small></a>
    <a class="qcard" href="#assistant">{{ icon('brain','ic') }}<b>Gemma</b><small>local or hosted explanation</small></a>
    <button class="qcard" type="button" style="width:100%"
            onclick="document.querySelector('#formats h2').scrollIntoView({behavior:'smooth'});">{{ icon('package','ic') }}<b>Data contract</b><small>metadata + features/*.tsv</small></button>
