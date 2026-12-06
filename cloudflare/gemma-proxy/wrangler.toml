@@ -1,0 +1,6 @@
+name = "avail-gemma-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-06"
+
+[ai]
+binding = "AI"

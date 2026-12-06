@@ -33,3 +33,11 @@ services:
         value: "1"
       - key: OMP_NUM_THREADS
         value: "1"
+      - key: AVAIL_LLM_PROVIDER
+        value: gemma
+      - key: AVAIL_LLM_BASE_URL
+        value: https://avail-gemma-proxy.delicebusranur.workers.dev/v1
+      - key: AVAIL_LLM_MODEL
+        value: "@cf/google/gemma-4-26b-a4b-it"
+      - key: AVAIL_LLM_API_KEY
+        sync: false
