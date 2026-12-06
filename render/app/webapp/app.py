@@ -442,78 +442,10 @@ def video_page():
 
 @app.route("/imaging")
 def imaging_page():
-    dd = BASE / "data_demos"
-    datasets = []
-    ftsv = dd / "fc_ds004392" / "fc_features.tsv"
-    if ftsv.exists():
-        z = dd / "fc_ds004392.zip"
-        datasets.append({
-            "name": "ds004392 · rs-fMRI connectivity features",
-            "desc": ("50 subjects x 342 Schaefer-100 (17-network) connectivity "
-                     "summaries from the rs-fMRI of ds004392 (CC0): full "
-                     "Pearson (Fisher-z) and partial (Ledoit-Wolf) "
-                     "within/between network features."),
-            "size": f"{z.stat().st_size/1e3:.0f} KB" if z.exists() else "",
-            "zip": "fc_ds004392.zip" if z.exists() else None,
-            "raw": "fc_ds004392/fc_features.tsv",
-            "meta": "fc_ds004392/metadata.tsv"})
-    rtsv = dd / "radiomics_ds004392" / "radiomics.tsv"
-    if rtsv.exists():
-        z = dd / "radiomics_ds004392.zip"
-        datasets.append({
-            "name": "ds004392 · radiomics feature table",
-            "desc": ("49 subjects x 386 PyRadiomics features from MNI T1w "
-                     "volumes of OpenNeuro ds004392 (CC0): whole-brain + "
-                     "network-group anatomical features and ALFF/fALFF/ReHo "
-                     "texture. Ships with metadata (PD-NC / PD-MCI / PDD) "
-                     "and a README."),
-            "size": f"{z.stat().st_size/1e3:.0f} KB" if z.exists() else "",
-            "zip": "radiomics_ds004392.zip" if z.exists() else None,
-            "raw": "radiomics_ds004392/radiomics.tsv",
-            "meta": "radiomics_ds004392/metadata.tsv"})
-    ex = dd / "ds004392_excerpt.zip"
-    if ex.exists():
-        datasets.append({
-            "name": "ds004392 · imaging excerpt (rs-fMRI + clinical)",
-            "desc": ("Full excerpt: Schaefer connectivity features, "
-                     "Hoehn & Yahr, cognitive domains and tests — the exact "
-                     "dataset of the external-validation entry."),
-            "size": f"{ex.stat().st_size/1e6:.1f} MB",
-            "zip": "ds004392_excerpt.zip", "raw": None, "meta": None})
-    else:
-        datasets.append({
-            "name": "ds004392 · imaging excerpt (rs-fMRI + clinical)",
-            "desc": ("Being processed on the campaign server; the download "
-                     "appears here automatically when complete (CC0)."),
-            "size": "", "zip": None, "raw": None, "meta": None,
-            "pending": True})
-    import pandas as _pd
-
-    def _preview(path, label):
-        cols_all = list(_pd.read_csv(path, sep="\t", nrows=0).columns)
-        df = _pd.read_csv(path, sep="\t", nrows=5)
-        keep = [c for c in cols_all if c == "SampleID"][:1] + \
-               [c for c in cols_all if c != "SampleID"][:7]
-        with open(path) as f:
-            nrows = sum(1 for _ in f) - 1
-        return {"name": label, "shape": nrows, "ncols": len(cols_all),
-                "cols": keep,
-                "rows": df[keep].round(4).astype(str).values.tolist()}
-
-    previews = []
-    if ftsv.exists():
-        previews.append(_preview(ftsv, "ds004392 fc_features.tsv"))
-    if rtsv.exists():
-        previews.append(_preview(rtsv, "ds004392 radiomics.tsv"))
-    return _render("imaging.html", datasets=datasets, previews=previews, demo_only=DEMO_ONLY)
+    return _render("imaging.html", datasets=[], previews=[], demo_only=DEMO_ONLY)
 
 
-IMG_DATA_ALLOW = {"radiomics_ds004392.zip", "ds004392_excerpt.zip",
-                  "radiomics_ds004392/radiomics.tsv",
-                  "radiomics_ds004392/metadata.tsv",
-                  "radiomics_ds004392/README.txt",
-                  "fc_ds004392.zip", "fc_ds004392/fc_features.tsv",
-                  "fc_ds004392/metadata.tsv", "fc_ds004392/README.txt"}
+IMG_DATA_ALLOW = set()
 
 
 @app.route("/imaging/data/<path:name>")
@@ -552,23 +484,6 @@ def _imaging_context():
         "features + metadata + README). The pipeline is CPU-only; no GPU "
         "is required.",
     ]
-    src = dd / "radiomics_ds004392/radiomics.tsv"
-    fc = dd / "fc_ds004392/fc_features.tsv"
-    for label, path in [("RADIOMICS dataset", src),
-                        ("FC dataset", fc)]:
-        if path.exists():
-            cols = list(_pd.read_csv(path, sep="\t", nrows=0).columns)
-            n = sum(1 for _ in open(path)) - 1
-            wb = [c for c in cols if c.startswith(("wb_", "full_"))][:6]
-            parts.append(
-                f"{label}: {path.parent.name}/{path.name}, "
-                f"{n} rows x {len(cols)-1} features; example columns: "
-                f"{', '.join(wb)}")
-            md = path.parent / "metadata.tsv"
-            if md.exists():
-                m = _pd.read_csv(md, sep="\t")
-                if "Group" in m:
-                    parts.append(f"  groups: {m.Group.value_counts().to_dict()}")
     for doc in ["IMAGING_ADAPTER.md", "WORKER.md"]:
         p = BASE / "docs" / doc
         if p.exists():

@@ -43,7 +43,7 @@ pre{background:#0f1a29;border:1px solid #223349}
 <p><a href="{{ url_for('index') }}">← back</a></p>
 <h1>Imaging &amp; radiomics</h1>
 <p style="color:var(--muted)">How AVAIL turns raw imaging into tabular modalities —
-and open datasets you can download and inspect.</p>
+using your own T1 and resting-state data.</p>
 
 <h2>Processing pipeline</h2>
 <div class="card">
@@ -58,7 +58,7 @@ avail-omics run-generic --data-root mydata --out results</pre>
  <p>Full technical notes: <a href="https://github.com/busdel/avail-cloud-runner/blob/main/IMAGING_ADAPTER.md" target="_blank">IMAGING_ADAPTER.md</a> ↗</p>
  <p style="color:var(--muted);font-size:.88rem;margin-top:.6rem"><b style="color:var(--gold)">Two ways to process rs-fMRI:</b>
  (a) BOLD already registered to a template space (MNI) → the runner/cloud extracts connectivity automatically, exactly as in the downloadable tables below;
- (b) raw native-space fMRI → run the documented AFNI registration step once (see IMAGING_ADAPTER.md), then the same extraction. The downloadable FC table below is the output of this exact pipeline on ds004392.</p>
+ (b) raw native-space fMRI → run the documented AFNI registration step once (see IMAGING_ADAPTER.md), then the same extraction. The same protocol applies to your own T1 and resting-state data.</p>
 </div>
 
 <h2>Process your own imaging data</h2>
@@ -125,40 +125,14 @@ function iaq(q){ document.getElementById('ia_q').value=q; iaa(); }
 document.getElementById('ia_q').addEventListener('keydown',function(e){ if(e.key==='Enter')iaa(); });
 </script>
 
-<h2>Datasets — download &amp; inspect</h2>
-{% for d in datasets %}
+<h2>Use your own imaging data</h2>
 <div class="card">
- <b>{{ d.name }}</b>{% if d.pending %}<span class="pend">PROCESSING</span>{% endif %}
- <p>{{ d.desc }}</p>
- <p style="color:var(--muted);font-size:.8rem">{% if d.size %}size: {{ d.size }}{% endif %}</p>
- {% if 'ds004392' in d.name %}<p style="color:var(--muted);font-size:.8rem">Source: OpenNeuro ds004392 (CC0) — Wylie et al. · <a href="https://doi.org/10.18112/openneuro.ds004392.v1.0.2" target="_blank" rel="noopener">DOI</a></p>{% endif %}
- {% if d.zip %}<a class="btn" href="{{ url_for('imaging_data', name=d.zip) }}">Download ZIP</a>{% endif %}
- {% if d.raw %}<a class="btn ghost" href="{{ url_for('imaging_data', name=d.raw) }}">feature table (TSV)</a>{% endif %}
- {% if d.meta %}<a class="btn ghost" href="{{ url_for('imaging_data', name=d.meta) }}">metadata (TSV)</a>{% endif %}
+ <p>The imaging adapter is generic. Preprocess your T1 and resting-state BOLD on your own machine or worker, then pass the resulting <code>metadata.tsv</code> and <code>features/*.tsv</code> to the same availability-aware benchmark. No bundled cohort is required and no subject-level imaging data are redistributed here.</p>
+ <p>Commands: <code>pip install "avail-omics[radiomics]"</code> · <code>avail-omics radiomics --data-root mydata --out mydata/features</code> · <code>avail-omics run-generic --data-root mydata --out results</code></p>
 </div>
-{% endfor %}
-
-{% for preview in previews %}
-<h2>Preview — {{ preview.name }}</h2>
-<div class="card">
- <p>{{ preview.shape }} rows × {{ preview.ncols }} columns (constant columns retained; the pipeline drops them at modelling time). Showing the first 5 rows.</p>
- <div style="overflow:auto"><table>
-  <tr>{% for c in preview.cols %}<th>{{ c }}</th>{% endfor %}</tr>
-  {% for r in preview.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>
-  {% endfor %}
- </table></div>
- <p>Columns: <code>wb_*</code> whole-brain · <code>net_*</code> per-network groups · <code>alff_/falff_/reho_</code> functional-map texture.</p>
-</div>
-{% endfor %}
 
 <h2>Source &amp; licence</h2>
 <div class="card" style="font-size:.86rem;line-height:1.7;color:var(--muted)">
-<p style="margin:0 0 .5rem"><b style="color:var(--ink)">Dataset ds004392.</b>
-Wylie KP, Kluger BM, Medina LD, Holden SK, Kronberg E, Tregellas JR, Buard I.
-<i>Parkinson's disease, functional connectivity, and cognition.</i>
-OpenNeuro, CC0.
-<a href="https://doi.org/10.18112/openneuro.ds004392.v1.0.2" target="_blank" rel="noopener">DOI: 10.18112/openneuro.ds004392.v1.0.2</a> ·
-<a href="https://openneuro.org/datasets/ds004392" target="_blank" rel="noopener">dataset page</a>.</p>
 <p style="margin:0 0 .5rem"><b style="color:var(--ink)">Atlas.</b>
 Schaefer A, Kong R, Gordon EM, et al. Local-global parcellation of the human
 cerebral cortex from intrinsic functional connectivity MRI.
