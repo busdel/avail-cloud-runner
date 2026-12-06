@@ -741,6 +741,14 @@ def _worker():
                 elif PUBLIC_UPLOADS:
                     lf.write("[public] CPU tier: four meta-learners; use the "
                              "BYO-worker path for the full model suite\n")
+                state_now = _read_state(job_id)
+                rule = state_now.get("fusion_rule", "off")
+                if state_now.get("agent_apply"):
+                    rule = "auto"
+                if rule != "off":
+                    cmd += ["--fusion-rule", str(rule)]
+                    if state_now.get("agent_explain"):
+                        cmd += ["--agent-explain"]
                 proc = subprocess.run(cmd, cwd=str(BASE), env=env,
                                       stdout=lf, stderr=subprocess.STDOUT)
                 if proc.returncode == 0 and mode == "imaging" and \
@@ -1445,7 +1453,10 @@ def demo():
                  hybrid=request.form.get("hybrid") == "1",
                  decision=request.form.get("decision") == "1",
                  radiomics=request.form.get("radiomics") == "1",
-                 timesfm=request.form.get("timesfm") == "1")
+                 timesfm=request.form.get("timesfm") == "1",
+                 fusion_rule=request.form.get("fusion_rule", "off"),
+                 agent_explain=request.form.get("agent_explain") == "1",
+                 agent_apply=request.form.get("agent_apply") == "1")
 
     # start directly (demo is always allowed: fixed built-in data, bounded run)
     if SERVER_RUN or DEMO_RUN:
@@ -1620,7 +1631,10 @@ def upload():
                  hybrid=request.form.get("hybrid") == "1",
                  decision=request.form.get("decision") == "1",
                  radiomics=request.form.get("radiomics") == "1",
-                 timesfm=request.form.get("timesfm") == "1")
+                 timesfm=request.form.get("timesfm") == "1",
+                 fusion_rule=request.form.get("fusion_rule", "off"),
+                 agent_explain=request.form.get("agent_explain") == "1",
+                 agent_apply=request.form.get("agent_apply") == "1")
     return redirect(url_for("job_page", job_id=job_id))
 
 

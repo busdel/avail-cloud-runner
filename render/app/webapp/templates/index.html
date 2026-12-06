@@ -448,6 +448,15 @@ S003        0.15           0.002</pre>
     <label style="font-size:.88rem"><input type="checkbox" name="conformal" value="1" form="demoform"> Availability-aware prediction sets</label>
   <label style="font-size:.88rem"><input type="checkbox" name="decision" value="1" form="demoform"> Decision curves (net benefit)</label>
    </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:.7rem 0">
+  <label style="font-size:.88rem">Fusion rule
+   <select name="fusion_rule" form="demoform" style="margin-left:.4rem;background:#0f1a29;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:.3rem">
+    <option value="off">Off</option><option value="auto">Advisor (auto)</option><option value="simple_mean">SimpleMean</option><option value="rwaf">RWAF</option>
+   </select>
+  </label>
+  <label style="font-size:.88rem"><input type="checkbox" name="agent_explain" value="1" form="demoform"> Explain with Gemma</label>
+  <label style="font-size:.88rem"><input type="checkbox" name="agent_apply" value="1" form="demoform"> Let agent apply recommendation</label>
+ </div>
  {% if demo_bundle %}
    <label style="display:block;font-size:.88rem;margin:.45rem 0"><input type="checkbox" name="demo_set" value="ds000030" form="demoform">
    use the OpenNeuro ds000030 boundary cohort (CC0: T1w + DWI + resting-state summaries; controls, schizophrenia, bipolar, ADHD)</label>
@@ -508,6 +517,13 @@ S003        0.15           0.002</pre>
   <label style="font-size:.88rem"><input type="checkbox" name="decision" value="1" form="upform"> Decision curves (net benefit)</label>
   <label style="font-size:.88rem"><input type="checkbox" name="radiomics" value="1" form="upform"> Extract radiomics from T1 images (optional, experimental)</label>
   <label style="font-size:.88rem"><input type="checkbox" name="timesfm" value="1" form="upform"> TimesFM-3 representation benchmark (imaging uploads)</label>
+  <label style="font-size:.88rem">Fusion rule
+   <select name="fusion_rule" form="upform" style="margin-left:.4rem;background:#0f1a29;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:.3rem">
+    <option value="off">Off</option><option value="auto">Advisor (auto)</option><option value="simple_mean">SimpleMean</option><option value="rwaf">RWAF</option>
+   </select>
+  </label>
+  <label style="font-size:.88rem"><input type="checkbox" name="agent_explain" value="1" form="upform"> Explain with Gemma</label>
+  <label style="font-size:.88rem"><input type="checkbox" name="agent_apply" value="1" form="upform"> Let agent apply recommendation</label>
  </div>
 </details>
 <div id="uplprog" style="display:none;margin-top:.8rem;color:var(--teal);font-weight:700">Uploading &mdash; validating…</div>
