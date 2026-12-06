@@ -40,4 +40,4 @@ services:
       - key: AVAIL_LLM_MODEL
         value: "@cf/google/gemma-4-26b-a4b-it"
       - key: AVAIL_LLM_API_KEY
-        sync: false
+        value: public-demo
