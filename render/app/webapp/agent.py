@@ -466,6 +466,54 @@ def _execute(job_id, kind, payload):
     return {"error": f"unknown pending kind {kind}"}
 
 
+
+TOOL_ALIASES = {
+    "get_job_status": "job_status",
+    "job_status": "job_status",
+    "get_results": "list_results",
+    "list_results": "list_results",
+    "get_benchmark": "benchmark_summary",
+    "benchmark_summary": "benchmark_summary",
+    "ask_results": "answer_results_question",
+    "answer_results_question": "answer_results_question",
+    "run_job": "start_job",
+    "start_job": "start_job",
+    "run_comparison": "run_comparison",
+    "make_figure": "make_figure",
+    "theory_notes": "theory_notes",
+    "imaging_pipeline": "imaging_pipeline",
+}
+
+
+def _parse_text_tool_calls(text):
+    """Parse text tool calls emitted by local models such as Gemma.
+
+    Example: <|tool_call>call:avail_ai:get_job_status(job_id='JOB')<|tool_call|>
+    """
+    if not text or "<|tool_call>" not in text:
+        return []
+    out = []
+    pattern = re.compile(
+        r"<\|tool_call>\s*call:([A-Za-z0-9_.:]+)\((.*?)\)\s*<\|tool_call\|>",
+        re.S)
+    for m in pattern.finditer(text):
+        raw_name = m.group(1).split(":")[-1]
+        name = TOOL_ALIASES.get(raw_name, raw_name)
+        raw_args = m.group(2) or ""
+        args = {}
+        for am in re.finditer(
+                r"([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:'([^']*)'|\"([^\"]*)\"|([^,]+))",
+                raw_args):
+            key = am.group(1)
+            val = next((x for x in am.groups()[1:] if x is not None), "")
+            val = val.strip()
+            if val.lower() in ("true", "false"):
+                args[key] = val.lower() == "true"
+            else:
+                args[key] = val
+        out.append({"name": name, "args": args})
+    return out
+
 # ---------------------------------------------------------------- agent loop
 TOOL_MAP = {
     "job_status": lambda a: tool_job_status(a["job_id"]),
@@ -593,11 +641,54 @@ def run_agent(job_id, user_message):
         msg = llm.chat_tools(_sanitize(_trim_messages(messages)), TOOLS,
                              temperature=0.0, max_tokens=900)
         tcalls = msg.get("tool_calls") or []
-        if not tcalls:
+        text_calls = [] if tcalls else _parse_text_tool_calls(
+            msg.get("content") or "")
+        if not tcalls and not text_calls:
             reply = (msg.get("content") or "").strip() or "I have nothing to add."
             messages.append({"role": "assistant", "content": reply})
             save_session(job_id, sess)
             return reply, steps, sess.get("pending")
+        if text_calls:
+            # Local models often emit text tool-call tokens instead of the
+            # OpenAI tool_calls field. Execute them and return the result as
+            # ordinary user-visible context on the next iteration.
+            results = []
+            pending_here = None
+            for i, call in enumerate(text_calls):
+                name, args = call["name"], call["args"]
+                if name in ("job_status", "list_results", "benchmark_summary",
+                            "start_job", "make_figure", "run_comparison",
+                            "answer_results_question"):
+                    jid = str(args.get("job_id") or "")
+                    if not jid or not (UPLOADS / _clean_job_id(jid)).exists():
+                        args["job_id"] = job_id
+                if name not in TOOL_MAP:
+                    res = {"error": f"unknown tool {name}"}
+                else:
+                    try:
+                        res = TOOL_MAP[name](args)
+                    except Exception as e:
+                        res = {"error": f"{type(e).__name__}: {str(e)[:300]}"}
+                if isinstance(res, dict) and res.get("needs_confirmation"):
+                    sess["pending"] = {"kind": res["kind"], "label": res["label"],
+                                       "payload": args, "ts": time.time(),
+                                       "tool_call": None}
+                    results.append({"tool": name, "status": "awaiting confirmation",
+                                    "label": res["label"]})
+                    steps.append({"tool": name, "label": res["label"],
+                                  "result": {"pending": True}})
+                    pending_here = res["label"]
+                    continue
+                results.append({"tool": name, "result": res})
+                steps.append({"tool": name, "label": name, "result": res})
+            if pending_here:
+                save_session(job_id, sess)
+                return (f"I need your confirmation for: **{pending_here}**. "
+                        f"Click Confirm to proceed, or tell me to change the plan."), steps, sess["pending"]
+            messages.append({"role": "user",
+                             "content": "Tool results:\n" +
+                                        json.dumps(results, ensure_ascii=False)})
+            continue
         messages.append(msg)
         pending_here = None
         for tc in tcalls:
