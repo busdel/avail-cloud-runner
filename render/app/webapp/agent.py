@@ -490,11 +490,11 @@ def _parse_text_tool_calls(text):
 
     Example: <|tool_call>call:avail_ai:get_job_status(job_id='JOB')<|tool_call|>
     """
-    if not text or "<|tool_call>" not in text:
+    if not text or "tool_call" not in text:
         return []
     out = []
     pattern = re.compile(
-        r"<\|tool_call>\s*call:([A-Za-z0-9_.:]+)\s*(\(.*?\)|\{.*?\})\s*<\|tool_call\|>",
+        r"<\|?tool_call>\s*call:([A-Za-z0-9_.:]+)\s*(\(.*?\)|\{.*?\})\s*<\|?tool_call\|?>",
         re.S)
     for m in pattern.finditer(text):
         raw_name = m.group(1).split(":")[-1]
