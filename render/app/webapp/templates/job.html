@@ -153,7 +153,7 @@ h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times 
 <button class="btn btn-ghost" type="submit">{{ icon('cloud','ic') }} Free cloud  -  fast (4 models)</button>
 </form>
 <form method="post" action="{{ url_for('run_cloud', job_id=job_id) }}?full=1" style="display:inline">
-<button class="btn btn-ghost" type="submit">{{ icon('cloud','ic') }} Free cloud  -  all 11 models (slow)</button>
+<button class="btn btn-ghost" type="submit">{{ icon('cloud','ic') }} Free cloud  -  full model suite (slow)</button>
 </form>
 {% endif %}
 {% if server_run %}
@@ -162,7 +162,7 @@ h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times 
 </form>
 <label style="display:block;margin-top:.6rem;font-size:.88rem">
 <input type="checkbox" name="robustness" value="1" form="srform">
- 14 missing-data strategies (leak-free imputation comparison)
+ 10 fusion/imputation strategies (leak-free)
 </label>
 <label style="display:block;margin-top:.35rem;font-size:.88rem">
 <input type="checkbox" name="ci" value="1" form="srform">

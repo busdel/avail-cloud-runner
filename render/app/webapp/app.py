@@ -741,7 +741,7 @@ def _worker():
                              "(advanced comparisons still available)\n")
                 elif PUBLIC_UPLOADS:
                     lf.write("[public] CPU tier: four meta-learners; use the "
-                             "BYO-worker path for the full 11-model suite\n")
+                             "BYO-worker path for the full model suite\n")
                 proc = subprocess.run(cmd, cwd=str(BASE), env=env,
                                       stdout=lf, stderr=subprocess.STDOUT)
                 if proc.returncode == 0 and mode == "imaging" and \
@@ -1324,18 +1324,10 @@ def demo():
             lines.append(f"{sid}\t{classes[i]}\t{int(rng.uniform(48, 82))}\t"
                          f"{int(rng.uniform(5, 20))}\t{'M' if i % 2 else 'F'}")
         zf.writestr("example_omics/metadata.tsv", "\n".join(lines))
-        # real feature names (values are still synthetic)
-        try:
-            _fc = BASE / "data_demos" / "fc_ds004392" / "fc_features.tsv"
-            _cols = pd.read_csv(_fc, sep="\t", nrows=0).columns.tolist()[1:]
-            brain_names = [c for c in _cols
-                           if c.startswith(("full_", "part_"))][:60]
-        except Exception:
-            brain_names = []
-        if not brain_names:
-            _nets = ["DMN", "FPN", "DAN", "VAN", "SMN", "VIS", "LIM", "CON"]
-            brain_names = [f"full_{a}-{b}" for i, a in enumerate(_nets)
-                           for b in _nets[i:]][:60]
+        # synthetic values with generic network names
+        _nets = ["DMN", "FPN", "DAN", "VAN", "SMN", "VIS", "LIM", "CON"]
+        brain_names = [f"full_{a}-{b}" for i, a in enumerate(_nets)
+                       for b in _nets[i:]][:60]
         stool_genera = [
             "Faecalibacterium", "Roseburia", "Lachnospira", "Agathobacter",
             "Fusicatenibacter", "Bifidobacterium", "Blautia", "Oscillibacter",

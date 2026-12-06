@@ -77,8 +77,11 @@ the reference protocol also reports the n=147 sensitivity.
 - For each subject and modality the meta-feature vector stores the `K`
   predicted class probabilities and one availability flag:
   `[p_i1..p_iK, a_i1, ..., p_iM1..p_iMK, a_iM]`.
-- The 11 meta-learners are: SimpleMean, WSimpleMean, ElasticNetLR, MLP, MoE,
-  GNN, Transformer, XGBoost, TabNet, TabPFN, TabICL.
+- The current four-cohort audit compares SimpleMean, Router, RWAF,
+  availability flags with logistic regression, XGBoost, Random Forest, MLP
+  and a ModDrop-style XGBoost.
+- The package also retains a broader 11-model suite for compatibility; it is
+  not the primary comparison in the current audit.
 - Meta-level evaluation is LOO; `WSimpleMean` learns modality weights only on
   the training fold.
 - GNN is a small graph neural network over modality nodes; it is not a

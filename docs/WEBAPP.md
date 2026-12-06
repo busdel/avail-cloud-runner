@@ -8,7 +8,7 @@
 - `/demo` is intentionally not available (HTTP 404).
 
 ## What the workspace contains
-- **Analyze**: fixed reference run, 11-model benchmark, example report, and
+- **Analyze**: fixed reference run, four-cohort fusion audit, example report, and
   explanation of what the full pipeline returns.
 - **Public demo**: fixed reference results and illustrative screenshots.
 - **Documentation / Tutorial**: generic AVAIL layout, run-it-yourself path,

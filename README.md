@@ -44,10 +44,10 @@ missingness handled as data instead of discarded or fabricated.
 
 1. **Base learners** &mdash; one Random Forest per modality, leak-free leave-one-out (LOO)
 2. **Meta-features** &mdash; `[p_1..p_K, flag_1..flag_K]` per subject (probabilities + availability flags)
-3. **11 meta-learners** &mdash; SimpleMean, WSimpleMean, ElasticNetLR, MLP, MoE, GNN,
-   Transformer, XGBoost, TabNet, TabPFN, TabICL
-4. **Strategy benchmark** &mdash; 14 missing-data strategies (including hybrid) + decision curves,
-   bootstrap CIs, conformal prediction sets, calibration
+3. **Fusion audit** &mdash; SimpleMean, Router, RWAF, availability flags + logistic regression,
+   XGBoost, Random Forest, MLP and ModDrop on identical folds
+4. **Missingness benchmark** &mdash; complete-case, zero-fill, mean, median, KNN, MICE,
+   feature-level imputation and MCAR/MAR/MNAR simulations
 5. **Biomarker discovery** &mdash; SHAP importance + differential abundance (Mann&ndash;Whitney, BH-FDR)
 6. **AI advisor** &mdash; model decision, biomarker plausibility with **real PubMed citations**
    (free NCBI E-utilities, no API key), structured interpretation
@@ -62,7 +62,7 @@ missingness handled as data instead of discarded or fabricated.
 - **Leak-free by construction** &mdash; fold-internal preprocessing, meta-level
   leave-one-out, permutation nulls at chance.
 - **Benchmarked, not just built** &mdash; every design choice quantified against
-  14 missing-data strategies and 11 meta-learners.
+  fusion, imputation and missingness-simulation comparisons.
 - **Role-separated public evidence** &mdash; **MetaCardis** (n=1087;
   reproduction + coverage), **AVAIL cohort** (n=150; application check),
   **HMP2 / IBD** (n=131; external method validation), and
@@ -77,7 +77,7 @@ missingness handled as data instead of discarded or fabricated.
   bundle can also act as a worker (`python run_me.py --serve`) so the web page
   dispatches jobs straight to your machine, no pip install needed.
 
-## Current evidence snapshot (11-model, 2026-12)
+## Current evidence snapshot (four-cohort fusion audit, 2026-12)
 
 These are the current reference results, not universal performance claims.
 See [docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) for definitions.
