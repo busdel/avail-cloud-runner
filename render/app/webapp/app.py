@@ -480,8 +480,7 @@ def _imaging_context():
         "Two ways for rs-fMRI: template-space (MNI) BOLD is extracted "
         "automatically; raw native-space fMRI needs the documented AFNI "
         "registration step first. Worker: 'avail-omics worker' runs jobs on "
-        "the user's own machine (bearer token, 127.0.0.1, sandboxed). Both feature tables below are downloadable from this page (zip = "
-        "features + metadata + README). The pipeline is CPU-only; no GPU "
+        "the user's own machine (bearer token, 127.0.0.1, sandboxed). The feature contracts are documented in IMAGING_ADAPTER.md. The pipeline is CPU-only; no GPU "
         "is required.",
     ]
     for doc in ["IMAGING_ADAPTER.md", "WORKER.md"]:

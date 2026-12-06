@@ -57,7 +57,7 @@ avail-omics radiomics --data-root mydata --out mydata/features
 avail-omics run-generic --data-root mydata --out results</pre>
  <p>Full technical notes: <a href="https://github.com/busdel/avail-cloud-runner/blob/main/IMAGING_ADAPTER.md" target="_blank">IMAGING_ADAPTER.md</a> ↗</p>
  <p style="color:var(--muted);font-size:.88rem;margin-top:.6rem"><b style="color:var(--gold)">Two ways to process rs-fMRI:</b>
- (a) BOLD already registered to a template space (MNI) → the runner/cloud extracts connectivity automatically, exactly as in the downloadable tables below;
+ (a) BOLD already registered to a template space (MNI) → the runner/cloud extracts connectivity automatically, with the same extraction protocol used by the package;
  (b) raw native-space fMRI → run the documented AFNI registration step once (see IMAGING_ADAPTER.md), then the same extraction. The same protocol applies to your own T1 and resting-state data.</p>
 </div>
 
@@ -91,7 +91,7 @@ avail-omics run-generic --data-root mydata --out results</pre>
  <div style="display:flex;gap:.8rem;align-items:flex-start">
   <img src="/static/dr_avail_head.png" alt="Dr. Avail" style="width:44px;border-radius:50%;border:1px solid var(--line)">
   <div style="flex:1;min-width:260px">
-   <p style="margin:.1rem 0 .5rem">Grounded on the pipeline description and the two downloadable feature tables -
+   <p style="margin:.1rem 0 .5rem">Grounded on the pipeline description and the documented feature contracts -
    ask about columns, processing steps, or how to run your own images.</p>
    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem">
     <button class="btn ghost" style="font-size:.78rem;padding:.3rem .6rem" onclick="iaq('What do the alff_, falff_ and reho_ columns mean and how are they computed?')">alff/falff/reho?</button>
