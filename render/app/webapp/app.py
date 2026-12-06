@@ -167,6 +167,20 @@ def logout():
     return redirect(url_for("login"))
 
 
+@app.route("/health/llm")
+def health_llm():
+    """Non-secret diagnostic for the optional AI layer."""
+    import os as _os
+    from avail_ai.llm import llm_configured
+    return jsonify({
+        "provider": _os.environ.get("AVAIL_LLM_PROVIDER", "gemini"),
+        "base_url": _os.environ.get("AVAIL_LLM_BASE_URL", ""),
+        "model": _os.environ.get("AVAIL_LLM_MODEL", ""),
+        "key_present": bool(_os.environ.get("AVAIL_LLM_API_KEY")),
+        "configured": bool(llm_configured()),
+    })
+
+
 @app.route("/privacy")
 def privacy():
     return _render("privacy.html", contact=CONTACT_EMAIL)
@@ -1296,7 +1310,7 @@ def _list_jobs():
 
 @app.route("/")
 def index():
-    demo_bundle = (BASE / "data_demos" / "ds004392_excerpt.zip").exists()
+    demo_bundle = (BASE / "data_demos" / "ds000030_excerpt.zip").exists()
     demo_own = (BASE / "data_demos" / "own_cohort_excerpt.zip").exists()
     return _render("index.html", jobs=_list_jobs(), max_mb=MAX_MB,
                    public_url=_public_url(), demo_bundle=demo_bundle,
@@ -1486,10 +1500,10 @@ def demo():
         demo_set = ("own_cohort"
                     if (BASE / "data_demos" / "own_cohort_excerpt.zip").exists()
                     else "synthetic")
-    if demo_set == "ds004392":
-        bundle = BASE / "data_demos" / "ds004392_excerpt.zip"
+    if demo_set == "ds000030":
+        bundle = BASE / "data_demos" / "ds000030_excerpt.zip"
         if not bundle.exists():
-            abort(404, "real-cohort demo bundle is not available yet")
+            abort(404, "ds000030 demo bundle is not available yet")
         zip_path.write_bytes(bundle.read_bytes())
     elif demo_set == "own_cohort":
         bundle = BASE / "data_demos" / "own_cohort_excerpt.zip"
@@ -1514,8 +1528,8 @@ def demo():
     _write_state(job_id, status="validated", created=job_id.replace("_", " "),
                  owner=session.get("_id"),
                  access_token=secrets.token_urlsafe(32),
-                 layout_msg=("real public cohort (OpenNeuro ds004392, CC0)"
-                             if demo_set == "ds004392" else
+                 layout_msg=("boundary cohort (OpenNeuro ds000030, CC0)"
+                             if demo_set == "ds000030" else
                              ("our own cohort (de-identified excerpt)"
                               if demo_set == "own_cohort"
                               else "built-in example dataset")),
@@ -1780,13 +1794,13 @@ def demo_own_bundle():
                      download_name="own_cohort_excerpt.zip")
 
 
-@app.route("/demo-data/ds004392_excerpt.zip")
+@app.route("/demo-data/ds000030_excerpt.zip")
 def demo_data_bundle():
-    p = BASE / "data_demos" / "ds004392_excerpt.zip"
+    p = BASE / "data_demos" / "ds000030_excerpt.zip"
     if not p.exists():
-        abort(404, "real-cohort demo bundle is not available yet")
+        abort(404, "ds000030 demo bundle is not available yet")
     return send_file(p, as_attachment=True,
-                     download_name="ds004392_excerpt.zip")
+                     download_name="ds000030_excerpt.zip")
 
 
 @app.route("/dl/<job_id>/<secret>/data.zip")
