@@ -21,3 +21,14 @@ def test_explanation_requires_a_tool_result():
     except ValueError:
         return
     raise AssertionError("require_tool_result should reject missing results")
+
+
+def test_gemma_is_a_local_provider(monkeypatch):
+    from avail_omics.llm import LLMClient, PROVIDERS
+
+    assert PROVIDERS["gemma"]["local"] is True
+    monkeypatch.setenv("AVAIL_LLM_PROVIDER", "gemma")
+    client = LLMClient()
+    assert client.provider == "gemma"
+    assert client.api_key == "local"
+    assert client.base_url.startswith("http://127.0.0.1:11434")
