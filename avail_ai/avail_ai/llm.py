@@ -18,12 +18,16 @@ from pathlib import Path
 PROVIDERS = {
     "deepseek": {"base_url": "https://api.deepseek.com/v1", "model": "deepseek-chat"},
     "openai": {"base_url": "https://api.openai.com/v1", "model": "gpt-4o-mini"},
-    "groq": {"base_url": "https://api.groq.com/openai/v1", "model": "qwen/qwen3.8-27b"},
+    "groq": {"base_url": "https://api.groq.com/openai/v1",
+             "model": "openai/gpt-oss-120b"},
     # Google Gemini via its OpenAI-compatible endpoint (no SDK needed).
     "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
                "model": "gemini-3.6-flash"},
     "openrouter": {"base_url": "https://openrouter.ai/api/v1",
-                   "model": "deepseek/deepseek-chat-v3:free"},
+                   "model": "nvidia/nemotron-3-super-120b-a12b:free"},
+    # Local Ollama endpoint. No API key is required.
+    "gemma": {"base_url": "http://127.0.0.1:11434/v1",
+              "model": "gemma3:4b", "local": True},
 }
 
 
@@ -50,7 +54,15 @@ def load_api_key_for(provider):
 
 
 class QuotaError(RuntimeError):
-    """Raised when the provider rejects the request due to quota/rate limits."""
+    """Provider rejected or failed transiently (quota, rate, 5xx, connection)."""
+
+
+def llm_configured(provider=None):
+    """Return True when the selected provider can be called."""
+    provider = provider or os.environ.get("AVAIL_LLM_PROVIDER", "gemini")
+    if PROVIDERS.get(provider, {}).get("local"):
+        return True
+    return bool(load_api_key() or load_api_key_for(provider))
 
 
 def build_clients(fallback=None):
@@ -94,7 +106,8 @@ class MultiLLMClient:
                 if i + 1 < len(self.clients):
                     time.sleep(2)
                 else:
-                    time.sleep(70)
+                    time.sleep(float(os.environ.get(
+                        "AVAIL_LLM_RETRY_SLEEP", "15")))
                     try:
                         return fn(c)
                     except QuotaError as e2:
@@ -118,12 +131,18 @@ class MultiLLMClient:
 
 
 class LLMClient:
-    def __init__(self, api_key=None, base_url=None, model=None, provider="gemini",
+    def __init__(self, api_key=None, base_url=None, model=None, provider=None,
                  temperature=0.2, timeout=120):
+        provider = provider or os.environ.get("AVAIL_LLM_PROVIDER", "gemini")
         cfg = PROVIDERS.get(provider, PROVIDERS["deepseek"])
+        self.provider = provider
         self.api_key = api_key or load_api_key()
+        if cfg.get("local") and not self.api_key:
+            self.api_key = "local"
         self.base_url = (base_url or os.environ.get("AVAIL_LLM_BASE_URL") or cfg["base_url"]).rstrip("/")
-        self.model = model or os.environ.get("AVAIL_LLM_MODEL") or cfg["model"]
+        self.model = (model
+                      or os.environ.get(f"AVAIL_LLM_MODEL_{provider.upper()}")
+                      or os.environ.get("AVAIL_LLM_MODEL") or cfg["model"])
         self.temperature = temperature
         self.timeout = timeout
 
@@ -172,10 +191,19 @@ class LLMClient:
                                           "limit" in bl)):
                         raise QuotaError(f"LLM quota/limit ({e.code}): {body[:200]}")
                     last_err = RuntimeError(f"LLM API error {e.code}: {body[:400]}")
-                    if e.code in (500, 502, 503, 504) and attempt < 2:
+                    if e.code in (500, 502, 503, 504):
+                        if attempt < 2:
+                            time.sleep(3 * (attempt + 1))
+                            continue
+                        raise QuotaError(f"LLM provider unavailable "
+                                         f"({e.code}): {body[:200]}")
+                    raise last_err
+                except (urllib.error.URLError, TimeoutError, OSError) as e:
+                    last_err = RuntimeError(f"LLM connection error: {e}")
+                    if attempt < 2:
                         time.sleep(3 * (attempt + 1))
                         continue
-                    raise last_err
+                    raise QuotaError(str(last_err))
             else:
                 raise last_err
             msg = (data.get("choices") or [{}])[0].get("message") or {}

@@ -8,7 +8,14 @@ user-supplied LLM key. It does not start jobs or execute code.
 import json
 from pathlib import Path
 
-from .llm import MultiLLMClient, build_clients, load_api_key
+from .llm import MultiLLMClient, build_clients, llm_configured
+from .fusion_advisor.agent.guardrails import is_clinical_advice_request
+
+CLINICAL_REFUSAL = (
+    "I cannot provide clinical advice, diagnosis, treatment or dosing "
+    "guidance. I can summarize the research outputs, the fusion "
+    "recommendation and the documented limitations."
+)
 
 SYSTEM = """You are Dr. AVAIL, a careful research assistant for the
 availability-aware multi-omics pipeline. Answer questions using ONLY the
@@ -47,10 +54,13 @@ def build_context(out):
 
 
 def answer(out, question):
-    if not load_api_key():
+    if is_clinical_advice_request(question):
+        return CLINICAL_REFUSAL
+    if not llm_configured():
         raise RuntimeError(
             "No LLM API key found. Run `avail-omics set-key` or set "
-            "AVAIL_LLM_API_KEY.")
+            "AVAIL_LLM_API_KEY. For a local Gemma model, set "
+            "AVAIL_LLM_PROVIDER=gemma and run Ollama.")
     llm = MultiLLMClient(build_clients())
     ctx = build_context(out)
     prompt = f"Run outputs:\n{ctx}\n\nQuestion: {question}"
@@ -58,9 +68,10 @@ def answer(out, question):
 
 
 def run(out, question=None):
-    if not load_api_key():
+    if not llm_configured():
         print("No LLM API key found. Run `avail-omics set-key` or set "
-              "AVAIL_LLM_API_KEY; the core pipeline still works without it.")
+              "AVAIL_LLM_API_KEY; for local Gemma set AVAIL_LLM_PROVIDER=gemma "
+              "and run Ollama. The core pipeline still works without it.")
         return 2
     if question:
         try:

@@ -25,6 +25,9 @@ PROVIDERS = {
                "model": "gemini-3.6-flash"},
     "openrouter": {"base_url": "https://openrouter.ai/api/v1",
                    "model": "nvidia/nemotron-3-super-120b-a12b:free"},
+    # Local Ollama endpoint. No API key is required.
+    "gemma": {"base_url": "http://127.0.0.1:11434/v1",
+              "model": "gemma3:4b", "local": True},
 }
 
 
@@ -52,6 +55,14 @@ def load_api_key_for(provider):
 
 class QuotaError(RuntimeError):
     """Provider rejected or failed transiently (quota, rate, 5xx, connection)."""
+
+
+def llm_configured(provider=None):
+    """Return True when the selected provider can be called."""
+    provider = provider or os.environ.get("AVAIL_LLM_PROVIDER", "gemini")
+    if PROVIDERS.get(provider, {}).get("local"):
+        return True
+    return bool(load_api_key() or load_api_key_for(provider))
 
 
 def build_clients(fallback=None):
@@ -120,10 +131,14 @@ class MultiLLMClient:
 
 
 class LLMClient:
-    def __init__(self, api_key=None, base_url=None, model=None, provider="gemini",
+    def __init__(self, api_key=None, base_url=None, model=None, provider=None,
                  temperature=0.2, timeout=120):
+        provider = provider or os.environ.get("AVAIL_LLM_PROVIDER", "gemini")
         cfg = PROVIDERS.get(provider, PROVIDERS["deepseek"])
+        self.provider = provider
         self.api_key = api_key or load_api_key()
+        if cfg.get("local") and not self.api_key:
+            self.api_key = "local"
         self.base_url = (base_url or os.environ.get("AVAIL_LLM_BASE_URL") or cfg["base_url"]).rstrip("/")
         self.model = (model
                       or os.environ.get(f"AVAIL_LLM_MODEL_{provider.upper()}")

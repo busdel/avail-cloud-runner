@@ -1228,9 +1228,8 @@ def _summarize(data_root, mode):
 def _ai_feedback(summary):
     """LLM data-quality feedback on the validation summary (best effort)."""
     try:
-        from avail_ai.llm import MultiLLMClient, build_clients, load_api_key
-        key = load_api_key()
-        if not key:
+        from avail_ai.llm import MultiLLMClient, build_clients, llm_configured
+        if not llm_configured():
             return None
         llm = MultiLLMClient(build_clients())
         user = ("Dataset validation summary:\n" + json.dumps(summary, indent=2) +

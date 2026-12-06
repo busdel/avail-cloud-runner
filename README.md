@@ -305,6 +305,12 @@ export AVAIL_LLM_MODEL=gemma3:4b
 avail-omics chat --out results
 ```
 
+If the web app shows `AI unavailable: No LLM API key found`, the core
+pipeline is still working; only the optional AI layer is disabled. Set a
+provider key, or run the web app on the same machine as Ollama with
+`AVAIL_LLM_PROVIDER=gemma`. A cloud-hosted web app cannot reach a laptop's
+`127.0.0.1:11434`; use a hosted key or a reachable Ollama endpoint there.
+
 ## Documentation
 
 | File | What it covers |

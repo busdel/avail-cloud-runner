@@ -21,6 +21,11 @@
   Ollama, with no API key and no data leaving the machine.
 - **Clinical-advice guardrail**: the chat agent refuses diagnosis, treatment or
   dosing questions before any model call.
+
+If the workspace shows `AI unavailable: No LLM API key found`, only the
+optional AI layer is disabled. Set `AVAIL_LLM_API_KEY` in the deployment, or
+run the app on the same host as Ollama with `AVAIL_LLM_PROVIDER=gemma`. A
+cloud deployment cannot reach a laptop's `127.0.0.1:11434`.
 - **Download / About / References**: package, data-protection statement, and
   citations.
 
