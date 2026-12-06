@@ -9,6 +9,13 @@ import json
 from pathlib import Path
 
 from .llm import MultiLLMClient, build_clients, load_api_key
+from .fusion_advisor.agent.guardrails import is_clinical_advice_request
+
+CLINICAL_REFUSAL = (
+    "I cannot provide clinical advice, diagnosis, treatment or dosing "
+    "guidance. I can summarize the research outputs, the fusion "
+    "recommendation and the documented limitations."
+)
 
 SYSTEM = """You are Dr. AVAIL, a careful research assistant for the
 availability-aware multi-omics pipeline. Answer questions using ONLY the
@@ -47,6 +54,8 @@ def build_context(out):
 
 
 def answer(out, question):
+    if is_clinical_advice_request(question):
+        return CLINICAL_REFUSAL
     if not load_api_key():
         raise RuntimeError(
             "No LLM API key found. Run `avail-omics set-key` or set "
