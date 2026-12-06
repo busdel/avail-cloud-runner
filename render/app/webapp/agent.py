@@ -494,23 +494,32 @@ def _parse_text_tool_calls(text):
         return []
     out = []
     pattern = re.compile(
-        r"<\|tool_call>\s*call:([A-Za-z0-9_.:]+)\((.*?)\)\s*<\|tool_call\|>",
+        r"<\|tool_call>\s*call:([A-Za-z0-9_.:]+)\s*(\(.*?\)|\{.*?\})\s*<\|tool_call\|>",
         re.S)
     for m in pattern.finditer(text):
         raw_name = m.group(1).split(":")[-1]
         name = TOOL_ALIASES.get(raw_name, raw_name)
-        raw_args = m.group(2) or ""
+        raw_args = (m.group(2) or "").strip()
         args = {}
-        for am in re.finditer(
-                r"([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:'([^']*)'|\"([^\"]*)\"|([^,]+))",
-                raw_args):
-            key = am.group(1)
-            val = next((x for x in am.groups()[1:] if x is not None), "")
-            val = val.strip()
-            if val.lower() in ("true", "false"):
-                args[key] = val.lower() == "true"
-            else:
-                args[key] = val
+        if raw_args.startswith("{"):
+            try:
+                args = json.loads(raw_args)
+            except Exception:
+                try:
+                    args = json.loads(raw_args.replace("'", '"'))
+                except Exception:
+                    args = {}
+        elif raw_args.startswith("("):
+            for am in re.finditer(
+                    r"([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:'([^']*)'|\"([^\"]*)\"|([^,)]+))",
+                    raw_args[1:-1]):
+                key = am.group(1)
+                val = next((x for x in am.groups()[1:] if x is not None), "")
+                val = val.strip()
+                if val.lower() in ("true", "false"):
+                    args[key] = val.lower() == "true"
+                else:
+                    args[key] = val
         out.append({"name": name, "args": args})
     return out
 
