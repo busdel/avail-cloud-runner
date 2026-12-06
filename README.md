@@ -65,9 +65,9 @@ missingness handled as data instead of discarded or fabricated.
   14 missing-data strategies and 11 meta-learners.
 - **Role-separated public evidence** &mdash; **MetaCardis** (n=1087;
   reproduction + coverage), **AVAIL cohort** (n=150; application check),
-  **OpenNeuro ds004392** (n=53; imaging-only failure audit), and
-  **OpenNeuro ds004856** (n=295 labelled; coverage audit). ds004856 is not a
-  performance claim.
+  **HMP2 / IBD** (n=131; external method validation), and
+  **OpenNeuro ds000030** (n=272; boundary test with natural but modest
+  missingness). ds000030 is not an independent validation claim.
 - **Group-aware readouts** &mdash; every run reports HC / MCI / PDD breakdowns:
   coverage by group, per-class one-vs-rest AUC, and group profiles of the top
   differential features (with individual subjects shown).
@@ -88,8 +88,8 @@ See [docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) for definitions
 | AVAIL application paired ΔAUC | +0.014 [−0.107, 0.122] | inconclusive |
 | AVAIL HC vs PDD | 0.850 all / 0.795 complete | dedicated binary contrast |
 | HMP2 / IBD 3-class | 0.633 all / 0.557 complete | external method-validation cohort |
-| ds004392 3-class | 0.386 | imaging-only failure audit |
-| ds004392 binary PDD vs rest | 0.850–0.900, exploratory | 5 PDD cases; not validation |
+| ds000030 4-class | 0.613 SimpleMean / 0.629 RWAF | boundary test; interval crosses zero |
+| ds000030 controls vs bipolar | 0.699 SimpleMean / 0.728 RWAF | exploratory sensitivity contrast |
 
 The take-home message is **coverage, role-separated validation and honest
 failure reporting**, not a state-of-the-art 3-class leaderboard. The software
@@ -97,11 +97,12 @@ and reproducible evaluation protocol are the contribution.
 
 ### Limitations
 
-- ds004392 has only five PDD cases; binary PDD results are exploratory.
-- ds004856 has zero positive complete cases; it is a coverage audit only.
+- ds000030 has only 14 participants with partial coverage; it is a boundary
+  test, not a second strongly incomplete cohort.
+- The ds000030 gain is small and its paired bootstrap interval crosses zero.
 - The AVAIL cohort is an application/regression check, not external validation.
-- Factorial-grid evidence is reported for the active cohorts; ds005892 is
-  archived and is not part of the current scope.
+- The HMP2 direction was not stable across repeated splits; SimpleMean remains
+  the safer default there.
 
 ## Validation suite and coverage audit
 
@@ -111,8 +112,8 @@ The reference evaluation uses role-separated evidence rather than a leaderboard:
 |---|---:|---|
 | **MetaCardis** | 1087 (CC 536) | natural, informative missingness |
 | **AVAIL cohort** | 150 | end-to-end software use; no new biology |
-| **OpenNeuro ds004392** | 53 | imaging-only transfer; failure handling |
-| **OpenNeuro ds004856** | 295 labeled | complete-case bias only |
+| **HMP2 / IBD** | 131 (CC 82) | external method validation |
+| **OpenNeuro ds000030** | 272 (CC 258) | boundary test; natural but modest missingness |
 
 The **ds004856 coverage audit** is intentionally not a performance result.
 Its processed OpenNeuro tables contain 295 amyloid-labeled subjects, but the
@@ -279,9 +280,12 @@ Imaging is first-class: raw rs-fMRI and T1 volumes are processed end-to-end
 ## LLM advisor
 
 Optional AI automation (model selection, biomarker literature synthesis, results
-interpretation). Any OpenAI-compatible endpoint works; Gemini is the default and
-**Groq/OpenRouter free tiers** are automatic fallbacks on quota or provider
-outages.
+interpretation). Any OpenAI-compatible endpoint works. Supported defaults are
+Gemini 3.6 Flash, DeepSeek Chat, OpenAI GPT-4o mini, Groq GPT-OSS-120B,
+OpenRouter Nemotron 3 Super 120B and **local Gemma 3 4B through Ollama**. The
+local Gemma path needs no API key and keeps the explanation on the user machine.
+The package-level chat agent refuses clinical-advice requests before any model
+call.
 
 ```bash
 avail-omics set-key            # saves to ~/.config/avail/llm_key (0600)
@@ -289,6 +293,16 @@ avail-omics report --out results   # llm_advisor.json + llm_advisor_report.md
 avail-omics chat --out results     # results-grounded Dr. AVAIL agent
 avail-omics figures --out results
 avail-omics advise  --out results
+```
+
+Local Gemma:
+
+```bash
+ollama pull gemma3:4b
+ollama serve
+export AVAIL_LLM_PROVIDER=gemma
+export AVAIL_LLM_MODEL=gemma3:4b
+avail-omics chat --out results
 ```
 
 ## Documentation
@@ -310,8 +324,8 @@ avail-omics advise  --out results
 
 External datasets and methods used by the platform and the demo:
 
-- **OpenNeuro ds004392** — Wylie KP et al., *Parkinson's disease, functional
-  connectivity, and cognition* (CC0) — [DOI 10.18112/openneuro.ds004392.v1.0.2](https://doi.org/10.18112/openneuro.ds004392.v1.0.2)
+- **OpenNeuro ds000030** — Poldrack RA et al., *A phenome-wide examination of
+  neural and cognitive function* (CC0) — [DOI 10.1038/sdata.2016.110](https://doi.org/10.1038/sdata.2016.110)
 - **Schaefer atlas** — [DOI 10.1093/cercor/bhx179](https://doi.org/10.1093/cercor/bhx179)
 - **Nilearn** — [DOI 10.3389/fninf.2014.00014](https://doi.org/10.3389/fninf.2014.00014) ·
   **AFNI** — [DOI 10.1006/cbmr.1996.0014](https://doi.org/10.1006/cbmr.1996.0014) ·

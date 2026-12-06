@@ -12,8 +12,7 @@ data are redistributed.
 | **MetaCardis** | 1087 (complete-case 536) | reproduction and natural informative missingness |
 | **HMP2 / IBD** | 131 (complete-block 82) | external method-validation cohort |
 | **AVAIL cohort** | 150 (147 with >=1 modality) | end-to-end software use; no new biology |
-| **OpenNeuro ds004392** | 53 with imaging | imaging-only transfer / failure audit |
-| **OpenNeuro ds004856** | 295 labelled (complete-case 60) | complete-case bias only; no performance claim |
+| **OpenNeuro ds000030** | 272 (complete-case 258) | boundary test; natural but modest missingness |
 
 ### MetaCardis
 - Role: anchor cohort; six modalities.
@@ -30,28 +29,17 @@ data are redistributed.
   distinct. This is not a new biological claim.
 - Source/access: HMP2/IBD Multi'omics Database; derived aggregate tables only.
 
-### OpenNeuro ds004392
-- Role: imaging-only failure audit; not a performance-validation cohort.
-- OpenNeuro DOI: `10.18112/openneuro.ds004392.v1.0.2` (CC0).
-- 58 subjects in the processed metadata; 53 have usable imaging features.
-- Imaging-only class counts: 5 PDD, 36 PD-MCI, 12 PD-NC.
-- Features: 342 Schaefer-100 (17-network) rs-fMRI connectivity summaries
-  (within/between-network full and partial correlation summaries).
-- The 3-class 11-model macro-AUC is 0.386, below chance; a permutation check is
-  consistent with no detectable transfer. Exploratory binary PDD contrasts
-  are reported separately and are not a validation claim.
-
-### OpenNeuro ds004856
-- Role: coverage audit only; no AUC is estimated as a biological performance
-  claim.
-- OpenNeuro DOI: `10.18112/openneuro.ds004856.v1.3.0` (CC0).
-- 295 amyloid-labelled subjects: 115 positive, 180 negative.
-- Modalities: MRI (222), tau (60), cognition (295).
-- Complete-case intersection (MRI + tau + cognition): 60 subjects, **zero
-  amyloid-positive**; all 73 MRI-absent subjects are positive. A single
-  availability indicator reaches AUC 0.82, so complete-case and all-subject
-  AUCs are structurally confounded. This cohort is retained only to demonstrate
-  why complete-case analysis can be non-estimable.
+### OpenNeuro ds000030
+- Role: boundary test with natural but modest missingness; not independent
+  validation.
+- Source: OpenNeuro ds000030 / UCLA Consortium for Neuropsychiatric Phenomics;
+  citation Poldrack et al., Sci Data 2016;3:160110.
+- 272 participants: 130 controls, 50 schizophrenia, 49 bipolar disorder and
+  43 ADHD.
+- Modalities: T1w (265), DWI (262) and resting-state fMRI (268); 258 complete
+  cases. The resting-state block did not separate the four classes.
+- The four-class RWAF versus SimpleMean difference is positive but exploratory;
+  its paired bootstrap interval crosses zero.
 
 ### AVAIL cohort
 - Role: companion application/regression check; biological interpretation
@@ -149,9 +137,9 @@ the reference protocol also reports the n=147 sensitivity.
   scripts under `02_MAKALE2/figur_scriptleri/`.
 
 ## 4. Limitations
-- ds004392 has only five PDD cases; binary PDD signals are exploratory.
-- ds004856 has zero positive complete cases; it cannot support a performance
-  claim.
+- ds000030 has only 14 participants with partial coverage; it is a boundary
+  test, not a strong missingness cohort.
+- The ds000030 gain is small and its paired bootstrap interval crosses zero.
 - AVAIL cohort results are an application/regression check, not external
   validation.
 - HMP2/IBD is a method-validation cohort, not a new biological claim.

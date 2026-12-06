@@ -17,6 +17,10 @@
 - **Fusion advisor**: deterministic `fusion-advise` / `fusion-run` commands
   for choosing between equal-weight SimpleMean and reliability-weighted
   availability fusion. The public demo does not execute them.
+- **Local Gemma explanation**: optional `AVAIL_LLM_PROVIDER=gemma` path through
+  Ollama, with no API key and no data leaving the machine.
+- **Clinical-advice guardrail**: the chat agent refuses diagnosis, treatment or
+  dosing questions before any model call.
 - **Download / About / References**: package, data-protection statement, and
   citations.
 
