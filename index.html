@@ -2,35 +2,101 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AVAIL-AI · availability-aware multimodal learning</title>
 <style>
-:root{--ink:#10263d;--muted:#5f7185;--line:#dbe4ee;--soft:#f5f8fb;--blue:#2E5A87;--teal:#2f7d74}
-*{box-sizing:border-box}body{margin:0;background:#fbfdff;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-a{color:var(--blue)}.wrap{max-width:1120px;margin:0 auto;padding:22px}
-.hero{background:linear-gradient(135deg,#10263d,#2E5A87 62%,#2f7d74);border-radius:20px;padding:30px 34px;color:#fff;box-shadow:0 18px 40px rgba(16,38,61,.18);margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}.brand img{width:52px;height:52px;border-radius:13px;border:1px solid rgba(255,255,255,.25)}
-.brand span{font-size:13px;font-weight:700;color:#eaf6ff}.kicker{letter-spacing:.16em;font-size:11px;font-weight:700;color:#b9e2dc;text-transform:uppercase}
-.hero h1{font-size:34px;line-height:1.1;margin:8px 0}.hero p{max-width:800px;color:#dbe9f5;margin:0}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pill{font-size:11px;font-weight:600;color:#eaf6ff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:999px;padding:4px 9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-.box h2{font-size:16px;margin:0 0 6px}.box p{color:var(--muted);font-size:13px;margin:0 0 10px}.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;border-radius:9px;padding:8px 12px;font-weight:700;font-size:13px}.btn.alt{background:var(--teal)}
-.footer{border-top:1px solid var(--line);margin-top:26px;padding-top:12px;font-size:11px;color:#6b7c8f}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.hero-actions form{display:inline-block;margin:0}.hero-actions .btn{border:0;cursor:pointer;font-family:inherit}
+:root{--ink:#10263d;--muted:#5f7185;--line:#dbe4ee;--soft:#f5f8fb;--blue:#2E5A87;--teal:#2f7d74;--gold:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:#fbfdff;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:22px}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 2px 18px;border-bottom:1px solid var(--line)}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.nav img{width:36px;height:36px;border-radius:10px}
+.nav .links{margin-left:auto;display:flex;gap:18px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.hero{background:linear-gradient(135deg,#0d2239,#23547d 60%,#2f7d74);border-radius:22px;padding:38px 38px 34px;color:#fff;box-shadow:0 22px 55px rgba(16,38,61,.2);margin:18px 0 18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(56,225,198,.28),transparent 65%)}
+.kicker{letter-spacing:.17em;font-size:11px;font-weight:800;color:#b9e2dc;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0 12px;max-width:850px;letter-spacing:-.02em}
+.hero p{max-width:760px;color:#dbe9f5;margin:0;font-size:16px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;background:#fff;color:#12324d;border-radius:10px;padding:10px 15px;font-weight:800;font-size:13px;border:1px solid transparent}
+.btn.alt{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn.teal{background:#2f7d74;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:11px;font-weight:700;color:#eaf6ff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:999px;padding:5px 10px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 22px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.metric b{display:block;font-size:25px;letter-spacing:-.02em;color:var(--blue)}
+.metric span{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+.section{padding:24px 0;border-top:1px solid var(--line)}
+.section h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.section .lead{color:var(--muted);margin:0 0 16px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(16,38,61,.04)}
+.card h3{font-size:16px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(47,125,116,.1);color:var(--teal);margin-bottom:8px}
+.tag.blue{background:rgba(46,90,135,.1);color:var(--blue)}
+.tag.gold{background:rgba(183,121,31,.12);color:var(--gold)}
+.table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+.table th{text-align:left;background:var(--soft);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:10px 12px}
+.table td{padding:10px 12px;border-top:1px solid var(--line)}
+.code{background:#0d2239;color:#d7e8f7;border-radius:12px;padding:14px 16px;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 0 8px;font-size:12px;color:#6b7c8f;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:640px){.hero{padding:28px 22px}.nav .links{gap:12px}.metric b{font-size:21px}}
 </style></head><body><div class="wrap">
-<div class="hero">
- <div class="brand"><img src="logo.png" alt="AVAIL"><span>AVAIL-AI</span></div>
+<nav class="nav">
+ <div class="brand"><img src="logo.png" alt="AVAIL-AI"><span>AVAIL-AI</span></div>
+ <div class="links"><a href="demo/">Demo</a><a href="docs/WEBAPP.md">Platform</a><a href="docs/DATASETS_AND_METHODS.md">Methods</a><a href="https://github.com/busdel/avail-cloud-runner">GitHub</a><a href="https://pypi.org/project/avail-omics/">PyPI</a></div>
+</nav>
+
+<section class="hero">
  <div class="kicker">Research software · multimodal clinical data</div>
  <h1>Availability-aware learning for incomplete cohorts</h1>
- <p>Keep every subject with at least one modality, represent missingness explicitly, and report failure instead of hiding it.</p>
- <div class="hero-actions">
+ <p>Keep every subject with at least one modality, represent missingness explicitly, and test whether reliability-weighted fusion actually helps. Four cohorts, ten fusion strategies, and an open Python toolkit.</p>
+ <div class="actions">
+  <a class="btn" href="https://avail-ai.onrender.com/">Open the platform</a>
+  <a class="btn alt" href="demo/">Public demo</a>
+  <a class="btn alt" href="https://pypi.org/project/avail-omics/">Install from PyPI</a>
  </div>
- <div class="hero-actions"><a class="btn" href="https://avail-ai.onrender.com/#upload">Run live CPU demo →</a> <a class="btn alt" href="demo/">Open public demo</a></div>
- <div class="pills"><span class="pill">Research use only</span><span class="pill">Not a medical device</span><span class="pill">Open source</span><span class="pill">Reproducible</span></div>
+ <div class="pills"><span class="pill">Research use only</span><span class="pill">Not a medical device</span><span class="pill">MIT license</span><span class="pill">v1.10.0</span><span class="pill">Local Gemma option</span></div>
+</section>
+
+<div class="metrics">
+ <div class="metric"><b>4</b><span>Cohorts audited</span></div>
+ <div class="metric"><b>11</b><span>Meta-learners</span></div>
+ <div class="metric"><b>10</b><span>Fusion strategies</span></div>
+ <div class="metric"><b>3</b><span>Missingness simulations</span></div>
 </div>
-<div class="grid">
- <div class="box"><h2>Public demo</h2><p>Static preview of the analysis workspace, Dr. AVAIL assistant and Imageomics view. No account and no uploads.</p><a class="btn" href="demo/">Open demo</a></div>
- <div class="box"><h2>Cloud runner demo</h2><p>Original cloud-runner landing, restored as a static demo with package, platform and deployment links.</p><a class="btn alt" href="cloud-runner/">Open cloud runner</a></div>
- <div class="box"><h2>Documentation</h2><p>Datasets, methods, privacy model and reproducible commands.</p><a class="btn alt" href="docs/DATASETS_AND_METHODS.md">Read documentation</a></div>
- <div class="box"><h2>Python package</h2><p>Install the reusable pipeline: <code>pip install -U avail-omics</code> · Python ≥3.9 · v1.10.0 · fusion advisor · local Gemma · clinical-advice guardrail.</p><a class="btn alt" href="https://pypi.org/project/avail-omics/">avail-omics on PyPI</a></div>
-</div>
-<div class="footer">AVAIL-AI · research software · no clinical claims · MIT license</div>
+
+<section class="section">
+ <h2>What the platform adds</h2>
+ <p class="lead">The interface is a research workspace, not a diagnostic tool. It exposes the same deterministic pipeline that the package runs locally.</p>
+ <div class="grid">
+  <div class="card"><span class="tag">Fusion advisor</span><h3>SimpleMean or RWAF</h3><p>Reliability dispersion and per-modality AUC decide whether equal weighting or reliability-weighted availability fusion is the safer default.</p><a class="btn teal" href="https://avail-ai.onrender.com/#upload">Open the demo</a></div>
+  <div class="card"><span class="tag blue">Local or hosted</span><h3>Gemma explanation</h3><p>Use local Ollama, the Cloudflare Workers AI proxy, or a hosted key. The language model explains the advisor output; it cannot change the decision.</p><a class="btn teal" href="docs/WEBAPP.md">Read the platform notes</a></div>
+  <div class="card"><span class="tag gold">Guardrails</span><h3>No clinical advice</h3><p>Clinical-advice requests are refused before any model call. No test labels, no weight changes, no autonomous clinical decision.</p><a class="btn teal" href="docs/DATASETS_AND_METHODS.md">Methods and limits</a></div>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Current evidence, without a universal claim</h2>
+ <p class="lead">The four-cohort audit is deliberately conditional. HMP2 was not stable across repeated splits; ds000030 is a boundary test, not independent validation.</p>
+ <table class="table">
+  <tr><th>Cohort</th><th>SimpleMean</th><th>RWAF</th><th>Reading</th></tr>
+  <tr><td>AVAIL (n=150)</td><td>0.6785</td><td>0.7260</td><td>clear gain</td></tr>
+  <tr><td>MetaCardis (n=1087)</td><td>0.9370</td><td>0.9658</td><td>clear gain</td></tr>
+  <tr><td>HMP2 (n=131)</td><td>0.6592</td><td>0.6519</td><td>not stable across splits</td></tr>
+  <tr><td>ds000030 (n=272)</td><td>0.6131</td><td>0.6274</td><td>exploratory; interval crosses zero</td></tr>
+ </table>
+</section>
+
+<section class="section">
+ <h2>Start here</h2>
+ <div class="grid">
+  <div class="card"><h3>Python package</h3><p>Core is CPU-only; optional deep, imaging, radiomics and advisor-agent extras.</p><div class="code">pip install -U avail-omics<br>avail-omics fusion-advise --base base.tsv --labels labels.tsv --out advisor</div></div>
+  <div class="card"><h3>Local Gemma</h3><p>Keep the explanation on your machine. Ollama serves an OpenAI-compatible endpoint; no API key is required.</p><div class="code">ollama pull gemma3:4b<br>ollama serve<br>export AVAIL_LLM_PROVIDER=gemma</div></div>
+  <div class="card"><h3>Documentation</h3><p>Datasets, privacy model, deployment tiers, package interface and the exact commands behind the tables.</p><a class="btn teal" href="docs/DATASETS_AND_METHODS.md">Read the documentation</a></div>
+ </div>
+</section>
+
+<div class="footer"><span>AVAIL-AI · research software · no clinical claims · MIT license</span><span><a href="https://github.com/busdel/avail-cloud-runner">GitHub</a> · <a href="https://pypi.org/project/avail-omics/">PyPI</a> · <a href="docs/WEBAPP.md">Web platform</a></span></div>
 </div>
 </body></html>

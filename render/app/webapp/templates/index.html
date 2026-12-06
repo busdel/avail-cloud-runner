@@ -166,8 +166,7 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
 .tcard b{display:block;margin-bottom:.3rem;font-size:.95rem}
 .tcard p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
 @media (prefers-reduced-motion: no-preference){
- .will-reveal{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
- .will-reveal.in{opacity:1;transform:none}
+ .will-reveal{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
 }
 @media (prefers-reduced-motion: reduce){.will-reveal{opacity:1;transform:none}}
 
@@ -205,7 +204,7 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
   <span class="pill"><span class="dot"></span>Availability-aware · Multi-omics · AI-assisted</span>
   <h1>Integrate <span class="grad">incomplete multi-omics data</span><br>without dropping measured subjects.</h1>
   <p>16S rRNA · shotgun metagenomics · KEGG modules · fMRI connectivity · any tabular omics layer.
-  Eleven meta-learners, SHAP biomarkers, PubMed-backed AI reports  -  fully automated.</p>
+  Eleven meta-learners, four audited cohorts, SHAP biomarkers, deterministic fusion advisor, optional local Gemma explanation  -  fully automated.</p>
   <div class="term" id="term"></div>
   <div class="cta">
    <a class="btn btn-primary" href="#upload">Run the demo</a>
@@ -226,8 +225,8 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
   <div class="stats">
    <div class="stat"><div class="n" data-count="11">0</div><div class="k">Meta-learners</div></div>
    <div class="stat"><div class="n" data-count="14">0</div><div class="k">Missing-data strategies</div></div>
-   <div class="stat"><div class="n" data-count="5">0</div><div class="k">Ladder rungs</div></div>
-   <div class="stat"><div class="n" data-count="4">0</div><div class="k">External cohorts</div></div>
+   <div class="stat"><div class="n" data-count="4">0</div><div class="k">Cohorts audited</div></div>
+   <div class="stat"><div class="n" data-count="4">0</div><div class="k">Tabular baselines</div></div>
   </div>
   <div class="pipeline">
    <span class="pstep"><span class="ic">{{ icon('brain','ic') }}</span>Raw imaging <small style="color:var(--muted)">(optional)</small></span><span class="pflow">{{ icon('chevron','ic') }}</span>
@@ -278,11 +277,11 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
  <div class="aiflow">{{ icon('chevron','ic') }}</div>
  <div class="aistep"><div class="ais">{{ icon('chart','ic') }}</div><b>2 · Pure ML benchmark</b><small>No language model here  -  honest, leak-free numbers from 11 meta-learners.</small></div>
  <div class="aiflow">{{ icon('chevron','ic') }}</div>
- <div class="aistep"><div class="ais">{{ icon('brain','ic') }}</div><b>3 · Model decision</b><small>The assistant recommends a model with rationale and caveats.</small></div>
+ <div class="aistep"><div class="ais">{{ icon('chart','ic') }}</div><b>3 · Fusion advisor</b><small>Deterministic SimpleMean versus reliability-weighted fusion; no LLM in the decision path.</small></div>
  <div class="aiflow">{{ icon('chevron','ic') }}</div>
- <div class="aistep"><div class="ais">{{ icon('brain','ic') }}</div><b>4 · Literature-backed biomarkers</b><small>PubMed + EuropePMC + OpenAlex + Semantic Scholar  -  no invented references.</small></div>
+ <div class="aistep"><div class="ais">{{ icon('brain','ic') }}</div><b>4 · Optional explanation</b><small>Gemma via local Ollama, Cloudflare Workers AI or a hosted provider; the decision stays fixed.</small></div>
  <div class="aiflow">{{ icon('chevron','ic') }}</div>
- <div class="aistep"><div class="ais">{{ icon('brain','ic') }}</div><b>5 · Ask the assistant</b><small>RAG-grounded chat with your results, sources shown.</small></div>
+ <div class="aistep"><div class="ais">{{ icon('shield','ic') }}</div><b>5 · Guardrails</b><small>No clinical advice, no test labels, no weight changes; research use only.</small></div>
 </div>
 </div>
 
@@ -525,18 +524,12 @@ optionally benchmark Google&rsquo;s zero-shot TimesFM-3 representation against t
  <div class="eyebrow">Citations</div>
  <h2 class="sec">References &amp; data sources</h2>
  <div class="tgrid">
-  <div class="tcard"><b>OpenNeuro ds004392</b>
-   <p>Wylie KP, Kluger BM, Medina LD, Holden SK, Kronberg E, Tregellas JR,
-   Buard I. <i>Parkinson's disease, functional connectivity, and
-   cognition.</i> OpenNeuro (CC0).<br>
-   <a href="https://doi.org/10.18112/openneuro.ds004392.v1.0.2" target="_blank" rel="noopener">DOI 10.18112/openneuro.ds004392.v1.0.2</a> ·
-   <a href="https://openneuro.org/datasets/ds004392" target="_blank" rel="noopener">dataset page</a></p></div>
-  <div class="tcard"><b>OpenNeuro ds005892</b>
-   <p>Kemp AS, Eubank J, Younus Y, Galvin JE, Prior FW, Larson-Prior LJ.
-   <i>Resting-state MRI from HC, PD-NC and PD-MCI cohorts.</i> OpenNeuro
+  <div class="tcard"><b>OpenNeuro ds000030</b>
+   <p>Poldrack RA, Congdon E, Triplett W, et al. <i>A phenome-wide
+   examination of neural and cognitive function.</i> Sci Data 2016;3:160110
    (CC0).<br>
-   <a href="https://doi.org/10.18112/openneuro.ds005892.v1.0.0" target="_blank" rel="noopener">DOI 10.18112/openneuro.ds005892.v1.0.0</a> ·
-   <a href="https://openneuro.org/datasets/ds005892" target="_blank" rel="noopener">dataset page</a></p></div>
+   <a href="https://doi.org/10.1038/sdata.2016.110" target="_blank" rel="noopener">DOI 10.1038/sdata.2016.110</a> ·
+   <a href="https://openneuro.org/datasets/ds000030" target="_blank" rel="noopener">dataset page</a></p></div>
   <div class="tcard"><b>Own-cohort demo excerpt</b>
    <p>De-identified excerpt of our multi-site Parkinson's cohort
    (remapped IDs, binned age/education). Citation follows the companion
