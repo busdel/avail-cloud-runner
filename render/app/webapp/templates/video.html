@@ -19,30 +19,27 @@ h2{font-size:1.05rem;margin:1.6rem 0 .4rem}
 <div class="top"><img src="/static/logo.png" alt="AVAIL-AI"><b>AVAIL-AI interface tour</b>
 <div style="flex:1"></div><a href="/">&larr; back to the app</a></div>
 <div class="card">
-<video id="tour" controls autoplay muted playsinline preload="auto" poster="/static/poster_title.png">
- <source src="/static/avail_video_v4.mp4" type="video/mp4">
- <source src="/static/avail_video_v4_720.mp4" type="video/mp4">
- <source src="/static/avail_video_v4.webm" type="video/webm">
+<video id="tour" controls autoplay muted playsinline preload="auto" poster="/static/avail_video_v5.png">
+ <source src="/static/avail_video_v5.mp4" type="video/mp4">
+ <source src="/static/avail_video_v5_720.mp4" type="video/mp4">
  Your browser does not support embedded video. Use the download links below.
 </video>
-<p>36 s · captions and English voice-over · current interface.</p>
-<a class="btn" href="/static/avail_video_v4.mp4" download>Download MP4 (1080p)</a>
-<a class="btn" href="/static/avail_video_v4_720.mp4" download>Download MP4 (720p)</a>
-<a class="btn" href="/static/avail_video_v4.webm" download>Download WebM</a>
+<p>16 s · silent captioned tour · four-cohort fusion audit.</p>
+<a class="btn" href="/static/avail_video_v5.mp4" download>Download MP4 (1080p)</a>
+<a class="btn" href="/static/avail_video_v5_720.mp4" download>Download MP4 (720p)</a>
 <a class="btn" href="/video-compat">Compatibility view</a>
 </div>
 <div class="card" id="compat-box" style="display:none;margin-top:1rem">
 <p style="color:var(--ink);font-weight:700;margin:.1rem 0 .6rem">Compatibility playback (automatic)</p>
-<img id="compat-img" style="width:100%;border-radius:12px;display:block" src="/static/avail_video_v4.png" alt="AVAIL-AI interface tour (image-based playback)">
+<img id="compat-img" style="width:100%;border-radius:12px;display:block" src="/static/avail_video_v5.png" alt="AVAIL-AI interface tour (image-based playback)">
 <p>The video layer is black on this device, so the same tour is shown as
-image-based playback. <button class="btn" id="compat-sound" type="button">Play with sound</button></p>
-<audio id="compat-audio" src="/static/avail_video_v4.m4a" preload="auto"></audio>
+image-based playback.</p>
+
 </div>
 <script>
 (function(){
   const v=document.getElementById('tour');
   const box=document.getElementById('compat-box');
-  const vo=document.getElementById('compat-audio');
   const force=new URLSearchParams(location.search).get('compat')==='1';
   let black=0, timer=null;
   function showCompat(){
@@ -73,11 +70,7 @@ image-based playback. <button class="btn" id="compat-sound" type="button">Play w
     v.addEventListener('playing',()=>setTimeout(sample,500));
     v.addEventListener('error',showCompat);
   }
-  document.getElementById('compat-sound').addEventListener('click',()=>{
-    const img=document.getElementById('compat-img');
-    img.src='/static/avail_video_v4.png?t='+Date.now();
-    vo.currentTime=0; vo.play().catch(()=>{});
-  });
+
 })();
 </script>
 </div></body></html>

@@ -18,21 +18,17 @@ button.btn{cursor:pointer;font:inherit}
 <div class="top"><img src="/static/logo.png" alt="AVAIL-AI"><b>AVAIL-AI tour - compatibility playback</b>
 <div style="flex:1"></div><a href="/">&larr; back to the app</a> · <a href="/video">video page</a></div>
 <div class="card">
-<img id="tour" src="/static/avail_video_v4.png" alt="AVAIL-AI interface tour (image-based playback)">
+<img id="tour" src="/static/avail_video_v5.png" alt="AVAIL-AI interface tour (image-based playback)">
 <p>Image-based playback (no video decoding) - this renders even when a GPU driver
-shows a black video layer. It loops automatically; use the button to restart it
-together with the English voice-over.</p>
-<button class="btn" id="restart">Restart with sound</button>
-<a class="btn" href="/static/avail_video_v4.png" download>Download animation (APNG)</a>
-<a class="btn" href="/static/avail_video_v4.m4a" download>Download audio (M4A)</a>
-<audio id="vo" src="/static/avail_video_v4.m4a" preload="auto"></audio>
+shows a black video layer. It shows the current static tour poster.</p>
+<button class="btn" id="restart">Restart poster</button>
+<a class="btn" href="/static/avail_video_v5.png" download>Download poster (PNG)</a>
 </div>
 </div>
 <script>
-const img=document.getElementById('tour'), vo=document.getElementById('vo');
+const img=document.getElementById('tour');
 document.getElementById('restart').addEventListener('click',()=>{
-  img.src='/static/avail_video_v4.png?t='+Date.now();
-  vo.currentTime=0; vo.play().catch(()=>{});
+  img.src='/static/avail_video_v5.png?t='+Date.now();
 });
 </script>
 </body></html>

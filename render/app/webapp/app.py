@@ -429,12 +429,6 @@ def tour_page():
     return _render("tour.html")
 
 
-@app.route("/static/avail_video.mp4")
-@app.route("/static/avail_video_2026.mp4")
-def legacy_video_redirect():
-    return redirect(url_for("video_page"))
-
-
 @app.route("/video")
 def video_page():
     return _render("video.html")
