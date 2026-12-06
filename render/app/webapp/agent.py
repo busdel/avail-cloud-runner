@@ -506,7 +506,9 @@ def _parse_text_tool_calls(text):
                 args = json.loads(raw_args)
             except Exception:
                 try:
-                    args = json.loads(raw_args.replace("'", '"'))
+                    fixed = re.sub(r'([{,])\s*([A-Za-z_][A-Za-z0-9_]*)\s*:',
+                                   r'\1"\2":', raw_args)
+                    args = json.loads(fixed.replace("'", '"'))
                 except Exception:
                     args = {}
         elif raw_args.startswith("("):
