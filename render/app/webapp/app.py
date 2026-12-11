@@ -20,6 +20,7 @@ import queue
 import re
 import secrets
 import shutil
+import stat
 import subprocess
 import sys
 import threading
@@ -244,7 +245,8 @@ def _external_validation_summary():
          "n=164 · microbiome + pathways + imaging features · real missingness",
          "https://pubmed.ncbi.nlm.nih.gov/37315112/"),
         ("HMP2 IBD (CD / UC / nonIBD)", "hmp2_avail", "hmp2_avail",
-         "n=130 · 5 omics layers · genuine sample loss (106/130, 90/130)",
+         "n=131 · three blocks · development/threshold cohort; the five-seed "
+         "result is negative, so this is not independent external validation",
          "https://pubmed.ncbi.nlm.nih.gov/31142855/"),
         ("MetaCardis (IHD vs CTRL)", "metacardis_results", "metacardis_results",
          "n=1087 · clinical + serum + gut metagenome + urine · informative "
@@ -314,6 +316,32 @@ def _worker_api(url, path, token, method="GET", data=None, timeout=30):
 _worker_poller_started = False
 
 
+def _safe_tar_extract(tf, base):
+    """Extract only regular files, without links or path traversal."""
+    import os
+    base = Path(base).resolve()
+    for m in tf.getmembers():
+        if not m.isfile() or m.issym() or m.islnk():
+            continue
+        name = m.name.replace("\\", "/")
+        if name.startswith("avail_results/"):
+            name = name[len("avail_results/"):]
+        name = name.lstrip("./")
+        if not name or name.startswith("/"):
+            continue
+        parts = Path(name).parts
+        if any(p in ("..", "") for p in parts):
+            continue
+        dest = (base / name).resolve()
+        try:
+            if os.path.commonpath([str(base), str(dest)]) != str(base):
+                continue
+        except ValueError:
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tf.extract(m, base)
+
+
 def _ensure_worker_poller():
     global _worker_poller_started
     if _worker_poller_started:
@@ -343,14 +371,7 @@ def _ensure_worker_poller():
                                               mode="r:gz") as tf:
                                 base = (jd.parent / "avail_results").resolve()
                                 base.mkdir(parents=True, exist_ok=True)
-                                for m in tf.getmembers():
-                                    if m.name.startswith("avail_results/"):
-                                        m.name = m.name[len("avail_results/"):]
-                                    if not m.name:
-                                        continue
-                                    t = (base / m.name).resolve()
-                                    if str(t).startswith(str(base)):
-                                        tf.extract(m, base)
+                                _safe_tar_extract(tf, base)
                             st.update(status="done", note="finished on your server",
                                       finished=datetime.now().isoformat(
                                           timespec="seconds"))
@@ -601,17 +622,23 @@ def _safe_extract(zip_path, dest):
     with zipfile.ZipFile(zip_path) as zf:
         cap = max(5 * MAX_MB, 10240) * 1024 * 1024
         total = 0
+        safe_members = []
         for member in zf.infolist():
             target = (dest / member.filename).resolve()
             if not str(target).startswith(str(dest.resolve()) + os.sep):
                 raise ValueError(f"unsafe path in zip: {member.filename}")
+            mode = member.external_attr >> 16
+            if mode and stat.S_ISLNK(mode):
+                raise ValueError(f"symlink in zip: {member.filename}")
             total += member.file_size
+            safe_members.append(member)
         if total > cap:
             raise ValueError(
                 f"zip expands to {total/1e9:.1f} GB which exceeds the "
                 f"{cap/1e9:.1f} GB safety cap; use the local runner for "
                 f"large imaging cohorts")
-        zf.extractall(dest)
+        for member in safe_members:
+            zf.extract(member, dest)
     return [p.name for p in dest.iterdir()]
 
 
@@ -1890,6 +1917,9 @@ def api_ask():
         return jsonify(answer="No such job.", sources=[])
     if not _can_access(job_id):
         return jsonify(answer="No such job.", sources=[])
+    from webapp.agent import CLINICAL_REFUSAL, is_clinical_advice_request
+    if is_clinical_advice_request(question):
+        return jsonify(answer=CLINICAL_REFUSAL, sources=[])
     # simple per-session rate limit (30 questions / hour)
     key = session.get("_id") or request.remote_addr
     if _rate_limit_exceeded(key):

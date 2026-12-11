@@ -10,12 +10,13 @@ data are redistributed.
 | Cohort | n | Purpose |
 |---|---:|---|
 | **MetaCardis** | 1087 (complete-case 536) | reproduction and natural informative missingness |
-| **HMP2 / IBD** | 131 (complete-block 82) | external method-validation cohort |
+| **HMP2 / IBD** | 131 (complete-block 82) | development/threshold cohort; negative five-seed result |
 | **AVAIL cohort** | 150 (147 with >=1 modality) | end-to-end software use; no new biology |
-| **OpenNeuro ds000030** | 272 (complete-case 258) | boundary test; natural but modest missingness |
+| **UCLA CNP (OpenNeuro ds000030)** | 272 (complete-case 258) | boundary test; natural but modest missingness |
+| **ADNI** | 2419 (complete-case 798) | external structural validation; clinical, MRI, PET and CSF |
 
 ### MetaCardis
-- Role: anchor cohort; six modalities.
+- Role: anchor cohort; seven modalities.
 - `n=1087`, complete-case `n=536`.
 - Missingness is natural and informative and is retained as availability flags.
 - The complete-case arm is a separately trained model on the complete subjects.
@@ -23,13 +24,13 @@ data are redistributed.
   repository does not redistribute raw subject data.
 
 ### HMP2 / IBD
-- Role: external method-validation cohort; 3-class CD/UC/nonIBD.
+- Role: development/threshold cohort with a negative five-seed result; 3-class CD/UC/nonIBD. It is not an independent external replication.
 - `n=131`; complete-block `n=82`; three modality blocks.
 - The all-available and separately trained complete-block arms are kept
   distinct. This is not a new biological claim.
 - Source/access: HMP2/IBD Multi'omics Database; derived aggregate tables only.
 
-### OpenNeuro ds000030
+### UCLA CNP (OpenNeuro ds000030)
 - Role: boundary test with natural but modest missingness; not independent
   validation.
 - Source: OpenNeuro ds000030 / UCLA Consortium for Neuropsychiatric Phenomics;
@@ -40,6 +41,18 @@ data are redistributed.
   cases. The resting-state block did not separate the four classes.
 - The four-class RWAF versus SimpleMean difference is positive but exploratory;
   its paired bootstrap interval crosses zero.
+
+### ADNI (external structural validation)
+- Role: external structural validation, not a biological replication of the
+  AVAIL gut-brain axis.
+- Baseline ADNIMERGE rows: `n=2419`; 542 controls, 1466 MCI and 411 AD.
+- Five blocks: clinical (age, sex, education, APOE4), MRI volumetrics,
+  FDG-PET, amyloid PET (AV45) and CSF (A-beta, tau, p-tau).
+- Block availability: clinical 100%, MRI 96.4%, FDG 62.5%, amyloid 46.8%,
+  CSF 50.2%; complete-case 798.
+- The advisor selected SimpleMean because D=0.049. SimpleMean 0.7106 versus
+  RWAF 0.7110 (tie). This validates the low-dispersion branch only.
+- Access: ADNI data-use agreement; no participant-level data are redistributed.
 
 ### AVAIL cohort
 - Role: companion application/regression check; biological interpretation
@@ -77,7 +90,7 @@ the reference protocol also reports the n=147 sensitivity.
 - For each subject and modality the meta-feature vector stores the `K`
   predicted class probabilities and one availability flag:
   `[p_i1..p_iK, a_i1, ..., p_iM1..p_iMK, a_iM]`.
-- The current four-cohort audit compares SimpleMean, Router, RWAF,
+- The current five-cohort benchmark compares the advisor, SimpleMean, Router, RWAF,
   availability flags with logistic regression, XGBoost, Random Forest, MLP
   and a ModDrop-style XGBoost.
 - The package also retains a broader 11-model suite for compatibility; it is
@@ -131,7 +144,7 @@ the reference protocol also reports the n=147 sensitivity.
   population-inference claims.
 
 ## 3. Reproducibility
-- Package: `avail-omics` (PyPI 1.10.0).
+- Package: `avail-omics` (PyPI 1.10.1).
 - Commands: `avail-omics run-generic`, `avail-omics figures`,
   `avail-omics compare`, `avail-omics report`, `avail-omics fusion-advise`.
 - Source result folders are named in the tables. Random seed defaults are 42;
@@ -140,9 +153,9 @@ the reference protocol also reports the n=147 sensitivity.
   scripts under `02_MAKALE2/figur_scriptleri/`.
 
 ## 4. Limitations
-- ds000030 has only 14 participants with partial coverage; it is a boundary
+- CNP has only 14 participants with partial coverage; it is a boundary
   test, not a strong missingness cohort.
-- The ds000030 gain is small and its paired bootstrap interval crosses zero.
+- The CNP gain is small and its paired bootstrap interval crosses zero.
 - AVAIL cohort results are an application/regression check, not external
   validation.
 - HMP2/IBD is a method-validation cohort, not a new biological claim.

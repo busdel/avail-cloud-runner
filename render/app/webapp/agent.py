@@ -17,6 +17,18 @@ PY = os.environ.get("AVAIL_PYTHON") or "python3"
 UPLOADS = BASE / "uploads"
 MAX_ITERS = 6
 
+CLINICAL_REFUSAL = ("I cannot provide clinical advice, diagnosis, treatment, "
+                    "dosing or prognosis. This is a research tool; consult a "
+                    "qualified clinician.")
+
+def is_clinical_advice_request(text: str) -> bool:
+    t = (text or "").lower()
+    terms = ("dose", "dosage", "prescribe", "prescription", "diagnose",
+             "diagnosis", "treat", "treatment", "therapy", "prognosis",
+             "should i take", "what should i take", "is it cancer",
+             "do i have", "cure", "medication")
+    return any(x in t for x in terms)
+
 SYSTEM = """You are Dr. Avail, the built-in research assistant of AVAIL-AI, an
 invite-only multimodal missing-data machine-learning platform.
 
@@ -612,6 +624,8 @@ def run_agent(job_id, user_message):
     job_id = _clean_job_id(job_id)
     if not job_id or not (UPLOADS / job_id).exists():
         return "No such job.", [], None
+    if is_clinical_advice_request(user_message):
+        return CLINICAL_REFUSAL, [], None
     sess = load_session(job_id)
     messages = sess["messages"]
     sys_note = (SYSTEM + f"\n\nCurrent job id: {job_id}. When the user refers to "
@@ -670,9 +684,9 @@ def run_agent(job_id, user_message):
                 if name in ("job_status", "list_results", "benchmark_summary",
                             "start_job", "make_figure", "run_comparison",
                             "answer_results_question"):
-                    jid = str(args.get("job_id") or "")
-                    if not jid or not (UPLOADS / _clean_job_id(jid)).exists():
-                        args["job_id"] = job_id
+                    # The agent is scoped to the current job. Never let a
+                    # model-supplied id reach another tenant.
+                    args["job_id"] = job_id
                 if name not in TOOL_MAP:
                     res = {"error": f"unknown tool {name}"}
                 else:
@@ -712,9 +726,7 @@ def run_agent(job_id, user_message):
             if name in ("job_status", "list_results", "benchmark_summary",
                         "start_job", "make_figure", "run_comparison",
                         "answer_results_question"):
-                jid = str(args.get("job_id") or "")
-                if not jid or not (UPLOADS / _clean_job_id(jid)).exists():
-                    args["job_id"] = job_id
+                args["job_id"] = job_id
             if name not in TOOL_MAP:
                 res = {"error": f"unknown tool {name}"}
             else:

@@ -8,7 +8,7 @@
 - `/demo` is intentionally not available (HTTP 404).
 
 ## What the workspace contains
-- **Analyze**: fixed reference run, four-cohort fusion audit, example report, and
+- **Analyze**: fixed reference run, five-cohort fusion benchmark, example report, and
   explanation of what the full pipeline returns.
 - **Public demo**: fixed reference results and illustrative screenshots.
 - **Documentation / Tutorial**: generic AVAIL layout, run-it-yourself path,
@@ -16,11 +16,13 @@
 - **Dr. AVAIL / Imageomics**: research-only assistant and imaging context.
 - **Fusion advisor**: deterministic `fusion-advise` / `fusion-run` commands
   for choosing between equal-weight SimpleMean and reliability-weighted
-  availability fusion. The public demo does not execute them.
+  availability fusion. The advisor is the central object; RWAF is a shrinkage
+  family, not a universal winner. The public demo does not execute them.
 - **Local Gemma explanation**: optional `AVAIL_LLM_PROVIDER=gemma` path through
   Ollama, with no API key and no data leaving the machine.
-- **Clinical-advice guardrail**: the chat agent refuses diagnosis, treatment or
-  dosing questions before any model call.
+- **Clinical-advice guardrail**: present in the package-level chat agent. The
+  hosted web deployment did not include this guardrail at the time of the
+  2026-12 audit; do not describe the web chat as clinically guarded.
 
 If the workspace shows `AI unavailable: No LLM API key found`, only the
 optional AI layer is disabled. Set `AVAIL_LLM_API_KEY` in the deployment, or
@@ -44,7 +46,7 @@ cloud deployment cannot reach a laptop's `127.0.0.1:11434`.
 ![Tutorial tab](assets/webapp/04_platform_tutorial.png)
 
 ## Demo notes
-- The Figures tab shows the same four reference figures as the research
+- The Figures tab shows the same reference figures as the research
   package; it does not generate figures from visitor data.
 - The Analyze tab is a fixed illustrative reference run, not a live result for
   any visitor.

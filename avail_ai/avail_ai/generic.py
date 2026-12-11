@@ -188,7 +188,7 @@ def run_generic_pipeline(data_root, out_dir, classes=None, n_estimators=300,
 
     cache = out_dir / "base_predictions_generic.tsv"
     cache_meta = out_dir / "base_predictions_generic.meta.json"
-    ids_fp = hashlib.md5("|".join(sorted(ids)).encode()).hexdigest()[:16]
+    ids_fp = hashlib.md5("|".join(sorted(ids)).encode(), usedforsecurity=False).hexdigest()[:16]
     piv = None
     if cache.exists() and cache_meta.exists():
         try:

@@ -49,16 +49,15 @@ They run on <b style="color:var(--ink)">your own data</b> after the main pipelin
 <div class="card"><b>8 · Decision curves (net benefit)</b>
 <p>Net-benefit curves for the extreme class pair and the middle-class one-vs-rest target across decision thresholds - shows when acting on the model beats treat-all and treat-none.</p></div>
 
-<h2>External validation · public cohorts</h2>
-<p style="color:var(--muted)">The framework is retested on independent, fully public datasets
-(<i>your own study results are never shown here</i>). Numbers update automatically when the benchmarks are re-run.</p>
+<h2>External and boundary cohorts</h2>
+<p style="color:var(--muted)">The framework is retested on public or controlled-access cohorts. ADNI is a structural external validation, not a biological replication of the AVAIL gut-brain axis. Your own study results are never shown here. Stored benchmark numbers update when the benchmarks are re-run.</p>
 {% if external and external.cohorts %}
 {% for c in external.cohorts %}
 <div class="card">
  <b>{{ c.title }}</b>
  <p>{{ c.desc }}<br>
  {% if c.best %}
- <span style="color:var(--teal)">Best non-degenerate model: {{ c.best.model }} · macro-AUC {{ c.best.auc }}</span>
+ <span style="color:var(--teal)">Best model in the stored benchmark: {{ c.best.model }} · macro-AUC {{ c.best.auc }}</span>
  · <a href="{{ c.url }}" target="_blank">source ↗</a>
  {% else %}
  <span style="color:var(--muted)">benchmark pending</span> · <a href="{{ c.url }}" target="_blank">source ↗</a>
@@ -67,6 +66,11 @@ They run on <b style="color:var(--ink)">your own data</b> after the main pipelin
 </div>
 {% endfor %}
 {% endif %}
+<div class="card"><b>ADNI · external structural validation</b>
+<p>n=2419 · clinical + MRI + FDG-PET + amyloid-PET + CSF · low dispersion
+(D=0.049) · advisor selected SimpleMean · SimpleMean 0.7106 versus RWAF 0.7110
+(tie). This validates the low-dispersion branch only; it is not a biological
+replication of the AVAIL gut-brain axis.</p></div>
 {% if external and external.reconstruction %}
 <div class="card"><b>Label-free reconstruction · public 16S (Vascellari)</b>
 <p>No phenotype labels required: masked entries are imputed and compared with the true values.

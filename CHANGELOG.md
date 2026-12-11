@@ -1,3 +1,19 @@
+## 1.10.1
+- Fusion labels are now read from `subject_classes.tsv`; the fusion row set is
+  restricted to base-prediction patients and the class map is written to the
+  summary. This fixes the label-universe mismatch in the web/Colab path.
+- Worker tar extraction rejects symlinks, hardlinks and non-regular members and
+  uses `commonpath` containment.
+- Agent job-scoped tools are forced to the current job, preventing cross-tenant
+  reads.
+- Clinical-advice requests are refused before any model call in `/api/ask` and
+  the agent.
+- Security: MD5 cache fingerprints now declare `usedforsecurity=False`; zip
+  extraction rejects symlinks and extracts only validated members.
+- Colab label construction now uses `results/subject_classes.tsv`.
+- README, landing page, docs and web templates use the reliability-dispersion
+  advisor framing and the external ADNI validation.
+
 ## 1.10.0
 - Deterministic fusion advisor: `avail-omics fusion-advise` recommends
   SimpleMean or Reliability-Weighted Availability Fusion (RWAF) from

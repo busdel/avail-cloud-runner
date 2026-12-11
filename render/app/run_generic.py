@@ -28,21 +28,40 @@ def _run_fusion(out_dir, data_root, rule, explain):
     if not meta.exists():
         meta = data_root / "metadata.csv"
     base = out_dir / "base_predictions_generic.tsv"
+    subject_classes = out_dir / "subject_classes.tsv"
     if not meta.exists() or not base.exists():
         raise FileNotFoundError("metadata or base predictions not found")
-    df = pd.read_csv(meta, sep="\t" if meta.suffix == ".tsv" else ",")
-    id_col = "SampleID" if "SampleID" in df.columns else "sample"
-    group_col = "Group" if "Group" in df.columns else "group"
-    if id_col not in df or group_col not in df:
-        raise ValueError("metadata must contain SampleID and Group")
-    classes = sorted(df[group_col].astype(str).unique())
-    cmap = {c: i for i, c in enumerate(classes)}
-    labels = pd.DataFrame({
-        "patient": df[id_col].astype(str),
-        "y": [cmap[str(x)] for x in df[group_col].astype(str)],
-    })
+    if not subject_classes.exists():
+        raise FileNotFoundError(
+            "subject_classes.tsv not found; refusing to rebuild labels from metadata")
+
+    # The generic pipeline keeps the top three classes in frequency order. Its
+    # authoritative patient -> y -> class map is subject_classes.tsv. Fusion
+    # must use that map, not a fresh alphabetical map over raw metadata.
+    cls = pd.read_csv(subject_classes, sep="\t")
+    needed = {"patient", "y", "class"}
+    if not needed.issubset(cls.columns):
+        raise ValueError("subject_classes.tsv must contain patient, y, class")
+    cls = cls.drop_duplicates("patient")
+    class_rows = (cls[["y", "class"]].drop_duplicates()
+                  .sort_values("y").reset_index(drop=True))
+    classes = [str(x) for x in class_rows["class"].tolist()]
+    k = len(classes)
+    labels = cls[["patient", "y"]].copy()
+    labels["patient"] = labels["patient"].astype(str)
+    labels["y"] = labels["y"].astype(int)
+
+    base_df = pd.read_csv(base, sep="\t")
+    base_df["patient"] = base_df["patient"].astype(str)
+    base_ids = set(base_df["patient"])
+    labels = labels[labels["patient"].isin(base_ids)].copy()
+    if labels.empty:
+        raise ValueError("no labelled base-prediction patients found")
+    if labels["y"].max() >= k or labels["y"].min() < 0:
+        raise ValueError("label index outside the base-prediction class range")
     labels_path = out_dir / "fusion_labels.tsv"
     labels.to_csv(labels_path, sep="\t", index=False)
+
     diag = diagnose_from_tables(str(base), str(labels_path))
     rec = recommend(diag, tau=0.10)
     strategy = rec.strategy if rule == "auto" else rule
@@ -51,15 +70,21 @@ def _run_fusion(out_dir, data_root, rule, explain):
     pred = run_fusion(P, A, reliability, strategy)
     rows = []
     for i, pid in enumerate(ids):
-        row = {"patient": pid, "predicted_class": int(pred[i].argmax())}
-        for k, v in enumerate(pred[i]):
-            row[f"p_{k}"] = float(v)
+        row = {"patient": pid, "predicted_class": int(pred[i].argmax()),
+               "predicted_label": classes[int(pred[i].argmax())]}
+        for j, cname in enumerate(classes):
+            row[f"p_{j}"] = float(pred[i][j])
+            row[f"p_{cname}"] = float(pred[i][j])
         rows.append(row)
     pd.DataFrame(rows).to_csv(out_dir / "fusion_predictions.tsv", sep="\t", index=False)
     payload = {
         "requested_rule": rule,
         "applied_strategy": strategy,
+        "classes": classes,
+        "K": k,
+        "n": int(len(ids)),
         "advisor": rec.to_dict(),
+        "reliability": reliability,
         "beta": 2.0,
         "epsilon": 0.3,
     }
@@ -69,7 +94,7 @@ def _run_fusion(out_dir, data_root, rule, explain):
         from avail_ai.fusion_advisor.agent.tools import explain_tool
         (out_dir / "fusion_explanation.txt").write_text(
             explain_tool(rec.to_dict()) + "\n", encoding="utf-8")
-    print(f"[fusion] rule={rule} applied={strategy} -> {out_dir}", flush=True)
+    print(f"[fusion] rule={rule} applied={strategy} n={len(ids)} -> {out_dir}", flush=True)
 
 
 def _load_fusion_base(base_path, labels_path):
@@ -77,7 +102,9 @@ def _load_fusion_base(base_path, labels_path):
     import pandas as pd
     base = pd.read_csv(base_path, sep="\t")
     lab = pd.read_csv(labels_path, sep="\t")
-    ids = sorted(set(base.patient.astype(str)) | set(lab.patient.astype(str)))
+    base["patient"] = base["patient"].astype(str)
+    lab["patient"] = lab["patient"].astype(str)
+    ids = sorted(set(base["patient"]))
     mods = sorted(base.modality.astype(str).unique())
     K = len([c for c in base.columns if c.startswith("p_")])
     P = np.zeros((len(ids), len(mods), K), dtype=float)
@@ -89,10 +116,12 @@ def _load_fusion_base(base_path, labels_path):
         j = mm[str(r.modality)]
         P[i, j] = [float(r[f"p_{k}"]) for k in range(K)]
         A[i, j] = True
-    ymap = dict(zip(lab.patient.astype(str), lab.y.astype(int)))
-    y = np.array([ymap[i] for i in ids])
+    ymap = dict(zip(lab.patient, lab.y.astype(int)))
+    missing = [i for i in ids if i not in ymap]
+    if missing:
+        raise ValueError(f"{len(missing)} base patients have no label")
+    y = np.array([ymap[i] for i in ids], dtype=int)
     return ids, mods, P, A, y
-
 
 def main():
     ap = argparse.ArgumentParser()

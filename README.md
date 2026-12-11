@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">AVAIL-AI</h1>
-<p align="center"><b>Availability-Aware Multi-Omics Integration &amp; Learning</b><br>
+<p align="center"><b>Availability-aware fusion with a reliability-dispersion advisor</b><br>
 Every subject with at least one modality contributes to the model &mdash; no complete-case discard; all-missing subjects are explicitly reported.</p>
 
 <p align="center"><b>Authors:</b> Busranur Delice &middot; Ahmet Kaplan <i>(corresponding)</i> &middot; Suleyman Yildirim <i>(corresponding)</i></p>
@@ -26,7 +26,7 @@ Every subject with at least one modality contributes to the model &mdash; no com
 
 | | |
 |---|---|
-| Current package | **avail-omics 1.10.0** on PyPI |
+| Current package | **avail-omics 1.10.1** on PyPI |
 | Python | >=3.9 |
 | Public demo | static preview + fixed de-identified CPU demo; no login/upload |
 | Docs | [datasets/methods](docs/DATASETS_AND_METHODS.md), [package interface](docs/PACKAGE_INTERFACE.md), [web app](docs/WEBAPP.md) |
@@ -34,18 +34,15 @@ Every subject with at least one modality contributes to the model &mdash; no com
 
 ## What is AVAIL-AI?
 
-A framework for multimodal clinical cohorts with **missing modalities**. Built for the
-oral&ndash;gut&ndash;brain axis in Parkinson's cognitive trajectory (HC vs MCI vs PDD),
-combining fMRI connectivity, 16S rRNA, shotgun metagenomics (MGS + KEGG functional
-modules) &mdash; and generalizable to **any tabular omics layers**, with genuine
-missingness handled as data instead of discarded or fabricated.
+A framework for multimodal clinical cohorts with **missing modalities**. The central object is a deterministic **reliability-dispersion advisor** that chooses between equal weighting and reliability-weighted fusion. RWAF is a shrinkage family, not a universal winner. Built for the oral&ndash;gut&ndash;brain axis in Parkinson's cognitive trajectory (HC vs MCI vs PDD), and generalizable to **any tabular omics layers**, with genuine missingness handled as data instead of discarded or fabricated.
 
 ### Pipeline
 
 1. **Base learners** &mdash; one Random Forest per modality, leak-free leave-one-out (LOO)
 2. **Meta-features** &mdash; `[p_1..p_K, flag_1..flag_K]` per subject (probabilities + availability flags)
-3. **Fusion audit** &mdash; SimpleMean, Router, RWAF, availability flags + logistic regression,
-   XGBoost, Random Forest, MLP and ModDrop on identical folds
+3. **Advisor and fusion audit** &mdash; reliability dispersion chooses SimpleMean or RWAF;
+   SimpleMean, Router, RWAF, availability flags + logistic regression, XGBoost, Random Forest,
+   MLP and ModDrop are compared on identical folds
 4. **Missingness benchmark** &mdash; complete-case, zero-fill, mean, median, KNN, MICE,
    feature-level imputation and MCAR/MAR/MNAR simulations
 5. **Biomarker discovery** &mdash; SHAP importance + differential abundance (Mann&ndash;Whitney, BH-FDR)
@@ -61,13 +58,15 @@ missingness handled as data instead of discarded or fabricated.
   reported; the reference protocol's n=147 sensitivity is 0.663 vs 0.690 at rung 5.
 - **Leak-free by construction** &mdash; fold-internal preprocessing, meta-level
   leave-one-out, permutation nulls at chance.
-- **Benchmarked, not just built** &mdash; every design choice quantified against
-  fusion, imputation and missingness-simulation comparisons.
+- **Advisor-first, not leaderboard-first** &mdash; the question is when to use equal weighting
+  and when to use reliability weighting. RWAF is one option in a shrinkage family, not a
+  universal winner. The benchmark is quantified against fusion, imputation, supervised
+  baselines and missingness simulations.
 - **Role-separated public evidence** &mdash; **MetaCardis** (n=1087;
   reproduction + coverage), **AVAIL cohort** (n=150; application check),
-  **HMP2 / IBD** (n=131; external method validation), and
-  **OpenNeuro ds000030** (n=272; boundary test with natural but modest
-  missingness). ds000030 is not an independent validation claim.
+  **HMP2 / IBD** (n=131; development/threshold cohort with a negative five-seed result),
+  **UCLA CNP (OpenNeuro ds000030)** (n=272; boundary test), and **ADNI** (n=2419; external
+  structural validation with clinical, MRI, PET and CSF blocks).
 - **Group-aware readouts** &mdash; every run reports HC / MCI / PDD breakdowns:
   coverage by group, per-class one-vs-rest AUC, and group profiles of the top
   differential features (with individual subjects shown).
@@ -77,29 +76,35 @@ missingness handled as data instead of discarded or fabricated.
   bundle can also act as a worker (`python run_me.py --serve`) so the web page
   dispatches jobs straight to your machine, no pip install needed.
 
-## Current evidence snapshot (four-cohort fusion audit, 2026-12)
+## Current evidence snapshot (five-cohort benchmark, 2026-12)
 
-These are the current reference results, not universal performance claims.
-See [docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) for definitions.
+The central result is advisor selection, not a winning fusion rule. D is
+reliability dispersion; the advisor threshold is 0.10. See
+[docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) for definitions.
 
-| Comparison | Result | Reading |
-|---|---|---|
-| MetaCardis paired ΔAUC | −0.003 [−0.009, 0.002] | no difference |
-| AVAIL application paired ΔAUC | +0.014 [−0.107, 0.122] | inconclusive |
-| AVAIL HC vs PDD | 0.850 all / 0.795 complete | dedicated binary contrast |
-| HMP2 / IBD 3-class | 0.633 all / 0.557 complete | external method-validation cohort |
-| ds000030 4-class | 0.613 SimpleMean / 0.629 RWAF | boundary test; interval crosses zero |
-| ds000030 controls vs bipolar | 0.699 SimpleMean / 0.728 RWAF | exploratory sensitivity contrast |
+| Cohort | D | Advisor | SimpleMean | RWAF | Reading |
+|---|---:|---|---:|---:|---|
+| AVAIL | 0.200 | RWAF | 0.6785 | 0.7260 | gain; advisor selects RWAF |
+| MetaCardis | 0.261 | RWAF | 0.9370 | 0.9658 | gain; advisor selects RWAF |
+| HMP2 | 0.038 | SimpleMean | 0.6592 | 0.6519 | RWAF not stable; advisor avoids it |
+| CNP | 0.044 | SimpleMean | 0.6131 | 0.6290 | exploratory; interval crosses zero |
+| ADNI (external) | 0.049 | SimpleMean | 0.7106 | 0.7110 | tie; external low-dispersion branch |
 
-The take-home message is **coverage, role-separated validation and honest
-failure reporting**, not a state-of-the-art 3-class leaderboard. The software
-and reproducible evaluation protocol are the contribution.
+Advisor regret is 0.000 in AVAIL and MetaCardis and at most 0.016 in the
+low-dispersion cohorts. ADNI validates the low-dispersion branch only. The
+high-dispersion branch still lacks an external cohort.
+
+The take-home message is **regime selection, coverage and honest reporting**,
+not a state-of-the-art 3-class leaderboard. The software and reproducible
+evaluation protocol are the contribution.
 
 ### Limitations
 
-- ds000030 has only 14 participants with partial coverage; it is a boundary
+- CNP has only 14 participants with partial coverage; it is a boundary
   test, not a second strongly incomplete cohort.
-- The ds000030 gain is small and its paired bootstrap interval crosses zero.
+- ADNI validates the low-dispersion branch only; no external high-dispersion
+  cohort exists yet.
+- The CNP gain is small and its paired bootstrap interval crosses zero.
 - The AVAIL cohort is an application/regression check, not external validation.
 - The HMP2 direction was not stable across repeated splits; SimpleMean remains
   the safer default there.
@@ -112,8 +117,9 @@ The reference evaluation uses role-separated evidence rather than a leaderboard:
 |---|---:|---|
 | **MetaCardis** | 1087 (CC 536) | natural, informative missingness |
 | **AVAIL cohort** | 150 | end-to-end software use; no new biology |
-| **HMP2 / IBD** | 131 (CC 82) | external method validation |
-| **OpenNeuro ds000030** | 272 (CC 258) | boundary test; natural but modest missingness |
+| **HMP2 / IBD** | 131 (CC 82) | development/threshold cohort; negative five-seed result |
+| **UCLA CNP (ds000030)** | 272 (CC 258) | boundary test; natural but modest missingness |
+| **ADNI (external)** | 2419 (CC 798) | external structural validation; clinical, MRI, PET, CSF |
 
 The **ds004856 coverage audit** is intentionally not a performance result.
 Its processed OpenNeuro tables contain 295 amyloid-labeled subjects, but the
@@ -146,11 +152,11 @@ Docker/Colab or a user-owned worker. Screenshots and the privacy model are in
 
 ## Install the Python package
 
-**PyPI: [avail-omics](https://pypi.org/project/avail-omics/)** (latest: **v1.10.0**, MIT, Python **>=3.9**) &mdash; `pip install avail-omics`
+**PyPI: [avail-omics](https://pypi.org/project/avail-omics/)** (latest: **v1.10.1**, MIT, Python **>=3.9**) &mdash; `pip install avail-omics`
 
-**Colab:** [open the AVAIL-omics notebook](https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb) to run the ds000030 excerpt and the fusion advisor without a local install.
+**Colab:** [open the AVAIL-omics notebook](https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb) to run the CNP excerpt and the fusion advisor without a local install.
 
-**Release status:** use **1.10.0**. Earlier `1.0.x`–`1.9.2` releases are
+**Release status:** use **1.10.1**. Earlier `1.0.x`–`1.9.2` releases are
 yanked; `1.9.3`, `1.9.4` and `1.9.5` remain available as prior stable releases.
 
 
@@ -189,7 +195,7 @@ and the AI advisor report (with PubMed literature).
 
 Prebuilt OCI archives are currently published with the
 [v1.9.5 release](https://github.com/busdel/avail-cloud-runner/releases/tag/v1.9.5).
-The PyPI package is 1.10.0; OCI archives will be rebuilt for the next image
+The PyPI package is 1.10.1; OCI archives will be rebuilt for the next image
 release.
 
 - **Core**: `avail-omics-1.9.5.oci.tar`
@@ -223,7 +229,7 @@ viz.plot_availability("mydata")
 Standard output includes benchmark tables, per-class AUC, LOO predictions,
 biomarkers/differential abundance, and `fig1`–`fig9` as PDF/PNG/TIFF.
 
-## Visualization toolkit (v1.10.0)
+## Visualization toolkit (v1.10.1)
 
 Soft-palette, publication-ready figures from the package:
 
@@ -360,7 +366,7 @@ metadata is in [CITATION.cff](CITATION.cff):
 @software{delice2026avail,
   title   = {AVAIL Research Platform: availability-aware multimodal analytics for incomplete clinical cohorts},
   author  = {Delice, Busranur and Kaplan, Ahmet and Yildirim, Suleyman},
-  version = {1.10.0},
+  version = {1.10.1},
   year    = {2026},
   url     = {https://avail-research-platform.pages.dev/}
 }

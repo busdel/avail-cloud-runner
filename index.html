@@ -50,18 +50,18 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 <section class="hero">
  <div class="kicker">Research software · multimodal clinical data</div>
  <h1>Availability-aware learning for incomplete cohorts</h1>
- <p>Keep every subject with at least one modality, represent missingness explicitly, and test whether reliability-weighted fusion actually helps. Four cohorts, ten fusion strategies, and an open Python toolkit.</p>
+ <p>Keep every subject with at least one modality, represent missingness explicitly, and let a reliability-dispersion advisor choose between equal weighting and reliability-weighted fusion. Four development cohorts, external ADNI validation, and an open Python toolkit.</p>
  <div class="actions">
   <a class="btn" href="https://avail-ai.onrender.com/">Open the platform</a>
   <a class="btn alt" href="demo/">Public demo</a>
   <a class="btn alt" href="https://pypi.org/project/avail-omics/">Install from PyPI</a>
   <a class="btn alt" href="https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb" target="_blank" rel="noopener">Run in Colab</a>
  </div>
- <div class="pills"><span class="pill">Research use only</span><span class="pill">Not a medical device</span><span class="pill">MIT license</span><span class="pill">v1.10.0</span><span class="pill">Local Gemma option</span></div>
+ <div class="pills"><span class="pill">Research use only</span><span class="pill">Not a medical device</span><span class="pill">MIT license</span><span class="pill">v1.10.1</span><span class="pill">Local Gemma option</span></div>
 </section>
 
 <div class="metrics">
- <div class="metric"><b>4</b><span>Cohorts audited</span></div>
+ <div class="metric"><b>5</b><span>Cohorts benchmarked</span></div>
  <div class="metric"><b>11</b><span>Meta-learners</span></div>
  <div class="metric"><b>10</b><span>Fusion strategies</span></div>
  <div class="metric"><b>3</b><span>Missingness simulations</span></div>
@@ -79,13 +79,14 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 
 <section class="section">
  <h2>Current evidence, without a universal claim</h2>
- <p class="lead">The four-cohort audit is deliberately conditional. HMP2 was not stable across repeated splits; ds000030 is a boundary test, not independent validation.</p>
+ <p class="lead">The five-cohort benchmark is advisor-first. The advisor selects RWAF only when reliability dispersion is high; it stays with SimpleMean in low-dispersion cohorts. HMP2 is negative under repeated splits, CNP is a boundary test, and ADNI is an external structural validation.</p>
  <table class="table">
-  <tr><th>Cohort</th><th>SimpleMean</th><th>RWAF</th><th>Reading</th></tr>
-  <tr><td>AVAIL (n=150)</td><td>0.6785</td><td>0.7260</td><td>clear gain</td></tr>
-  <tr><td>MetaCardis (n=1087)</td><td>0.9370</td><td>0.9658</td><td>clear gain</td></tr>
-  <tr><td>HMP2 (n=131)</td><td>0.6592</td><td>0.6519</td><td>not stable across splits</td></tr>
-  <tr><td>ds000030 (n=272)</td><td>0.6131</td><td>0.6274</td><td>exploratory; interval crosses zero</td></tr>
+  <tr><th>Cohort</th><th>D</th><th>Advisor</th><th>SimpleMean</th><th>RWAF</th><th>Reading</th></tr>
+  <tr><td>AVAIL (n=150)</td><td>0.200</td><td>RWAF</td><td>0.6785</td><td>0.7260</td><td>gain; advisor selects RWAF</td></tr>
+  <tr><td>MetaCardis (n=1087)</td><td>0.261</td><td>RWAF</td><td>0.9370</td><td>0.9658</td><td>gain; advisor selects RWAF</td></tr>
+  <tr><td>HMP2 (n=131)</td><td>0.038</td><td>SimpleMean</td><td>0.6592</td><td>0.6519</td><td>RWAF not stable; advisor avoids it</td></tr>
+  <tr><td>CNP (n=272)</td><td>0.044</td><td>SimpleMean</td><td>0.6131</td><td>0.6290</td><td>exploratory; interval crosses zero</td></tr>
+  <tr><td>ADNI external (n=2419)</td><td>0.049</td><td>SimpleMean</td><td>0.7106</td><td>0.7110</td><td>tie; external low-dispersion branch</td></tr>
  </table>
 </section>
 

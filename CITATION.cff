@@ -1,13 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software in academic work, please cite it as below."
-title: "AVAIL-AI: availability-aware multimodal learning for incomplete clinical cohorts"
+title: "AVAIL-AI: a reliability-dispersion advisor for availability-aware fusion in incomplete clinical cohorts"
 abstract: >-
   AVAIL-AI is an availability-aware machine-learning framework for multimodal
-  clinical cohorts with missing modalities. It keeps every subject with at least one modality in the model,
+  clinical cohorts with missing modalities. Its central decision is a
+  reliability-dispersion advisor that chooses between equal weighting and
+  reliability-weighted fusion; RWAF is a shrinkage family, not a universal
+  winner. It keeps every subject with at least one modality in the model,
   treats availability itself as data, and ships with a leak-free validation
-  protocol (leave-one-out, permutation, conformal), a strategy benchmark against
-  14 missing-data approaches, a web platform, and bring-your-own-compute tooling
-  so raw user data never leaves the chosen compute; only the fixed, de-identified demo runs server-side.
+  protocol, a benchmark against missing-data and supervised alternatives, a web
+  platform, and bring-your-own-compute tooling; only the fixed, de-identified
+  demo runs server-side.
 authors:
   - family-names: Delice
     given-names: Busranur
@@ -15,8 +18,8 @@ authors:
     given-names: Ahmet
   - family-names: Yildirim
     given-names: Suleyman
-version: "1.10.0"
-date-released: "2026-12-04"
+version: "1.10.1"
+date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/busdel/avail-cloud-runner"
 url: "https://avail-research-platform.pages.dev/"
