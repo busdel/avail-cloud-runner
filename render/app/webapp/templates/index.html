@@ -331,7 +331,7 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
 <div class="section">
 <div class="eyebrow">Evidence</div>
 <h2 class="sec">Comparisons &amp; external validation</h2>
-<p style="color:var(--muted);font-size:.95rem">The benchmark is advisor-first. The advisor selected RWAF in AVAIL and MetaCardis, and SimpleMean in HMP2, ds000030 and external ADNI. RWAF was not stable in HMP2, was exploratory in ds000030, and was a tie in ADNI. Complete-case, zero-fill, mean, KNN, MICE, flags+LR and four tabular baselines are reported beside it.
+<p style="color:var(--muted);font-size:.95rem">The benchmark is advisor-first. The advisor selected RWAF in AVAIL and MetaCardis, and SimpleMean in HMP2, CNP and external ADNI. RWAF was not stable in HMP2, was exploratory in CNP, and was a tie in ADNI. Complete-case, zero-fill, mean, KNN, MICE, flags+LR and four tabular baselines are reported beside it.
 <a href="{{ url_for('results') }}">See the comparison suite →</a></p>
 </div>
 
@@ -460,7 +460,7 @@ S003        0.15           0.002</pre>
  </div>
  {% if demo_bundle %}
    <label style="display:block;font-size:.88rem;margin:.45rem 0"><input type="checkbox" name="demo_set" value="ds000030" form="demoform">
-   use the OpenNeuro ds000030 boundary cohort (CC0: T1w + DWI + resting-state summaries; controls, schizophrenia, bipolar, ADHD)</label>
+   use the UCLA CNP (OpenNeuro ds000030) boundary cohort (CC0: T1w + DWI + resting-state summaries; controls, schizophrenia, bipolar, ADHD)</label>
    {% endif %}
    <label style="display:block;font-size:.88rem;margin:.45rem 0"><input type="checkbox" name="demo_set" value="synthetic" form="demoform">
    use the synthetic example instead (illustrative only)</label>
@@ -540,7 +540,7 @@ optionally benchmark Google&rsquo;s zero-shot TimesFM-3 representation against t
  <div class="eyebrow">Citations</div>
  <h2 class="sec">References &amp; data sources</h2>
  <div class="tgrid">
-  <div class="tcard"><b>OpenNeuro ds000030</b>
+  <div class="tcard"><b>UCLA CNP (OpenNeuro ds000030)</b>
    <p>Poldrack RA, Congdon E, Triplett W, et al. <i>A phenome-wide
    examination of neural and cognitive function.</i> Sci Data 2016;3:160110
    (CC0).<br>
@@ -620,12 +620,7 @@ AVAIL-AI · availability-aware multimodal integration &amp; learning
  }
  next();
 })();
-document.querySelectorAll('.stat .n').forEach(function(el){
- var target=parseInt(el.getAttribute('data-count'),10);
- var t0=performance.now();
- function step(t){ var p=Math.min((t-t0)/1400,1); el.textContent=Math.round(target*p); if(p<1)requestAnimationFrame(step); }
- requestAnimationFrame(step);
-});
+document.querySelectorAll('.stat .n').forEach(function(el){ el.textContent=el.getAttribute('data-count'); });
 </script>
 <script>
 var dz=document.getElementById('dz');

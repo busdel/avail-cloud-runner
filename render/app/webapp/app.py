@@ -223,12 +223,7 @@ def comparisons_old():
 
 @app.route("/results")
 def results():
-    th = ""
-    tn2 = BASE / "experiments/THEORY_NOTES.md"
-    if tn2.exists():
-        th = _md_to_html(tn2.read_text())
-    return _render("results.html", theory=th,
-                   external=_external_validation_summary())
+    return _render("results.html")
 
 
 def _external_validation_summary():

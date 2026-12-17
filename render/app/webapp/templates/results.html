@@ -1,89 +1,65 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comparisons · AVAIL-AI</title>
+<title>Evidence and audit · AVAIL-AI</title>
 <style>
 :root{--bg:#081220;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--ink:#e8f0fa;--muted:#8fa3bd;
  --blue:#4da3ff;--teal:#38e1c6;--gold:#f2c14e}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% -10%,#123a63 0%,transparent 60%),var(--bg);color:var(--ink)}
-.wrap{max-width:1000px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+.wrap{max-width:1160px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
 a{color:#8ec7ff;text-decoration:none}
-h1{font-size:1.5rem}
-h2{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--teal)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:.5rem 0}
+h1{font-size:1.7rem;margin:.4rem 0 .5rem}
+h2{font-size:1.15rem;margin:2rem 0 .7rem;color:var(--teal)}
+.lead{color:var(--muted);line-height:1.65;max-width:900px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0}
 .card b{color:var(--gold)}
-.card p{margin:.3rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
-.md{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.8rem;line-height:1.65}
-.md h2{color:var(--ink)}
-.md h3{color:var(--teal)}
-.md pre{overflow-x:auto;max-width:100%}
-.md code{white-space:pre-wrap;word-break:break-word}
-.card p{overflow-wrap:anywhere}
+.card p{margin:.35rem 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.rule{background:rgba(56,225,198,.07);border:1px solid rgba(56,225,198,.35);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0;line-height:1.7}
+.rule code{color:#bff8ec}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:.7rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{padding:.8rem .9rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--teal)} .neg{color:#ffb36b} .tie{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}
+.small{font-size:.85rem;color:var(--muted);line-height:1.6}
+.footer{margin-top:2rem;color:var(--muted);font-size:.82rem}
+</style></head><body><div class="wrap">
+<p><a href="{{ url_for('index') }}">← back to workspace</a></p>
+<h1>Five-cohort advisor benchmark</h1>
+<p class="lead">The central result is conditional regime selection, not a universal fusion rule. A deterministic advisor uses training-fold reliability dispersion D<sub>adv</sub> to choose between equal weighting (SimpleMean) and Reliability-Weighted Availability Fusion (RWAF). Four development cohorts plus ADNI external validation are shown below.</p>
 
-/* typography pass */
-body{line-height:1.65}
-h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;letter-spacing:-.01em}
-</style></head><body>
-<div class="wrap">
-<p><a href="{{ url_for('index') }}">← back</a></p>
-<h1>Comparison suite</h1>
-<p style="color:var(--muted)">These analyses are available as optional checkboxes on your job page.
-They run on <b style="color:var(--ink)">your own data</b> after the main pipeline finishes - select the ones you want before starting the run.</p>
-
-<h2>Available comparisons</h2>
-<div class="card"><b>1 · Missing-data benchmark (14 strategies)</b>
-<p>Complete-case, zero/mean/median/KNN/MICE/MissForest/SoftImpute imputation (leak-free, fold-internal), early fusion, and ablations - all against the availability-aware fusion on the same data.</p></div>
-<div class="card"><b>2 · Bootstrap CIs + pairwise model comparison</b>
-<p>95% confidence intervals for every meta-learner and bootstrap significance tests between the top models.</p></div>
-<div class="card"><b>3 · Missingness-recovery benchmark</b>
-<p>On fully-measured subjects, modality layers are artificially dropped (10-70%) and the framework is compared against complete-case analysis and reference-fitted imputation.</p></div>
-<div class="card"><b>4 · Automatic hyperparameter tuning (optuna)</b>
-<p>Bayesian search with nested cross-validation - tuned vs prespecified hyperparameters.</p></div>
-<div class="card"><b>5 · Calibrated fusion</b>
-<p>Isotonic calibration of every base learner before fusion - raw vs calibrated probabilities.</p></div>
-<div class="card"><b>6 · Ordinal-aware fusion</b>
-<p>Embeds the class ordering (HC &lt; MCI &lt; PDD) in the meta-learner loss - useful when labels are ordinal.</p></div>
-<div class="card"><b>7 · Availability-aware prediction sets</b>
-<p>Mondrian conformal prediction with per-availability-pattern coverage - honest uncertainty: fewer modalities, wider (but valid) prediction sets.</p></div>
-<div class="card"><b>8 · Decision curves (net benefit)</b>
-<p>Net-benefit curves for the extreme class pair and the middle-class one-vs-rest target across decision thresholds - shows when acting on the model beats treat-all and treat-none.</p></div>
-
-<h2>External and boundary cohorts</h2>
-<p style="color:var(--muted)">The framework is retested on public or controlled-access cohorts. ADNI is a structural external validation, not a biological replication of the AVAIL gut-brain axis. Your own study results are never shown here. Stored benchmark numbers update when the benchmarks are re-run.</p>
-{% if external and external.cohorts %}
-{% for c in external.cohorts %}
-<div class="card">
- <b>{{ c.title }}</b>
- <p>{{ c.desc }}<br>
- {% if c.best %}
- <span style="color:var(--teal)">Best model in the stored benchmark: {{ c.best.model }} · macro-AUC {{ c.best.auc }}</span>
- · <a href="{{ c.url }}" target="_blank">source ↗</a>
- {% else %}
- <span style="color:var(--muted)">benchmark pending</span> · <a href="{{ c.url }}" target="_blank">source ↗</a>
- {% endif %}
- </p>
+<div class="rule">
+ <b>Advisor rule.</b> For each modality, <code>r<sub>m</sub> = max(AUC<sub>m</sub> − 0.5, 0)</code> is estimated inside the outer training fold. Reliability dispersion is <code>D<sub>adv</sub> = max r<sub>m</sub> − median r<sub>m</sub></code>. The fixed threshold is <code>τ = 0.10</code>: use RWAF when <code>D<sub>adv</sub> ≥ τ</code>, otherwise use SimpleMean. The decision uses no test labels and no language model.
 </div>
-{% endfor %}
-{% endif %}
-<div class="card"><b>ADNI · external structural validation</b>
-<p>n=2419 · clinical + MRI + FDG-PET + amyloid-PET + CSF · low dispersion
-(D=0.049) · advisor selected SimpleMean · SimpleMean 0.7106 versus RWAF 0.7110
-(tie). This validates the low-dispersion branch only; it is not a biological
-replication of the AVAIL gut-brain axis.</p></div>
-{% if external and external.reconstruction %}
-<div class="card"><b>Label-free reconstruction · public 16S (Vascellari)</b>
-<p>No phenotype labels required: masked entries are imputed and compared with the true values.
-Best strategy: <span style="color:var(--teal)">{{ external.reconstruction.strategy }}</span>
-(RMSE {{ external.reconstruction.rmse }}, CLR space) on 115 subjects.</p></div>
-{% endif %}
 
-<h2>Methodology</h2>
-<p style="color:var(--muted)">The theoretical grounding of the availability-aware encoding (pattern-mixture equivalence, indicator-dimension argument, and the complement-leak theorem).</p>
-{% if theory %}
-<div class="md">{{ theory|safe }}</div>
-{% else %}
-<p style="color:var(--muted)">Not generated yet.</p>
-{% endif %}
+<h2>Evidence at a glance</h2>
+<p class="small">Five-seed pooled values are shown for the advisor comparison; Table S16 in the manuscript reports these values and Table 2b reports the fold-level means.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cohort</th><th class="num">D<sub>adv</sub></th><th>Advisor</th><th class="num">SimpleMean</th><th class="num">RWAF</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>AVAIL (n=150)</td><td class="num">0.200</td><td>RWAF</td><td class="num">0.6785</td><td class="num">0.7241</td><td class="pos">gain; advisor selects RWAF</td></tr>
+<tr><td>MetaCardis (n=1087)</td><td class="num">0.261</td><td>RWAF</td><td class="num">0.9370</td><td class="num">0.9656</td><td class="pos">gain; advisor selects RWAF</td></tr>
+<tr><td>HMP2 (n=131)</td><td class="num">0.038</td><td>SimpleMean</td><td class="num">0.6592</td><td class="num">0.6519</td><td class="neg">RWAF not stable; advisor stays with SimpleMean</td></tr>
+<tr><td>UCLA CNP (n=272)</td><td class="num">0.044</td><td>SimpleMean</td><td class="num">0.6131</td><td class="num">0.6274</td><td class="tie">exploratory; interval crosses zero</td></tr>
+<tr><td>ADNI external (n=2419)</td><td class="num">0.049</td><td>SimpleMean</td><td class="num">0.7106</td><td class="num">0.7110</td><td class="tie">tie; external low-dispersion branch</td></tr>
+</tbody></table></div>
+<p class="small">ADNI validates the low-dispersion branch only; the high-dispersion branch still lacks an external cohort. Negative and tie results are retained.</p>
+
+<h2>What was audited</h2>
+<div class="grid">
+ <div class="card"><b>25-fold nested CV</b><p>Five seeds × five outer folds; reliability, hyperparameters and base learners stay inside each training fold.</p></div>
+ <div class="card"><b>Paired uncertainty</b><p>Subject-level cluster-bootstrap intervals carry all seeds within each resample; RWAF–router is a tie on AVAIL.</p></div>
+ <div class="card"><b>Label permutation</b><p>1,000 permutations gave null means of 0.499–0.501 and p &lt; 0.001 in all four development cohorts.</p></div>
+ <div class="card"><b>Component ablation</b><p>Reliability weighting, inner-CV tuning, availability renormalisation, uniform mixing and router were separated on the same folds.</p></div>
+ <div class="card"><b>External ADNI check</b><p>ADNI was frozen before evaluation; the advisor stayed with SimpleMean and RWAF was a tie.</p></div>
+ <div class="card"><b>Artifact contract</b><p>Predictions, fusion summary, recommendation, report and checksums are exported for every run.</p></div>
 </div>
-</body></html>
+
+<div class="card" style="margin-top:1.2rem"><b>Available comparisons</b><p>Missing-data benchmark, bootstrap pairwise comparison, missingness-recovery benchmark, calibrated fusion, ordinal-aware fusion, availability-aware prediction sets and decision curves are available as optional analyses on a job page.</p></div>
+
+<p class="footer">AVAIL-AI · research software · no clinical claims · advisor is a post-hoc audit tool, not a prospective selector.</p>
+</div></body></html>
