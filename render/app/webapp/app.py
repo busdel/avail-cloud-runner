@@ -239,7 +239,7 @@ def _external_validation_summary():
         ("Preclinical AD (amyloid +/-)", "ad_avail", "ad_avail",
          "n=164 · microbiome + pathways + imaging features · real missingness",
          "https://pubmed.ncbi.nlm.nih.gov/37315112/"),
-        ("HMP2 IBD (CD / UC / nonIBD)", "hmp2_avail", "hmp2_avail",
+        ("HMP2 IBD (CD / UC / non-IBD)", "hmp2_avail", "hmp2_avail",
          "n=131 · three blocks · development/threshold cohort; the five-seed "
          "result is negative, so this is not independent external validation",
          "https://pubmed.ncbi.nlm.nih.gov/31142855/"),

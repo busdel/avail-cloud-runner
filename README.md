@@ -55,9 +55,13 @@ A framework for multimodal clinical cohorts with **missing modalities**. The cen
 - **Missingness is data, not noise** &mdash; availability flags enter the
   representation; sparse subjects are kept, never imputed away or dropped.
   Subjects with no modality at all are excluded by the public pipeline and
-  reported; the reference protocol's n=147 sensitivity is 0.663 vs 0.690 at rung 5.
-- **Leak-free by construction** &mdash; fold-internal preprocessing, meta-level
-  leave-one-out, permutation nulls at chance.
+  reported. In the reported five-cohort audit, AVAIL has 147 participants with
+  base predictions and three coverage rows without a base prediction; both are
+  reported separately.
+- **Fold-internal and explicitly bounded** &mdash; fold-internal preprocessing,
+  meta-level leave-one-out, and permutation nulls at chance. The repeated
+  five-seed fusion analysis holds out-of-fold base predictions fixed; a true
+  nested refit sensitivity is reported for CNP in manuscript Table S28.
 - **Advisor-first, not leaderboard-first** &mdash; the question is when to use equal weighting
   and when to use reliability weighting. RWAF is one option in a shrinkage family, not a
   universal winner. The benchmark is quantified against fusion, imputation, supervised
@@ -84,15 +88,18 @@ reliability dispersion; the advisor threshold is 0.10. See
 
 | Cohort | D | Advisor | SimpleMean | RWAF | Reading |
 |---|---:|---|---:|---:|---|
-| AVAIL | 0.200 | RWAF | 0.6785 | 0.7260 | gain; advisor selects RWAF |
-| MetaCardis | 0.261 | RWAF | 0.9370 | 0.9658 | gain; advisor selects RWAF |
+| AVAIL | 0.200 | RWAF | 0.6785 | 0.7241 | gain; advisor selects RWAF |
+| MetaCardis | 0.261 | RWAF | 0.9370 | 0.9656 | gain; advisor selects RWAF |
 | HMP2 | 0.038 | SimpleMean | 0.6592 | 0.6519 | RWAF not stable; advisor avoids it |
-| CNP | 0.044 | SimpleMean | 0.6131 | 0.6290 | exploratory; interval crosses zero |
+| CNP | 0.044 | SimpleMean | 0.6131 | 0.6274 | fixed-posterior exploratory; interval crosses zero |
 | ADNI (external) | 0.049 | SimpleMean | 0.7106 | 0.7110 | tie; external low-dispersion branch |
 
-Advisor regret is 0.000 in AVAIL and MetaCardis and at most 0.016 in the
-low-dispersion cohorts. ADNI validates the low-dispersion branch only. The
-high-dispersion branch still lacks an external cohort.
+The fixed-posterior advisor regret is 0.000 in AVAIL, MetaCardis and HMP2,
+0.0143 in CNP and 0.0004 in ADNI. The five-cohort mean is 0.0029 and the
+post-threshold mean is 0.0074. In a true nested refit sensitivity in CNP,
+SimpleMean was 0.6141 versus RWAF 0.6119, which supports the advisor's
+SimpleMean selection there. ADNI validates the low-dispersion branch only.
+The high-dispersion branch still lacks an external cohort.
 
 The take-home message is **regime selection, coverage and honest reporting**,
 not a state-of-the-art 3-class leaderboard. The software and reproducible
@@ -104,7 +111,7 @@ evaluation protocol are the contribution.
   test, not a second strongly incomplete cohort.
 - ADNI validates the low-dispersion branch only; no external high-dispersion
   cohort exists yet.
-- The CNP gain is small and its paired bootstrap interval crosses zero.
+- The CNP gain is small and its fixed-posterior paired bootstrap interval crosses zero. A true nested refit sensitivity in CNP favored SimpleMean by 0.0022 (0.6141 versus 0.6119).
 - The AVAIL cohort is an application/regression check, not external validation.
 - The HMP2 direction was not stable across repeated splits; SimpleMean remains
   the safer default there.

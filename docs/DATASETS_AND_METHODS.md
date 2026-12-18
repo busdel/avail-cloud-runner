@@ -11,7 +11,7 @@ data are redistributed.
 |---|---:|---|
 | **MetaCardis** | 1087 (complete-case 536) | reproduction and natural informative missingness |
 | **HMP2 / IBD** | 131 (complete-block 82) | development/threshold cohort; negative five-seed result |
-| **AVAIL cohort** | 150 (147 with >=1 modality) | end-to-end software use; no new biology |
+| **AVAIL cohort** | 150 (147 with base predictions) | end-to-end software use; no new biology |
 | **UCLA CNP (OpenNeuro ds000030)** | 272 (complete-case 258) | boundary test; natural but modest missingness |
 | **ADNI** | 2419 (complete-case 798) | external structural validation; clinical, MRI, PET and CSF |
 
@@ -24,7 +24,7 @@ data are redistributed.
   repository does not redistribute raw subject data.
 
 ### HMP2 / IBD
-- Role: development/threshold cohort with a negative five-seed result; 3-class CD/UC/nonIBD. It is not an independent external replication.
+- Role: development/threshold cohort with a negative five-seed result; 3-class CD/UC/non-IBD. It is not an independent external replication.
 - `n=131`; complete-block `n=82`; three modality blocks.
 - The all-available and separately trained complete-block arms are kept
   distinct. This is not a new biological claim.
@@ -39,8 +39,9 @@ data are redistributed.
   43 ADHD.
 - Modalities: T1w (265), DWI (262) and resting-state fMRI (268); 258 complete
   cases. The resting-state block did not separate the four classes.
-- The four-class RWAF versus SimpleMean difference is positive but exploratory;
-  its paired bootstrap interval crosses zero.
+- The four-class fixed-posterior RWAF versus SimpleMean difference is positive but exploratory;
+  its paired bootstrap interval crosses zero. A true nested refit sensitivity favored
+  SimpleMean by 0.0022 (0.6141 versus 0.6119).
 
 ### ADNI (external structural validation)
 - Role: external structural validation, not a biological replication of the
@@ -57,8 +58,8 @@ data are redistributed.
 ### AVAIL cohort
 - Role: companion application/regression check; biological interpretation
   is outside this software documentation.
-- `n=150`; 147 have at least one modality; 3 subjects have no modality and are
-  retained through availability flags in the reference protocol.
+- `n=150`; 147 have base predictions and three coverage rows lack a base
+  prediction. Both the 147-row and 150-row summaries are reported separately.
 - Five modules: fMRI ROI connectivity, stool 16S, stool shotgun, saliva 16S,
   saliva shotgun. Complete-case `n=50`.
 - Source/access: de-identified in-house cohort; raw data are not redistributed.
@@ -70,12 +71,16 @@ data are redistributed.
 For subject `i` and modality `m`, let `a_im in {0,1}` indicate whether modality
 `m` is available. The model never fabricates a missing measurement. A subject
 with no modality is excluded from the public pipeline and reported separately;
-the reference protocol also reports the n=147 sensitivity.
+the five-cohort audit also reports the 147-row base-prediction and 150-row
+coverage summaries separately.
 
 ### 2.2 Stage 1: per-modality base learners
-- One Random Forest (300 trees) per modality, trained only on subjects with
-  that modality.
-- Leave-one-out (LOO) predictions are generated for every available subject.
+- The package default is one Random Forest (300 trees) per modality with
+  leave-one-out (LOO) predictions, trained only on subjects with that modality.
+- The reported five-cohort audit used cohort-specific base learners: LOO
+  random forest (300 trees) for AVAIL and HMP2, five-fold random forest (200
+  trees) for MetaCardis, five-fold L2 logistic regression for CNP, and
+  histogram gradient boosting for ADNI (manuscript Table S27).
 - All preprocessing is fitted inside each training fold:
   - microbiome layers: log-center/CLR-style transform, then RF-importance
     top-100 features;
@@ -104,14 +109,16 @@ the reference protocol also reports the n=147 sensitivity.
 ### 2.4 Validation and leakage controls
 - LOO base predictions and LOO meta predictions.
 - Fold-internal feature selection, imputation, scaling and weighting.
-- Full-pipeline label permutation tests; observed AUC is compared with the
-  permutation null.
+- Label-permutation tests on fixed out-of-fold predictions; observed AUC is
+  compared with the permutation null. Base learners are not refitted in this check.
 - Complete-case comparators are separately trained where reported.
 - Binary imaging audit: repeated stratified nested CV (5-fold outer, 3-fold
   inner), age/sex residualization inside each outer training fold, and 100
   label permutations.
 - No test-subject information is used to choose features, hyperparameters,
-  calibration, or thresholds.
+  calibration, or thresholds. The repeated five-seed fusion analysis holds base
+  predictions fixed, so there is an indirect cross-fold dependency; the CNP
+  true nested refit sensitivity is reported in manuscript Table S28.
 
 ### 2.5 Biomarker layer
 - Fold-internal feature screening supports the specialists (variance,
@@ -135,9 +142,11 @@ the reference protocol also reports the n=147 sensitivity.
 - Current completion status is tracked in `02_MAKALE2/supplement/TableS24_factorial_grid.md`.
 
 ### 2.7 Metrics and uncertainty
-- Primary: 3-class macro-AUC (one-vs-rest mean).
-- Secondary: per-class AUC, balanced accuracy, Brier score, calibration,
-  Mondrian conformal coverage, and decision curves.
+- Primary: macro one-vs-rest AUC.
+- Secondary in the reported audit: macro Brier score and selected per-class AUC.
+  The package toolkit can also produce calibration, conformal coverage and
+  decision curves, but calibration curves and decision-curve analysis were not
+  performed in the five-cohort audit and are not used for clinical-utility claims.
 - Binary application contrasts: HC vs PDD and PDD vs rest.
 - Confidence intervals use subject bootstrap resampling; paired comparisons
   resample common subjects. Factorial ANOVAs are descriptive and are not
@@ -155,7 +164,7 @@ the reference protocol also reports the n=147 sensitivity.
 ## 4. Limitations
 - CNP has only 14 participants with partial coverage; it is a boundary
   test, not a strong missingness cohort.
-- The CNP gain is small and its paired bootstrap interval crosses zero.
+- The CNP fixed-posterior gain is small and its paired bootstrap interval crosses zero. A true nested refit sensitivity favored SimpleMean by 0.0022 (0.6141 versus 0.6119).
 - AVAIL cohort results are an application/regression check, not external
   validation.
 - HMP2/IBD is a method-validation cohort, not a new biological claim.

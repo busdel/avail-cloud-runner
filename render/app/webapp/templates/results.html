@@ -44,14 +44,14 @@ tr:last-child td{border-bottom:none}
 <tr><td>AVAIL (n=150)</td><td class="num">0.200</td><td>RWAF</td><td class="num">0.6785</td><td class="num">0.7241</td><td class="pos">gain; advisor selects RWAF</td></tr>
 <tr><td>MetaCardis (n=1087)</td><td class="num">0.261</td><td>RWAF</td><td class="num">0.9370</td><td class="num">0.9656</td><td class="pos">gain; advisor selects RWAF</td></tr>
 <tr><td>HMP2 (n=131)</td><td class="num">0.038</td><td>SimpleMean</td><td class="num">0.6592</td><td class="num">0.6519</td><td class="neg">RWAF not stable; advisor stays with SimpleMean</td></tr>
-<tr><td>UCLA CNP (n=272)</td><td class="num">0.044</td><td>SimpleMean</td><td class="num">0.6131</td><td class="num">0.6274</td><td class="tie">exploratory; interval crosses zero</td></tr>
+<tr><td>UCLA CNP (n=272)</td><td class="num">0.044</td><td>SimpleMean</td><td class="num">0.6131</td><td class="num">0.6274</td><td class="tie">fixed-posterior exploratory; interval crosses zero</td></tr>
 <tr><td>ADNI external (n=2419)</td><td class="num">0.049</td><td>SimpleMean</td><td class="num">0.7106</td><td class="num">0.7110</td><td class="tie">tie; external low-dispersion branch</td></tr>
 </tbody></table></div>
-<p class="small">ADNI validates the low-dispersion branch only; the high-dispersion branch still lacks an external cohort. Negative and tie results are retained.</p>
+<p class="small">ADNI validates the low-dispersion branch only; the high-dispersion branch still lacks an external cohort. In a true nested refit sensitivity in CNP, SimpleMean was 0.6141 versus RWAF 0.6119 (manuscript Table S28). Negative and tie results are retained.</p>
 
 <h2>What was audited</h2>
 <div class="grid">
- <div class="card"><b>25-fold nested CV</b><p>Five seeds × five outer folds; reliability, hyperparameters and base learners stay inside each training fold.</p></div>
+ <div class="card"><b>25-fold fusion-stage CV</b><p>Five seeds × five outer folds with fixed out-of-fold base predictions. Reliability and hyperparameters stay inside each training fold; a true nested refit sensitivity is reported for CNP in manuscript Table S28.</p></div>
  <div class="card"><b>Paired uncertainty</b><p>Subject-level cluster-bootstrap intervals carry all seeds within each resample; RWAF–router is a tie on AVAIL.</p></div>
  <div class="card"><b>Label permutation</b><p>1,000 permutations gave null means of 0.499–0.501 and p &lt; 0.001 in all four development cohorts.</p></div>
  <div class="card"><b>Component ablation</b><p>Reliability weighting, inner-CV tuning, availability renormalisation, uniform mixing and router were separated on the same folds.</p></div>
