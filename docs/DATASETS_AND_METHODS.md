@@ -163,8 +163,9 @@ coverage summaries separately.
 
 ## 4. Limitations
 - CNP has only 14 participants with partial coverage; it is a boundary
-  test, not a strong missingness cohort.
-- The CNP fixed-posterior gain is small and its paired bootstrap interval crosses zero. A true nested refit sensitivity favored SimpleMean by 0.0022 (0.6141 versus 0.6119).
+  test, not a strong missingness cohort. A pattern-only availability baseline
+  reached 0.497 in CNP, 0.542 in AVAIL, 0.529 in HMP2 and 0.727 in MetaCardis.
+- The CNP fixed-posterior gain is small and its paired bootstrap interval crosses zero. A true nested refit sensitivity favored SimpleMean by 0.0022 (0.6141 versus 0.6119). The AVAIL true nested refit preserved the direction with a smaller gain: SimpleMean 0.6810 versus RWAF 0.6887 (+0.0077, 95% fold interval -0.0017 to +0.0170).
 - AVAIL cohort results are an application/regression check, not external
   validation.
 - HMP2/IBD is a method-validation cohort, not a new biological claim.

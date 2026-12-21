@@ -98,7 +98,9 @@ The fixed-posterior advisor regret is 0.000 in AVAIL, MetaCardis and HMP2,
 0.0143 in CNP and 0.0004 in ADNI. The five-cohort mean is 0.0029 and the
 post-threshold mean is 0.0074. In a true nested refit sensitivity in CNP,
 SimpleMean was 0.6141 versus RWAF 0.6119, which supports the advisor's
-SimpleMean selection there. ADNI validates the low-dispersion branch only.
+SimpleMean selection there. In AVAIL, the true nested refit preserved the
+direction but reduced the gain: SimpleMean 0.6810 versus RWAF 0.6887
+(+0.0077, 95% fold interval -0.0017 to +0.0170). ADNI validates the low-dispersion branch only.
 The high-dispersion branch still lacks an external cohort.
 
 The take-home message is **regime selection, coverage and honest reporting**,
