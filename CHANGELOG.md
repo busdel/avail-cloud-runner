@@ -1,3 +1,9 @@
+## 1.10.2
+- Add `fusion-run --inner-cv` for inner five-fold tuning of beta and epsilon on a labeled table.
+- Generic figures now support arbitrary class labels instead of only HC/MCI/PDD.
+- Demo-only deployment blocks upload, server-run, agent and LLM endpoints; UI hides upload paths.
+- Record internal demo-only security review.
+
 ## 1.10.1
 - Fusion labels are now read from `subject_classes.tsv`; the fusion row set is
   restricted to base-prediction patients and the class map is written to the

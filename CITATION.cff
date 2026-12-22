@@ -18,7 +18,7 @@ authors:
     given-names: Ahmet
   - family-names: Yildirim
     given-names: Suleyman
-version: "1.10.1"
+version: "1.10.2"
 date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/busdel/avail-cloud-runner"
