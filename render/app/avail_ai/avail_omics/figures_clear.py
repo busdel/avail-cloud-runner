@@ -116,8 +116,9 @@ def fig_modality_coverage(out_dir):
                            layout="constrained")
     if sc is not None:
         m = d.merge(sc[["patient", "class"]], on="patient", how="left")
-        groups = [g for g in ["HC", "MCI", "PDD"] if g in set(m["class"])]
-        colors = {"HC": BLUE, "MCI": ORANGE, "PDD": GREEN}
+        groups = sorted(m["class"].dropna().astype(str).unique())
+        palette = [BLUE, ORANGE, GREEN, VERM, SKY]
+        colors = {g: palette[i % len(palette)] for i, g in enumerate(groups)}
         h = 0.8 / max(1, len(groups))
         for i, mod in enumerate(mods):
             for k, g in enumerate(groups):
@@ -256,20 +257,21 @@ def fig_availability_pattern(out_dir):
     order = mat.sum(axis=1).sort_values(ascending=False).index
     mat = mat.loc[order]
     sc = _classes(out_dir)
-    cmap_cls = matplotlib.colors.ListedColormap([BLUE, ORANGE, GREEN])
-    cls_colors = {"HC": BLUE, "MCI": ORANGE, "PDD": GREEN}
     if sc is not None:
         m = sc.set_index("patient").reindex(mat.index)
-        code = {"HC": 0, "MCI": 1, "PDD": 2}
+        groups = sorted(m["class"].dropna().astype(str).unique())
+        palette = [BLUE, ORANGE, GREEN, VERM, SKY]
+        cls_colors = {g: palette[i % len(palette)] for i, g in enumerate(groups)}
+        cmap_cls = matplotlib.colors.ListedColormap([cls_colors[g] for g in groups])
+        code = {g: i for i, g in enumerate(groups)}
         codes = m["class"].map(code).fillna(-1).values
         fig, (axc, ax) = plt.subplots(
             1, 2, figsize=(8.8, 5.4), layout="constrained",
             gridspec_kw={"width_ratios": [0.035, 0.965]})
         axc.imshow(codes[:, None], aspect="auto", interpolation="nearest",
-                   cmap=cmap_cls, vmin=0, vmax=2)
+                   cmap=cmap_cls, vmin=0, vmax=max(1, len(groups) - 1))
         axc.set_xticks([]); axc.set_yticks([])
         axc.set_ylabel("class", fontsize=9)
-        groups = [g for g in ["HC", "MCI", "PDD"] if g in set(m["class"])]
         handles = [plt.Rectangle((0, 0), 1, 1, color=cls_colors[g])
                    for g in groups]
         fig.legend(handles, groups, loc="outside lower center",
@@ -397,8 +399,9 @@ def fig_group_profiles(out_dir):
     fig, axes = plt.subplots(nrow, ncol, figsize=(12.4, 3.7 * nrow),
                              layout="constrained", squeeze=False)
     rng = np.random.default_rng(7)
-    order = ["HC", "MCI", "PDD"]
-    colors = {"HC": BLUE, "MCI": ORANGE, "PDD": GREEN}
+    order = sorted(d["class"].dropna().astype(str).unique())
+    palette = [BLUE, ORANGE, GREEN, VERM, SKY]
+    colors = {g: palette[i % len(palette)] for i, g in enumerate(order)}
     for k, (_, f) in enumerate(feats.iterrows()):
         ax = axes[k // ncol][k % ncol]
         sub = d[(d.modality == f.modality) & (d.feature == f.feature)]
