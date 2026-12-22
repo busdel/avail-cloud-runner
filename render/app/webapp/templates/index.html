@@ -186,7 +186,7 @@ h2.sec{font-size:1.55rem;margin:2.6rem 0 1.1rem}
 <div class="wrap">
 {% if server_run %}
 <div style="margin:1rem auto 0;max-width:1120px;padding:.8rem 1rem;border:1px solid rgba(240,179,91,.45);background:rgba(240,179,91,.1);color:#ffd89b;border-radius:10px;font-size:.88rem;line-height:1.5">
-  <b>Public research instance.</b> Upload only de-identified or derived omics data. Do not upload names, identifiers, dates of birth, MRN/TCKN, contact details, or free-text patient notes. Uploads are processed transiently and deleted within 24 hours. Not a medical device.
+  {% if demo_only and not public_uploads %}<b>Public demo-only instance.</b> No uploads and no server-side execution; only the fixed built-in de-identified demo is available. Not for private or patient data and not a medical device.{% else %}<b>Public research instance.</b> Upload only de-identified or derived omics data. Do not upload names, identifiers, dates of birth, MRN/TCKN, contact details, or free-text patient notes. Uploads are processed transiently and deleted within 24 hours. Not a medical device.{% endif %}
 </div>
 {% elif demo_only %}
 <div style="margin:1rem auto 0;max-width:1120px;padding:.8rem 1rem;border:1px solid rgba(240,179,91,.45);background:rgba(240,179,91,.1);color:#ffd89b;border-radius:10px;font-size:.88rem;line-height:1.5">
@@ -455,8 +455,10 @@ S003        0.15           0.002</pre>
     <option value="off">Off</option><option value="auto">Advisor (auto)</option><option value="simple_mean">SimpleMean</option><option value="rwaf">RWAF</option>
    </select>
   </label>
+{% if not demo_only %}
   <label style="font-size:.88rem"><input type="checkbox" name="agent_explain" value="1" form="demoform"> Explain with Gemma</label>
   <label style="font-size:.88rem"><input type="checkbox" name="agent_apply" value="1" form="demoform"> Let agent apply recommendation</label>
+{% endif %}
  </div>
  {% if demo_bundle %}
    <label style="display:block;font-size:.88rem;margin:.45rem 0"><input type="checkbox" name="demo_set" value="ds000030" form="demoform">
@@ -495,6 +497,7 @@ S003        0.15           0.002</pre>
 
 
 </div>
+{% if not (demo_only and not public_uploads) %}
 <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" id="upform"{% if demo_only and not public_uploads %} style="display:none"{% endif %}>
  <input type="file" id="file" name="file" accept=".zip" required style="display:none">
  <div id="chosen" style="margin-top:.7rem"></div>
@@ -504,6 +507,7 @@ S003        0.15           0.002</pre>
  </label>
  <button class="btn btn-primary" type="submit" id="upbtn" disabled style="margin-top:.7rem">Upload &amp; validate</button>
 </form>
+{% endif %}
 <details style="background:#0f1a29;border:1px solid #223349;border-radius:8px;padding:.6rem 1.1rem;margin-top:.8rem;max-width:760px"{% if demo_only and not public_uploads %} hidden{% endif %}>
  <summary style="cursor:pointer;font-weight:800;font-size:.92rem;padding:.4rem 0">{{ icon('spark','ic') }} Comparisons for your data <span style="background:rgba(56,225,198,.18);border:1px solid rgba(56,225,198,.5);border-radius:99px;padding:.15rem .7rem;font-size:.72rem;letter-spacing:.08em;margin-left:.4rem">10 OPTIONAL</span></summary>
  <p style="color:var(--muted);font-size:.85rem;margin:.4rem 0">Selected analyses run automatically after the main pipeline - results land in your job folder.{% if public_uploads %} On this public CPU tier the core benchmark uses four meta-learners; use the <a href="{{ url_for('byo') }}" style="color:var(--blue)">BYO-worker page</a> for the full 11-model suite.{% endif %}</p>

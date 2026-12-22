@@ -400,6 +400,8 @@ def _llm_error_text(e):
 
 @app.route("/job/<job_id>/run-worker", methods=["POST"])
 def run_worker(job_id):
+    if DEMO_ONLY:
+        abort(403, 'worker runs are disabled in the demo-only deployment')
     if not _can_access(job_id):
         abort(404)
     st = _read_state(job_id)
@@ -503,6 +505,8 @@ def _imaging_context():
 
 @app.route("/api/imaging-ask", methods=["POST"])
 def api_imaging_ask():
+    if DEMO_ONLY:
+        abort(403, 'LLM assistant is disabled in the demo-only deployment')
     data = request.get_json(silent=True) or {}
     q = (data.get("question") or "").strip()[:1500]
     if not q:
@@ -1471,8 +1475,8 @@ def demo():
                  radiomics=request.form.get("radiomics") == "1",
                  timesfm=request.form.get("timesfm") == "1",
                  fusion_rule=request.form.get("fusion_rule", "off"),
-                 agent_explain=request.form.get("agent_explain") == "1",
-                 agent_apply=request.form.get("agent_apply") == "1")
+                 agent_explain=(False if DEMO_ONLY else request.form.get("agent_explain") == "1"),
+                 agent_apply=(False if DEMO_ONLY else request.form.get("agent_apply") == "1"))
 
     # start directly (demo is always allowed: fixed built-in data, bounded run)
     if SERVER_RUN or DEMO_RUN:
@@ -1649,13 +1653,15 @@ def upload():
                  radiomics=request.form.get("radiomics") == "1",
                  timesfm=request.form.get("timesfm") == "1",
                  fusion_rule=request.form.get("fusion_rule", "off"),
-                 agent_explain=request.form.get("agent_explain") == "1",
-                 agent_apply=request.form.get("agent_apply") == "1")
+                 agent_explain=(False if DEMO_ONLY else request.form.get("agent_explain") == "1"),
+                 agent_apply=(False if DEMO_ONLY else request.form.get("agent_apply") == "1"))
     return redirect(url_for("job_page", job_id=job_id))
 
 
 @app.route("/job/<job_id>/run", methods=["POST"])
 def run_job(job_id):
+    if DEMO_ONLY:
+        abort(403, 'server-side runs are disabled in the demo-only deployment')
     if not _can_access(job_id):
         abort(404)
     if not SERVER_RUN:
@@ -1752,6 +1758,8 @@ def dl_data(job_id, secret):
 
 @app.route("/job/<job_id>/run-cloud", methods=["POST"])
 def run_cloud(job_id):
+    if DEMO_ONLY:
+        abort(403, 'cloud runs are disabled in the demo-only deployment')
     if not _can_access(job_id):
         abort(404)
     st = _read_state(job_id)
@@ -1779,6 +1787,8 @@ def run_cloud(job_id):
 
 @app.route("/job/<job_id>/upload-results", methods=["POST"])
 def upload_results(job_id):
+    if DEMO_ONLY:
+        abort(403, 'result uploads are disabled in the demo-only deployment')
     if not _can_access(job_id):
         abort(404)
     """Users upload their locally-computed results back for the AI report."""
@@ -1902,6 +1912,8 @@ def job_page(job_id):
 
 @app.route("/api/ask", methods=["POST"])
 def api_ask():
+    if DEMO_ONLY:
+        abort(403, 'LLM assistant is disabled in the demo-only deployment')
     data = request.get_json(silent=True) or {}
     job_id = (data.get("job_id") or "").strip()
     question = (data.get("question") or "").strip()[:2000]
@@ -1991,6 +2003,8 @@ def api_job(job_id):
 
 @app.route("/api/agent", methods=["POST"])
 def api_agent():
+    if DEMO_ONLY:
+        abort(403, 'agent is disabled in the demo-only deployment')
     data = request.get_json(silent=True) or {}
     job_id = (data.get("job_id") or "").strip()
     message = (data.get("message") or "").strip()[:4000]
