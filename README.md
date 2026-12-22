@@ -94,7 +94,7 @@ reliability dispersion; the advisor threshold is 0.10. See
 | CNP | 0.044 | SimpleMean | 0.6131 | 0.6274 | fixed-posterior exploratory; interval crosses zero |
 | ADNI (external) | 0.049 | SimpleMean | 0.7106 | 0.7110 | tie; external low-dispersion branch |
 
-The fixed-posterior advisor regret is 0.000 in AVAIL, MetaCardis and HMP2,
+A 100-permutation pipeline-level check in AVAIL refitted the full nested pipeline and gave empirical p = 0.0099 for both SimpleMean and RWAF. The fixed-posterior advisor regret is 0.000 in AVAIL, MetaCardis and HMP2,
 0.0143 in CNP and 0.0004 in ADNI. The five-cohort mean is 0.0029 and the
 post-threshold mean is 0.0074. In a true nested refit sensitivity in CNP,
 SimpleMean was 0.6141 versus RWAF 0.6119, which supports the advisor's

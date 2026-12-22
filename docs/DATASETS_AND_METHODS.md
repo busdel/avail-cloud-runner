@@ -111,6 +111,11 @@ coverage summaries separately.
 - Fold-internal feature selection, imputation, scaling and weighting.
 - Label-permutation tests on fixed out-of-fold predictions; observed AUC is
   compared with the permutation null. Base learners are not refitted in this check.
+- A separate 100-permutation pipeline-level check for AVAIL refitted the full
+  nested base-learner and fusion pipeline (seed 42) and gave empirical p = 0.0099
+  for both SimpleMean and RWAF.
+- A beta-grid sensitivity for AVAIL and CNP extended beta to 50 and 100 and did
+  not improve fold-mean AUC; the primary grid was retained.
 - Complete-case comparators are separately trained where reported.
 - Binary imaging audit: repeated stratified nested CV (5-fold outer, 3-fold
   inner), age/sex residualization inside each outer training fold, and 100
