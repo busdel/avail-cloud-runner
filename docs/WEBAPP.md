@@ -14,7 +14,7 @@
 - **Documentation / Tutorial**: generic AVAIL layout, run-it-yourself path,
   Docker, and Colab instructions.
 - **Dr. AVAIL / Imageomics**: research-only assistant and imaging context.
-- **Fusion advisor**: deterministic `fusion-advise` / `fusion-run` commands
+- **Fusion advisor**: deterministic `fusion-advise` / `fusion-run` commands; `fusion-run --inner-cv` tunes beta and epsilon by inner 5-fold CV on the supplied labeled table
   for choosing between equal-weight SimpleMean and reliability-weighted
   availability fusion. The advisor is the central object; RWAF is a shrinkage
   family, not a universal winner. The public demo does not execute them.

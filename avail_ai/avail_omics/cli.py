@@ -58,6 +58,38 @@ def _cmd_fusion_advise(args):
     return 0
 
 
+
+def _tune_rwaf_inner_cv(P, A, y, seed=42):
+    """Tune beta and epsilon by stratified 5-fold CV with fold-internal reliability."""
+    import numpy as np
+    from sklearn.model_selection import StratifiedKFold
+    from .fusion_advisor.diagnostics import _macro_auc
+    from .fusion_advisor.fusion import rwaf_mean
+
+    def reliability_train(tr):
+        rel = []
+        for m in range(P.shape[1]):
+            idx = tr[A[tr, m]]
+            if len(idx) < 20 or len(np.unique(y[idx])) < 2:
+                rel.append(0.5)
+            else:
+                rel.append(max(_macro_auc(y[idx], P[idx, m]) - 0.5, 0.0))
+        return np.asarray(rel, dtype=float)
+
+    best = (-1.0, 2.0, 0.3)
+    skf = StratifiedKFold(5, shuffle=True, random_state=seed)
+    for beta in [0, 1, 2, 5, 10, 20]:
+        for eps in [0, 0.1, 0.3, 0.5]:
+            aucs = []
+            for tr, va in skf.split(np.zeros(len(y)), y):
+                rel = reliability_train(tr)
+                pred = rwaf_mean(P[va], A[va], rel, beta=beta, epsilon=eps)
+                aucs.append(_macro_auc(y[va], pred))
+            score = float(np.mean(aucs))
+            if score > best[0]:
+                best = (score, float(beta), float(eps))
+    return best
+
 def _cmd_fusion_run(args):
     from .fusion_advisor.diagnostics import diagnose_from_tables, load_base_tables
     from .fusion_advisor.recommend import recommend
@@ -72,8 +104,12 @@ def _cmd_fusion_run(args):
         raise SystemExit(f"strategy must be auto, simple_mean or rwaf; got {strategy}")
     ids, mods, P, A, y = load_base_tables(args.base, args.labels)
     reliability = [x.reliability for x in diag.per_modality]
-    pred = run_fusion(P, A, reliability, strategy, beta=args.beta,
-                      epsilon=args.epsilon)
+    beta, epsilon = args.beta, args.epsilon
+    inner_cv_score = None
+    if getattr(args, "inner_cv", False):
+        inner_cv_score, beta, epsilon = _tune_rwaf_inner_cv(P, A, y)
+    pred = run_fusion(P, A, reliability, strategy, beta=beta,
+                      epsilon=epsilon)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -86,8 +122,10 @@ def _cmd_fusion_run(args):
     summary = {
         "strategy": strategy,
         "recommended": rec.to_dict(),
-        "beta": args.beta,
-        "epsilon": args.epsilon,
+        "beta": beta,
+        "epsilon": epsilon,
+        "inner_cv": bool(getattr(args, "inner_cv", False)),
+        "inner_cv_score": inner_cv_score,
         "n": len(ids),
     }
     (out / "fusion_summary.json").write_text(
@@ -441,6 +479,8 @@ def main(argv=None):
     fr.add_argument('--tau', type=float, default=0.10)
     fr.add_argument('--beta', type=float, default=2.0)
     fr.add_argument('--epsilon', type=float, default=0.3)
+    fr.add_argument('--inner-cv', action='store_true',
+                    help='tune beta and epsilon by inner 5-fold CV on the labeled table')
     fr.set_defaults(func=_cmd_fusion_run)
 
     h = sub.add_parser('hyper', help='LLM-driven hyperparameter suggestions')

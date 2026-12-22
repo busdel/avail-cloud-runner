@@ -180,7 +180,7 @@ avail-omics figures     --out results
 avail-omics report      --out results   # AI advisor report (own LLM key)
 avail-omics chat        --out results   # results-grounded Dr. AVAIL agent
 avail-omics fusion-advise --base base.tsv --labels labels.tsv --out advisor
-avail-omics fusion-run  --base base.tsv --labels labels.tsv --out fusion
+avail-omics fusion-run  --base base.tsv --labels labels.tsv --out fusion  # add --inner-cv to tune beta/epsilon
 avail-omics plot --out results --data-root mydata \
     --type network,roc,availability,umap,volcano,forest   # soft-palette figures
 ```
