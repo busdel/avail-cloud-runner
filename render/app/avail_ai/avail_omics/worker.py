@@ -26,6 +26,7 @@ import json
 import os
 import secrets
 import shutil
+import stat
 import subprocess
 import sys
 import threading
@@ -72,10 +73,17 @@ class JobStore:
         zpath = jd / "data.zip"
         zpath.write_bytes(zip_bytes)
         with zipfile.ZipFile(zpath) as zf:
+            total = 0
             for member in zf.infolist():
                 t = (jd / "data" / member.filename).resolve()
                 if not str(t).startswith(str((jd / "data").resolve()) + os.sep):
                     raise ValueError("unsafe path in zip")
+                mode = member.external_attr >> 16
+                if mode and stat.S_ISLNK(mode):
+                    raise ValueError("symlink in zip")
+                total += member.file_size
+                if total > 5 * 1024 ** 3:
+                    raise ValueError("zip expands beyond 5 GB safety cap")
             zf.extractall(jd / "data")
         zpath.unlink()
         with self.lock:
