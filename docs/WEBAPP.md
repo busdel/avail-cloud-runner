@@ -1,7 +1,7 @@
 # Web application overview
 
 ## Access
-- Public landing: `https://avail-research-platform.pages.dev/`
+- Public landing: `https://busdel.github.io/avail-cloud-runner/`
 - Username: `avail`; password is provided in the cover letter.
 - The public landing has no upload and no compute. The workspace is a static,
   password-protected showcase.

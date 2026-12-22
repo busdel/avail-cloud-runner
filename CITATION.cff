@@ -22,7 +22,7 @@ version: "1.10.2"
 date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/busdel/avail-cloud-runner"
-url: "https://avail-research-platform.pages.dev/"
+url: "https://busdel.github.io/avail-cloud-runner/"
 keywords:
   - missing-data
   - multimodal
