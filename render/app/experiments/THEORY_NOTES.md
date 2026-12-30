@@ -1,4 +1,4 @@
-# AVAIL Research Platform — Theoretical Notes (draft for the manuscript)
+# Dr. AVAIL — Theoretical Notes (draft for the manuscript)
 
 ## Notation
 

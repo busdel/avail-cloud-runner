@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AVAIL Research Platform generic pipeline (thin wrapper over avail_ai.generic).
+Dr. AVAIL generic pipeline (thin wrapper over avail_ai.generic).
 
     python run_generic.py --data-root mydata --out results
 """

@@ -1,5 +1,5 @@
 #!/bin/bash
-# AVAIL Research Platform web interface entrypoint (Hugging Face Space / any Docker host).
+# Dr. AVAIL web interface entrypoint (Hugging Face Space / any Docker host).
 set -eu
 
 if [ -z "${AVAIL_WEB_PASSWORD:-}" ] && [ "${AVAIL_PUBLIC_DEMO:-0}" != "1" ]; then

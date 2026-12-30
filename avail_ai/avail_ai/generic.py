@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL Research Platform generic pipeline: run the full meta-benchmark on ANY tabular
+"""Dr. AVAIL generic pipeline: run the full meta-benchmark on ANY tabular
 multimodal dataset with missing modalities.
 
 Input layout:

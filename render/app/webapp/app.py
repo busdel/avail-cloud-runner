@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""AVAIL Research Platform web uploader.
+"""Dr. AVAIL web uploader.
 
 People upload a ZIP with either the generic layout or the full study layout; the server
 automatically runs the full pipeline (base learners -> meta-learner
@@ -520,7 +520,7 @@ def api_imaging_ask():
         from avail_ai.llm import MultiLLMClient, build_clients
         llm = MultiLLMClient(build_clients())
         ans = llm.complete(
-            "You are Dr. Avail's imaging assistant for the AVAIL platform. "
+            "You are Dr. AVAIL's imaging assistant for the AVAIL platform. "
             "Answer questions about the imaging pipeline, the radiomics and "
             "connectivity feature tables, and how to process one's own "
             "imaging data, using ONLY the provided context. Be concise and "
@@ -1967,7 +1967,7 @@ def api_ask():
         from avail_ai.llm import MultiLLMClient, build_clients
         llm = MultiLLMClient(build_clients())
         ans = llm.complete(
-            "You are an AI assistant explaining AVAIL Research Platform multimodal analysis "
+            "You are an AI assistant explaining Dr. AVAIL multimodal analysis "
             "results. Answer concisely using only the provided context. Cite "
             "the sources (table names / PMIDs) that support each claim. If the "
             "context is insufficient for a claim, say so explicitly. Write plain "
@@ -2256,7 +2256,7 @@ def create_app():
 def main():
     create_app()
     port = int(os.environ.get("AVAIL_WEB_PORT", "8080"))
-    print(f"AVAIL Research Platform uploader on :{port} (root={BASE})", flush=True)
+    print(f"Dr. AVAIL uploader on :{port} (root={BASE})", flush=True)
     app.run(host="0.0.0.0", port=port, threaded=True)
 
 

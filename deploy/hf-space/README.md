@@ -1,5 +1,5 @@
 ---
-title: AVAIL Research Platform
+title: Dr. AVAIL
 emoji: 🧠
 colorFrom: blue
 colorTo: green
@@ -9,7 +9,7 @@ pinned: false
 license: mit
 ---
 
-# AVAIL Research Platform — web interface (stable hosted instance)
+# Dr. AVAIL — research platform web interface (stable hosted instance)
 
 Availability-aware multi-omics integration & learning. Upload a ZIP ->
 automatic validation + AI data-quality feedback -> run on the free cloud

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL Research Platform agent: LLM tool-calling loop over the existing pipeline functions.
+"""Dr. AVAIL agent: LLM tool-calling loop over the existing pipeline functions.
 
 The agent can inspect jobs, run comparisons, generate figures and answer
 questions grounded in the job's results. Heavy actions (starting runs,
@@ -29,7 +29,7 @@ def is_clinical_advice_request(text: str) -> bool:
              "do i have", "cure", "medication")
     return any(x in t for x in terms)
 
-SYSTEM = """You are Dr. Avail, the built-in research assistant of AVAIL Research Platform, an
+SYSTEM = """You are Dr. AVAIL, the built-in research assistant of the Dr. AVAIL research platform, an
 invite-only multimodal missing-data machine-learning platform.
 
 You can call tools to inspect and drive a user's analysis job. Rules:
@@ -311,7 +311,7 @@ def tool_answer_results_question(job_id, question):
     from avail_ai.llm import MultiLLMClient, build_clients
     llm = MultiLLMClient(build_clients())
     ans = llm.complete(
-        "You answer questions about AVAIL Research Platform analysis results using ONLY the "
+        "You answer questions about Dr. AVAIL analysis results using ONLY the "
         "provided context. Cite table names / PMIDs that support each claim. "
         "If the context is insufficient, say so.",
         f"Context:\n{context}\n\nQuestion: {question}", max_tokens=900)

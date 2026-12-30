@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job {{ job_id }} · AVAIL Research Platform</title>
+<title>Job {{ job_id }} · Dr. AVAIL</title>
 <style>
 .ic{width:18px;height:18px;display:inline-block;vertical-align:middle;flex:none}
 :root{--bg:#081220;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--ink:#e8f0fa;--muted:#8fa3bd;
@@ -358,19 +358,19 @@ Nilearn / AFNI / PyRadiomics for imaging · <a href="/#refs" style="color:var(--
 <div class="console" id="log">{{ log }}</div>
 </div>
 
-<button id="agentFab" type="button">Dr. Avail agent</button>
+<button id="agentFab" type="button">Dr. AVAIL agent</button>
 <div id="agentPanel" aria-hidden="true">
  <div class="head">
   <div class="t">
-   <span class="av"><img src="/static/dr_avail_head.png" alt="Dr. Avail agent"></span>
-   <div><b>Dr. Avail agent</b><div class="st">AI research assistant · online</div></div>
+   <span class="av"><img src="/static/dr_avail_head.png" alt="Dr. AVAIL agent"></span>
+   <div><b>Dr. AVAIL agent</b><div class="st">AI research assistant · online</div></div>
   </div>
   <button class="close" type="button" id="agentClose">×</button>
  </div>
  <div id="agentMsgs"></div>
  <div class="foot">
   <div id="agentConfirm"></div>
-  <textarea id="agentInp" aria-label="Message Dr. Avail agent" placeholder="e.g. Check the job, then run it with the robustness comparison"></textarea>
+  <textarea id="agentInp" aria-label="Message Dr. AVAIL agent" placeholder="e.g. Check the job, then run it with the robustness comparison"></textarea>
   <div class="row">
    <button class="btn btn-ghost" type="button" id="agentSuggest">Status</button>
    <button class="btn btn-primary" type="button" id="agentSend">Send</button>
@@ -420,7 +420,7 @@ async function tick(){
 }
 tick();
 
-// ---------------- Dr. Avail agent panel ----------------
+// ---------------- Dr. AVAIL agent panel ----------------
 (function(){
  var panel = document.getElementById('agentPanel');
  var fab = document.getElementById('agentFab');
@@ -436,7 +436,7 @@ tick();
  function open(){
   panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
   if(msgs.children.length === 0){
-   add('ai', 'Hi! I\'m Dr. Avail — your AI research assistant.<br><br>I can check this job\'s status, run the pipeline and comparisons, generate publication figures, and answer questions grounded in the results. Where shall we start?<br><br>Try: <b>\"Check the job and run the hybrid comparison\"</b>');
+   add('ai', 'Hi! I\'m Dr. AVAIL — your AI research assistant.<br><br>I can check this job\'s status, run the pipeline and comparisons, generate publication figures, and answer questions grounded in the results. Where shall we start?<br><br>Try: <b>\"Check the job and run the hybrid comparison\"</b>');
   }
  }
  function shut(){ panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); }
@@ -445,7 +445,7 @@ tick();
  function add(cls, html){
   var d = document.createElement('div'); d.className = 'amsg ' + cls;
   if(cls === 'ai'){
-   d.innerHTML = '<span class="mini"><img src="/static/dr_avail_head.png" alt="Dr. Avail agent"></span><span class="bub">' + html + '</span>';
+   d.innerHTML = '<span class="mini"><img src="/static/dr_avail_head.png" alt="Dr. AVAIL agent"></span><span class="bub">' + html + '</span>';
   } else {
    d.innerHTML = html;
   }
@@ -482,7 +482,7 @@ tick();
   if(busy || !text.trim()) return;
   busy = true; send.disabled = true;
   add('user', md(text));
-  var ty = document.createElement('div'); ty.className = 'typing'; ty.textContent = 'Dr. Avail is working…';
+  var ty = document.createElement('div'); ty.className = 'typing'; ty.textContent = 'Dr. AVAIL is working…';
   msgs.appendChild(ty); msgs.scrollTop = msgs.scrollHeight;
   fetch(agentUrl, {method:'POST', headers:{'Content-Type':'application/json'},
    body: JSON.stringify({job_id: jobId, message: text})})

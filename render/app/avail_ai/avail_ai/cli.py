@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL Research Platform command-line interface."""
+"""Dr. AVAIL command-line interface."""
 import argparse
 import getpass
 import json

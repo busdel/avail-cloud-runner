@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AVAIL Research Platform · Multi-Omics Integration Platform</title>
+<title>Dr. AVAIL · Multi-Omics Integration Platform</title>
 <style>
 :root{
  --bg:#081220; --bg2:#0b1a2e; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
@@ -203,8 +203,8 @@ footer,.foot,.footer{color:#5d6f82!important}
 <div class="hud-grid"></div><div class="scanlines"></div>
 
 <nav><div class="wrap">
-   <img class="logo" src="/static/logo.png" alt="AVAIL Research Platform">
- <div class="brand">AVAIL Research Platform<small>Multimodal clinical analysis</small></div>
+   <img class="logo" src="/static/logo.png" alt="Dr. AVAIL">
+ <div class="brand">Dr. AVAIL<small>Multimodal clinical analysis</small></div>
  <div class="navlinks" id="navlinks">
   <a href="#upload">Demo</a><a href="{{ url_for('byo') }}">Bring your GPU</a>{% if not demo_only %}<a href="{{ url_for('imaging_page') }}">Imaging &amp; radiomics</a>{% endif %}<a href="{{ url_for('results') }}">Comparisons</a><a href="#how">How it works</a><a href="#jobs">Jobs</a><a href="#refs">Citations</a>
   <a class="logout" href="{{ url_for('logout') }}">logout</a>
@@ -226,8 +226,8 @@ footer,.foot,.footer{color:#5d6f82!important}
  <div class="hero-bg"></div>
  <span class="hud-corner hc-tl"></span><span class="hud-corner hc-tr"></span>
  <span class="hud-corner hc-bl"></span><span class="hud-corner hc-br"></span>
- <div class="hud-avatar"><img src="/static/dr_avail_hud.png" alt="Dr. Avail"><div class="ring"></div></div>
- <div class="hud-label">Dr. Avail</div>
+ <div class="hud-avatar"><img src="/static/dr_avail_hud.png" alt="Dr. AVAIL"><div class="ring"></div></div>
+ <div class="hud-label">Dr. AVAIL</div>
  <div class="hud-sub">AI research assistant · online</div>
  <div class="hero-in">
   <span class="pill"><span class="dot"></span>Availability-aware · Multi-omics · AI-assisted</span>
@@ -628,7 +628,7 @@ optionally benchmark Google&rsquo;s zero-shot TimesFM-3 representation against t
 </div>
 
 <footer>
-AVAIL Research Platform · availability-aware multimodal integration &amp; learning
+Dr. AVAIL · availability-aware multimodal integration &amp; learning
 <div class="foot-note">Oral–gut–brain axis · Parkinson's cognitive trajectory · no complete-case discard</div>
 <div class="foot-note" style="margin-top:.35rem">Ecosystem: <a href="https://pypi.org/project/avail-omics/" target="_blank" style="color:var(--blue)">Python package (PyPI)</a> · CLI (<code>avail-omics run-generic</code>) · web platform · research assistant</div>
 <div class="foot-note" style="margin-top:.35rem">Research use only · not a medical device · <a href="{{ url_for('privacy') }}" style="color:var(--blue)">Privacy</a> · <a href="{{ url_for('terms') }}" style="color:var(--blue)">Terms</a></div>

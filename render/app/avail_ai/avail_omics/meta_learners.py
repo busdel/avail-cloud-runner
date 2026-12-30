@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL Research Platform meta-learners (neural + tabular) for the LOO meta-benchmark.
+"""Dr. AVAIL meta-learners (neural + tabular) for the LOO meta-benchmark.
 
 Extracted from the AVAIL_meta_benchmark notebooks so that both the notebook
 flow and the generic data pipeline (run_generic.py / web uploader) share the

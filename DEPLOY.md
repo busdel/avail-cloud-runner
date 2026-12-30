@@ -1,4 +1,4 @@
-# Deploying AVAIL Research Platform with a stable public URL
+# Deploying Dr. AVAIL with a stable public URL
 
 The hosted interface never executes user-uploaded heavy jobs on the hosting machine; only the fixed de-identified demo runs server-side
 (`AVAIL_ALLOW_SERVER_RUN=0` is enforced in the container image). Compute
@@ -24,7 +24,7 @@ git clone https://huggingface.co/spaces/<user>/avail-ai
 cd avail-ai
 cp ../AVAIL_GPU/deploy/hf-space/{Dockerfile,entrypoint.sh,README.md} .
 cp -r ../AVAIL_GPU/deploy/hf-space/app .
-git add -A && git commit -m "AVAIL Research Platform web interface"
+git add -A && git commit -m "Dr. AVAIL web interface"
 git push    # username: <user>, password: <HF write token>
 ```
 

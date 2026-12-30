@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="logo.png" width="140" alt="AVAIL Research Platform logo">
+  <img src="logo.png" width="140" alt="Dr. AVAIL logo">
 </p>
 
-<h1 align="center">AVAIL Research Platform</h1>
-<p align="center"><b>Availability-aware multimodal analytics for incomplete clinical cohorts</b><br>
+<h1 align="center">Dr. AVAIL</h1>
+<p align="center"><b>Availability-aware multimodal research platform for incomplete clinical cohorts</b><br>
 Every subject with at least one modality contributes to the model &mdash; no complete-case discard; all-missing subjects are explicitly reported.</p>
 
 <p align="center"><b>Authors:</b> Busranur Delice &middot; Ahmet Kaplan <i>(corresponding)</i> &middot; Suleyman Yildirim <i>(corresponding)</i></p>
@@ -32,7 +32,7 @@ Every subject with at least one modality contributes to the model &mdash; no com
 | Docs | [datasets/methods](docs/DATASETS_AND_METHODS.md), [package interface](docs/PACKAGE_INTERFACE.md), [web app](docs/WEBAPP.md) |
 | Citation | [CITATION.cff](CITATION.cff) |
 
-## What is AVAIL Research Platform?
+## What is Dr. AVAIL?
 
 A framework for multimodal clinical cohorts with **missing modalities**. The central object is a deterministic **reliability-dispersion advisor** that chooses between equal weighting and reliability-weighted fusion. RWAF is a shrinkage family, not a universal winner. Built for the oral&ndash;gut&ndash;brain axis in Parkinson's cognitive trajectory (HC vs MCI vs PDD), and generalizable to **any tabular omics layers**, with genuine missingness handled as data instead of discarded or fabricated.
 
@@ -351,12 +351,12 @@ BYO_COMPUTE.md          # bring-your-own-compute tiers & security guide
 
 ## Citation
 
-If you use AVAIL Research Platform in academic work, please cite it &mdash; machine-readable
+If you use Dr. AVAIL in academic work, please cite it &mdash; machine-readable
 metadata is in [CITATION.cff](CITATION.cff):
 
 ```bibtex
 @software{delice2026avail,
-  title   = {AVAIL Research Platform for availability aware multimodal analytics in incomplete clinical cohorts},
+  title   = {Dr. AVAIL for availability aware multimodal analytics in incomplete clinical cohorts},
   author  = {Delice, Busranur and Kaplan, Ahmet and Yildirim, Suleyman},
   version = {1.10.3},
   year    = {2026},
