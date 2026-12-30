@@ -1,3 +1,13 @@
+## 1.10.3
+- `fusion-run --fold-internal` now performs outer-fold-internal reliability
+  estimation and rule selection and writes out-of-fold predictions. `--n-folds`
+  and `--seed` control the outer split.
+- Fixed inner-CV reliability for modalities with fewer than 20 labelled
+  observations: reliability is now 0.0 instead of the maximum 0.5.
+- `fusion-advise` remains a whole-table audit tool.
+- Added regression tests for fold-internal output and small-modality inner CV.
+- Updated public documentation for the four-cohort audit.
+
 ## 1.10.2
 - Add `fusion-run --inner-cv` for inner five-fold tuning of beta and epsilon on a labeled table.
 - Generic figures now support arbitrary class labels instead of only HC/MCI/PDD.
@@ -18,7 +28,7 @@
   extraction rejects symlinks and extracts only validated members.
 - Colab label construction now uses `results/subject_classes.tsv`.
 - README, landing page, docs and web templates use the reliability-dispersion
-  advisor framing and the external ADNI validation.
+  advisor framing and external validation in the then-current audit.
 
 ## 1.10.0
 - Deterministic fusion advisor: `avail-omics fusion-advise` recommends

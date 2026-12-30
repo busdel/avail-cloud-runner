@@ -144,7 +144,7 @@ coverage summaries separately.
   population-inference claims.
 
 ## 3. Reproducibility
-- Package: `avail-omics` (PyPI 1.10.2).
+- Package: `avail-omics` (repository 1.10.3; PyPI 1.10.2 until the 1.10.3 upload).
 - Commands: `avail-omics run-generic`, `avail-omics figures`,
   `avail-omics compare`, `avail-omics report`, `avail-omics fusion-advise`.
 - Source result folders are named in the tables. Random seed defaults are 42;

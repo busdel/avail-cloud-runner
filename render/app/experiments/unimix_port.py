@@ -103,7 +103,7 @@ def run_one(seed, split, ids, y, mods, epochs=50):
                               for i in range(M)])
     fusion = FusionModule(M, 0, npatches, hidden, K,
                           1, 1, 16, 1, 4, 2, 0.5)
-    # input-shape adaptation: their pos_embed assumes 64 tokens (ADNI);
+    # input-shape adaptation: their pos_embed assumes 64 tokens (public Alzheimer cohort);
     # we have M x num_patches tokens
     total_tokens = M * npatches
     if fusion.pos_embed is not None and fusion.pos_embed.shape[1] != total_tokens:
@@ -133,7 +133,7 @@ def run_one(seed, split, ids, y, mods, epochs=50):
             enc = enc * Av[i][idx_b].unsqueeze(-1).unsqueeze(-1)
             feats.append(enc)
         feats = umi(feats, mask)                      # refined
-        # expert_indices=zeros: skips the ADNI-specific combination-alignment
+        # expert_indices=zeros: skips the cohort-specific combination-alignment
         # gate loss while keeping the router/load-balancing machinery active
         eidx = torch.zeros(len(idx_b), dtype=torch.long, device=DEV)
         out, gate_loss, mcg_loss = fusion(*feats, expert_indices=eidx)

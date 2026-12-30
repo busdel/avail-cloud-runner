@@ -26,7 +26,7 @@ Every subject with at least one modality contributes to the model &mdash; no com
 
 | | |
 |---|---|
-| Current package | **avail-omics 1.10.3** (release candidate) |
+| Current package | **avail-omics 1.10.3** in this repository; PyPI currently 1.10.2 until upload |
 | Python | >=3.9 |
 | Public demo | static preview + fixed de-identified CPU demo; no login/upload |
 | Docs | [datasets/methods](docs/DATASETS_AND_METHODS.md), [package interface](docs/PACKAGE_INTERFACE.md), [web app](docs/WEBAPP.md) |
@@ -159,8 +159,7 @@ Docker/Colab or a user-owned worker. Screenshots and the privacy model are in
 
 **Colab:** [open the AVAIL-omics notebook](https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb) to run the CNP excerpt and the fusion advisor without a local install.
 
-**Release status:** use **1.10.2**. Earlier `1.0.x`–`1.9.2` releases are
-yanked; `1.9.3`, `1.9.4` and `1.9.5` remain available as prior stable releases.
+**Release status:** PyPI currently serves **1.10.2**; this repository contains the **1.10.3** update (fold-internal fusion path and inner-CV fix). Earlier `1.0.x`–`1.9.2` releases are yanked; `1.9.3`, `1.9.4` and `1.9.5` remain available as prior stable releases.
 
 
 ```bash
@@ -175,6 +174,7 @@ avail-omics report      --out results   # AI advisor report (own LLM key)
 avail-omics chat        --out results   # results-grounded Dr. AVAIL agent
 avail-omics fusion-advise --base base.tsv --labels labels.tsv --out advisor
 avail-omics fusion-run  --base base.tsv --labels labels.tsv --out fusion  # add --inner-cv to tune beta/epsilon
+avail-omics fusion-run  --base base.tsv --labels labels.tsv --out fusion_oof --fold-internal  # outer-fold-internal reliability
 avail-omics plot --out results --data-root mydata \
     --type network,roc,availability,umap,volcano,forest   # soft-palette figures
 ```
@@ -198,8 +198,7 @@ and the AI advisor report (with PubMed literature).
 
 Prebuilt OCI archives are currently published with the
 [v1.9.5 release](https://github.com/busdel/avail-cloud-runner/releases/tag/v1.9.5).
-The PyPI package is 1.10.2; OCI archives will be rebuilt for the next image
-release.
+PyPI currently serves 1.10.2; the repository contains 1.10.3. OCI archives will be rebuilt for the next image release.
 
 - **Core**: `avail-omics-1.9.5.oci.tar`
 - **Deep**: `avail-omics-deep-1.9.5.oci.tar` (split into three release parts)
@@ -232,7 +231,7 @@ viz.plot_availability("mydata")
 Standard output includes benchmark tables, per-class AUC, LOO predictions,
 biomarkers/differential abundance, and `fig1`–`fig9` as PDF/PNG/TIFF.
 
-## Visualization toolkit (v1.10.2)
+## Visualization toolkit (v1.10.3)
 
 Soft-palette, publication-ready figures from the package:
 
@@ -369,7 +368,7 @@ metadata is in [CITATION.cff](CITATION.cff):
 @software{delice2026avail,
   title   = {AVAIL Research Platform: availability-aware multimodal analytics for incomplete clinical cohorts},
   author  = {Delice, Busranur and Kaplan, Ahmet and Yildirim, Suleyman},
-  version = {1.10.2},
+  version = {1.10.3},
   year    = {2026},
   url     = {https://busdel.github.io/avail-cloud-runner/}
 }
