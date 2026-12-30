@@ -81,8 +81,8 @@ A framework for multimodal clinical cohorts with **missing modalities**. The cen
 
 ## Current evidence snapshot (four-cohort benchmark, 2026-12)
 
-The central result is advisor selection, not a winning fusion rule. D is
-reliability dispersion; the advisor threshold is 0.10. See
+The central result is an audit of reliability-weighted fusion, not a winning fusion rule. D is
+reliability dispersion; the pre-specified heuristic threshold is 0.10. See
 [docs/DATASETS_AND_METHODS.md](docs/DATASETS_AND_METHODS.md) for definitions.
 
 | Cohort | D | Advisor | SimpleMean | RWAF | Reading |
@@ -97,7 +97,7 @@ A 100-permutation pipeline-level check in AVAIL refitted the full nested pipelin
 SimpleMean was 0.6141 versus RWAF 0.6119, which supports the advisor's
 SimpleMean selection there. In AVAIL, the true nested refit preserved the
 direction but reduced the gain: SimpleMean 0.6810 versus RWAF 0.6887
-(+0.0077, 95% fold interval -0.0017 to +0.0170). No independent external cohort is available, and the high-dispersion branch still lacks external validation.
+(+0.0077, 95% fold interval -0.0017 to +0.0170). No independent external cohort is available.
 
 The take-home message is **regime selection, coverage and honest reporting**,
 not a state-of-the-art 3-class leaderboard. The software and reproducible
@@ -124,17 +124,7 @@ The reference evaluation uses role-separated evidence rather than a leaderboard:
 | **HMP2 / IBD** | 131 (CC 82) | development/threshold cohort; negative five-seed result |
 | **UCLA CNP (ds000030)** | 272 (CC 258) | boundary test; natural but modest missingness |
 
-The software provides `fusion-run --fold-internal` for outer-fold-internal reliability and rule selection. The **ds004856 coverage audit** is intentionally not a performance result.
-Its processed OpenNeuro tables contain 295 amyloid-labeled subjects, but the
-complete-case intersection (MRI + tau + cognition) has **60 subjects and zero
-amyloid-positive subjects**; all 73 MRI-absent subjects are positive and the
-60 tau-available subjects are negative. A single availability indicator
-reaches AUC 0.82, so complete-case and all-subject AUCs are not interpretable
-as biological estimates. The cohort is retained only to show that
-complete-case analysis can be structurally non-estimable; it is not used to
-claim diagnostic accuracy.
-
-
+The software provides `fusion-run --fold-internal` for outer-fold-internal reliability and rule selection.
 
 The companion AVAIL cohort (n=150) is an application/regression check:
 biological interpretation belongs to the application-specific analysis; this repository
@@ -196,9 +186,9 @@ and the AI advisor report (with PubMed literature).
 
 ## OCI images and security posture
 
-Prebuilt OCI archives are currently published with the
-[v1.9.5 release](https://github.com/busdel/avail-cloud-runner/releases/tag/v1.9.5).
-The PyPI package is 1.10.3; OCI archives will be rebuilt for the next image release.
+OCI archives have not yet been rebuilt for 1.10.3; the most recent published
+archives are the [v1.9.5 release](https://github.com/busdel/avail-cloud-runner/releases/tag/v1.9.5).
+The PyPI package is 1.10.3.
 
 - **Core**: `avail-omics-1.9.5.oci.tar`
 - **Deep**: `avail-omics-deep-1.9.5.oci.tar` (split into three release parts)
