@@ -366,7 +366,7 @@ metadata is in [CITATION.cff](CITATION.cff):
 
 ```bibtex
 @software{delice2026avail,
-  title   = {AVAIL Research Platform: availability-aware multimodal analytics for incomplete clinical cohorts},
+  title   = {AVAIL-AI reliability-dispersion advisor for availability-aware fusion in incomplete clinical cohorts},
   author  = {Delice, Busranur and Kaplan, Ahmet and Yildirim, Suleyman},
   version = {1.10.3},
   year    = {2026},
