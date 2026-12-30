@@ -32,3 +32,36 @@ def test_recommend_simple_when_balanced():
     diag = diagnose(P, A, y, ["a", "b"])
     rec = recommend(diag, tau=0.1)
     assert rec.strategy == "simple_mean"
+
+
+def test_fold_internal_predictions_are_out_of_fold():
+    import numpy as np
+    from avail_omics.fusion_advisor.fusion import run_fold_internal
+    rng = np.random.default_rng(0)
+    n, M, K = 40, 2, 2
+    y = np.array([0, 1] * (n // 2))
+    P = rng.dirichlet([1, 1], size=(n, M))
+    A = rng.random((n, M)) > 0.3
+    A[:, 0] = True
+    ids = [str(i) for i in range(n)]
+    pred, info = run_fold_internal(P, A, y, ids, ['a', 'b'], n_folds=4)
+    assert pred.shape == (n, K)
+    assert np.allclose(pred.sum(axis=1), 1.0)
+    assert len(info) == 4
+    assert all('strategy' in x and 'dispersion' in x for x in info)
+
+
+def test_inner_cv_small_modality_returns_valid_grid():
+    import numpy as np
+    from avail_omics.fusion_advisor.fusion import tune_rwaf_inner_cv
+    rng = np.random.default_rng(1)
+    n, M, K = 40, 2, 2
+    y = np.array([0, 1] * (n // 2))
+    P = rng.dirichlet([1, 1], size=(n, M))
+    A = np.ones((n, M), dtype=bool)
+    A[:, 1] = False
+    A[:10, 1] = True
+    score, beta, eps = tune_rwaf_inner_cv(P, A, y, seed=42)
+    assert isinstance(score, float)
+    assert beta in {0, 1, 2, 5, 10, 20}
+    assert eps in {0, 0.1, 0.3, 0.5}

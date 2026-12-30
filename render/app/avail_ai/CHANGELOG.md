@@ -1,3 +1,11 @@
+## 1.10.3
+- `fusion-run --fold-internal` now computes modality reliabilities and the
+  rule selection inside each outer training fold and writes out-of-fold
+  predictions; `--n-folds` and `--seed` control the outer split.
+- Fixed inner-CV reliability for modalities with fewer than 20 labelled
+  observations: the reliability is now 0.0 instead of the maximum 0.5.
+- Added tests for fold-internal output and small-modality inner CV.
+
 ## 1.10.0
 - Deterministic fusion advisor (`fusion-advise` / `fusion-run`), optional
   `advisor-agent` extra, and package version aligned with PyPI 1.10.0.
