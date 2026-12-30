@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software in academic work, please cite it as below."
-title: "AVAIL-AI: a reliability-dispersion advisor for availability-aware fusion in incomplete clinical cohorts"
+title: "AVAIL-AI reliability-dispersion advisor for availability-aware fusion in incomplete clinical cohorts"
 abstract: >-
   AVAIL-AI is an availability-aware machine-learning framework for multimodal
   clinical cohorts with missing modalities. Its central decision is a
@@ -18,8 +18,8 @@ authors:
     given-names: Ahmet
   - family-names: Yildirim
     given-names: Suleyman
-version: "1.10.2"
-date-released: "2026-12-11"
+version: "1.10.3"
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/busdel/avail-cloud-runner"
 url: "https://busdel.github.io/avail-cloud-runner/"

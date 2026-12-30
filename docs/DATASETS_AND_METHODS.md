@@ -13,7 +13,6 @@ data are redistributed.
 | **HMP2 / IBD** | 131 (complete-block 82) | development/threshold cohort; negative five-seed result |
 | **AVAIL cohort** | 150 (147 with base predictions) | end-to-end software use; no new biology |
 | **UCLA CNP (OpenNeuro ds000030)** | 272 (complete-case 258) | boundary test; natural but modest missingness |
-| **ADNI** | 2419 (complete-case 798) | external structural validation; clinical, MRI, PET and CSF |
 
 ### MetaCardis
 - Role: anchor cohort; seven modalities.
@@ -43,18 +42,6 @@ data are redistributed.
   its paired bootstrap interval crosses zero. A true nested refit sensitivity favored
   SimpleMean by 0.0022 (0.6141 versus 0.6119).
 
-### ADNI (external structural validation)
-- Role: external structural validation, not a biological replication of the
-  AVAIL gut-brain axis.
-- Baseline ADNIMERGE rows: `n=2419`; 542 controls, 1466 MCI and 411 AD.
-- Five blocks: clinical (age, sex, education, APOE4), MRI volumetrics,
-  FDG-PET, amyloid PET (AV45) and CSF (A-beta, tau, p-tau).
-- Block availability: clinical 100%, MRI 96.4%, FDG 62.5%, amyloid 46.8%,
-  CSF 50.2%; complete-case 798.
-- The advisor selected SimpleMean because D=0.049. SimpleMean 0.7106 versus
-  RWAF 0.7110 (tie). This validates the low-dispersion branch only.
-- Access: ADNI data-use agreement; no participant-level data are redistributed.
-
 ### AVAIL cohort
 - Role: companion application/regression check; biological interpretation
   is outside this software documentation.
@@ -71,16 +58,15 @@ data are redistributed.
 For subject `i` and modality `m`, let `a_im in {0,1}` indicate whether modality
 `m` is available. The model never fabricates a missing measurement. A subject
 with no modality is excluded from the public pipeline and reported separately;
-the five-cohort audit also reports the 147-row base-prediction and 150-row
+the four-cohort audit also reports the 147-row base-prediction and 150-row
 coverage summaries separately.
 
 ### 2.2 Stage 1: per-modality base learners
 - The package default is one Random Forest (300 trees) per modality with
   leave-one-out (LOO) predictions, trained only on subjects with that modality.
-- The reported five-cohort audit used cohort-specific base learners: LOO
+- The reported four-cohort audit used cohort-specific base learners: LOO
   random forest (300 trees) for AVAIL and HMP2, five-fold random forest (200
-  trees) for MetaCardis, five-fold L2 logistic regression for CNP, and
-  histogram gradient boosting for ADNI (manuscript Table S27).
+  trees) for MetaCardis, and five-fold L2 logistic regression for CNP (manuscript Table S27).
 - All preprocessing is fitted inside each training fold:
   - microbiome layers: log-center/CLR-style transform, then RF-importance
     top-100 features;
@@ -95,7 +81,7 @@ coverage summaries separately.
 - For each subject and modality the meta-feature vector stores the `K`
   predicted class probabilities and one availability flag:
   `[p_i1..p_iK, a_i1, ..., p_iM1..p_iMK, a_iM]`.
-- The current five-cohort benchmark compares the advisor, SimpleMean, Router, RWAF,
+- The current four-cohort benchmark compares the advisor, SimpleMean, Router, RWAF,
   availability flags with logistic regression, XGBoost, Random Forest, MLP
   and a ModDrop-style XGBoost.
 - The package also retains a broader 11-model suite for compatibility; it is
@@ -151,7 +137,7 @@ coverage summaries separately.
 - Secondary in the reported audit: macro Brier score and selected per-class AUC.
   The package toolkit can also produce calibration, conformal coverage and
   decision curves, but calibration curves and decision-curve analysis were not
-  performed in the five-cohort audit and are not used for clinical-utility claims.
+  performed in the four-cohort audit and are not used for clinical-utility claims.
 - Binary application contrasts: HC vs PDD and PDD vs rest.
 - Confidence intervals use subject bootstrap resampling; paired comparisons
   resample common subjects. Factorial ANOVAs are descriptive and are not

@@ -58,8 +58,8 @@ footer,.foot,.footer{color:#5d6f82!important}
 </style>
 </head><body><div class="wrap">
 <p><a href="{{ url_for('index') }}">← back to workspace</a></p>
-<h1>Five-cohort advisor benchmark</h1>
-<p class="lead">The central result is conditional regime selection, not a universal fusion rule. A deterministic advisor uses training-fold reliability dispersion D<sub>adv</sub> to choose between equal weighting (SimpleMean) and Reliability-Weighted Availability Fusion (RWAF). Four development cohorts plus ADNI external validation are shown below.</p>
+<h1>Four-cohort advisor benchmark</h1>
+<p class="lead">The central result is conditional regime selection, not a universal fusion rule. A deterministic advisor uses training-fold reliability dispersion D<sub>adv</sub> to choose between equal weighting (SimpleMean) and Reliability-Weighted Availability Fusion (RWAF). Four development cohorts are shown below; CNP is a post-threshold boundary test.</p>
 
 <div class="rule">
  <b>Advisor rule.</b> For each modality, <code>r<sub>m</sub> = max(AUC<sub>m</sub> − 0.5, 0)</code> is estimated inside the outer training fold. Reliability dispersion is <code>D<sub>adv</sub> = max r<sub>m</sub> − median r<sub>m</sub></code>. The fixed threshold is <code>τ = 0.10</code>: use RWAF when <code>D<sub>adv</sub> ≥ τ</code>, otherwise use SimpleMean. The decision uses no test labels and no language model.
@@ -74,9 +74,8 @@ footer,.foot,.footer{color:#5d6f82!important}
 <tr><td>MetaCardis (n=1087)</td><td class="num">0.261</td><td>RWAF</td><td class="num">0.9370</td><td class="num">0.9656</td><td class="pos">gain; advisor selects RWAF</td></tr>
 <tr><td>HMP2 (n=131)</td><td class="num">0.038</td><td>SimpleMean</td><td class="num">0.6592</td><td class="num">0.6519</td><td class="neg">RWAF not stable; advisor stays with SimpleMean</td></tr>
 <tr><td>UCLA CNP (n=272)</td><td class="num">0.044</td><td>SimpleMean</td><td class="num">0.6131</td><td class="num">0.6274</td><td class="tie">fixed-posterior exploratory; interval crosses zero</td></tr>
-<tr><td>ADNI external (n=2419)</td><td class="num">0.049</td><td>SimpleMean</td><td class="num">0.7106</td><td class="num">0.7110</td><td class="tie">tie; external low-dispersion branch</td></tr>
 </tbody></table></div>
-<p class="small">ADNI validates the low-dispersion branch only; the high-dispersion branch still lacks an external cohort. In a true nested refit sensitivity in CNP, SimpleMean was 0.6141 versus RWAF 0.6119 (manuscript Table S28). In AVAIL, the true nested refit gave SimpleMean 0.6810 versus RWAF 0.6887 (+0.0077, 95% interval -0.0017 to +0.0170; Table S32). Negative and tie results are retained.</p>
+<p class="small">No independent external cohort is included; CNP is a post-threshold boundary test only. In a true nested refit sensitivity in CNP, SimpleMean was 0.6141 versus RWAF 0.6119 (manuscript Table S28). In AVAIL, the true nested refit gave SimpleMean 0.6810 versus RWAF 0.6887 (+0.0077, 95% interval -0.0017 to +0.0170; Table S32). Negative and tie results are retained.</p>
 
 <h2>What was audited</h2>
 <div class="grid">
@@ -84,7 +83,7 @@ footer,.foot,.footer{color:#5d6f82!important}
  <div class="card"><b>Paired uncertainty</b><p>Subject-level cluster-bootstrap intervals carry all seeds within each resample; RWAF–router is a tie on AVAIL.</p></div>
  <div class="card"><b>Label permutation</b><p>1,000 permutations gave null means of 0.499–0.501 and p &lt; 0.001 in all four development cohorts.</p></div>
  <div class="card"><b>Component ablation</b><p>Reliability weighting, inner-CV tuning, availability renormalisation, uniform mixing and router were separated on the same folds.</p></div>
- <div class="card"><b>External ADNI check</b><p>ADNI was frozen before evaluation; the advisor stayed with SimpleMean and RWAF was a tie.</p></div>
+ <div class="card"><b>Boundary test</b><p>CNP is a post-threshold boundary test; it is not an external validation cohort.</p></div>
  <div class="card"><b>Artifact contract</b><p>Predictions, fusion summary, recommendation, report and checksums are exported for every run.</p></div>
 </div>
 

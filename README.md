@@ -26,7 +26,7 @@ Every subject with at least one modality contributes to the model &mdash; no com
 
 | | |
 |---|---|
-| Current package | **avail-omics 1.10.2** on PyPI |
+| Current package | **avail-omics 1.10.3** (release candidate) |
 | Python | >=3.9 |
 | Public demo | static preview + fixed de-identified CPU demo; no login/upload |
 | Docs | [datasets/methods](docs/DATASETS_AND_METHODS.md), [package interface](docs/PACKAGE_INTERFACE.md), [web app](docs/WEBAPP.md) |
@@ -40,7 +40,7 @@ A framework for multimodal clinical cohorts with **missing modalities**. The cen
 
 1. **Base learners** &mdash; one Random Forest per modality, leak-free leave-one-out (LOO)
 2. **Meta-features** &mdash; `[p_1..p_K, flag_1..flag_K]` per subject (probabilities + availability flags)
-3. **Advisor and fusion audit** &mdash; reliability dispersion chooses SimpleMean or RWAF;
+3. **Advisor and fusion audit** &mdash; reliability dispersion is reported as an audit indicator; `fusion-run --fold-internal` computes reliability and rule selection inside each outer training fold;
    SimpleMean, Router, RWAF, availability flags + logistic regression, XGBoost, Random Forest,
    MLP and ModDrop are compared on identical folds
 4. **Missingness benchmark** &mdash; complete-case, zero-fill, mean, median, KNN, MICE,
@@ -55,7 +55,7 @@ A framework for multimodal clinical cohorts with **missing modalities**. The cen
 - **Missingness is data, not noise** &mdash; availability flags enter the
   representation; sparse subjects are kept, never imputed away or dropped.
   Subjects with no modality at all are excluded by the public pipeline and
-  reported. In the reported five-cohort audit, AVAIL has 147 participants with
+  reported. In the reported four-cohort audit, AVAIL has 147 participants with
   base predictions and three coverage rows without a base prediction; both are
   reported separately.
 - **Fold-internal and explicitly bounded** &mdash; fold-internal preprocessing,
@@ -69,8 +69,7 @@ A framework for multimodal clinical cohorts with **missing modalities**. The cen
 - **Role-separated public evidence** &mdash; **MetaCardis** (n=1087;
   reproduction + coverage), **AVAIL cohort** (n=150; application check),
   **HMP2 / IBD** (n=131; development/threshold cohort with a negative five-seed result),
-  **UCLA CNP (OpenNeuro ds000030)** (n=272; boundary test), and **ADNI** (n=2419; external
-  structural validation with clinical, MRI, PET and CSF blocks).
+  **UCLA CNP (OpenNeuro ds000030)** (n=272; boundary test).
 - **Group-aware readouts** &mdash; every run reports HC / MCI / PDD breakdowns:
   coverage by group, per-class one-vs-rest AUC, and group profiles of the top
   differential features (with individual subjects shown).
@@ -80,7 +79,7 @@ A framework for multimodal clinical cohorts with **missing modalities**. The cen
   bundle can also act as a worker (`python run_me.py --serve`) so the web page
   dispatches jobs straight to your machine, no pip install needed.
 
-## Current evidence snapshot (five-cohort benchmark, 2026-12)
+## Current evidence snapshot (four-cohort benchmark, 2026-12)
 
 The central result is advisor selection, not a winning fusion rule. D is
 reliability dispersion; the advisor threshold is 0.10. See
@@ -92,16 +91,13 @@ reliability dispersion; the advisor threshold is 0.10. See
 | MetaCardis | 0.261 | RWAF | 0.9370 | 0.9656 | gain; advisor selects RWAF |
 | HMP2 | 0.038 | SimpleMean | 0.6592 | 0.6519 | RWAF not stable; advisor avoids it |
 | CNP | 0.044 | SimpleMean | 0.6131 | 0.6274 | fixed-posterior exploratory; interval crosses zero |
-| ADNI (external) | 0.049 | SimpleMean | 0.7106 | 0.7110 | tie; external low-dispersion branch |
 
 A 100-permutation pipeline-level check in AVAIL refitted the full nested pipeline and gave empirical p = 0.0099 for both SimpleMean and RWAF. The fixed-posterior advisor regret is 0.000 in AVAIL, MetaCardis and HMP2,
-0.0143 in CNP and 0.0004 in ADNI. The five-cohort mean is 0.0029 and the
-post-threshold mean is 0.0074. In a true nested refit sensitivity in CNP,
+0.0143 in CNP. The four-cohort mean is 0.0036; CNP is the only post-threshold cohort. In a true nested refit sensitivity in CNP,
 SimpleMean was 0.6141 versus RWAF 0.6119, which supports the advisor's
 SimpleMean selection there. In AVAIL, the true nested refit preserved the
 direction but reduced the gain: SimpleMean 0.6810 versus RWAF 0.6887
-(+0.0077, 95% fold interval -0.0017 to +0.0170). ADNI validates the low-dispersion branch only.
-The high-dispersion branch still lacks an external cohort.
+(+0.0077, 95% fold interval -0.0017 to +0.0170). No independent external cohort is available, and the high-dispersion branch still lacks external validation.
 
 The take-home message is **regime selection, coverage and honest reporting**,
 not a state-of-the-art 3-class leaderboard. The software and reproducible
@@ -111,8 +107,7 @@ evaluation protocol are the contribution.
 
 - CNP has only 14 participants with partial coverage; it is a boundary
   test, not a second strongly incomplete cohort.
-- ADNI validates the low-dispersion branch only; no external high-dispersion
-  cohort exists yet.
+- No independent external cohort is included; CNP is a post-threshold boundary test only.
 - The CNP gain is small and its fixed-posterior paired bootstrap interval crosses zero. A true nested refit sensitivity in CNP favored SimpleMean by 0.0022 (0.6141 versus 0.6119).
 - The AVAIL cohort is an application/regression check, not external validation.
 - The HMP2 direction was not stable across repeated splits; SimpleMean remains
@@ -128,9 +123,8 @@ The reference evaluation uses role-separated evidence rather than a leaderboard:
 | **AVAIL cohort** | 150 | end-to-end software use; no new biology |
 | **HMP2 / IBD** | 131 (CC 82) | development/threshold cohort; negative five-seed result |
 | **UCLA CNP (ds000030)** | 272 (CC 258) | boundary test; natural but modest missingness |
-| **ADNI (external)** | 2419 (CC 798) | external structural validation; clinical, MRI, PET, CSF |
 
-The **ds004856 coverage audit** is intentionally not a performance result.
+The software provides `fusion-run --fold-internal` for outer-fold-internal reliability and rule selection. The **ds004856 coverage audit** is intentionally not a performance result.
 Its processed OpenNeuro tables contain 295 amyloid-labeled subjects, but the
 complete-case intersection (MRI + tau + cognition) has **60 subjects and zero
 amyloid-positive subjects**; all 73 MRI-absent subjects are positive and the
