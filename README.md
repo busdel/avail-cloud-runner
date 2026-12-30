@@ -26,7 +26,7 @@ Every subject with at least one modality contributes to the model &mdash; no com
 
 | | |
 |---|---|
-| Current package | **avail-omics 1.10.3** in this repository; PyPI currently 1.10.2 until upload |
+| Current package | **avail-omics 1.10.3** on PyPI |
 | Python | >=3.9 |
 | Public demo | static preview + fixed de-identified CPU demo; no login/upload |
 | Docs | [datasets/methods](docs/DATASETS_AND_METHODS.md), [package interface](docs/PACKAGE_INTERFACE.md), [web app](docs/WEBAPP.md) |
@@ -155,11 +155,11 @@ Docker/Colab or a user-owned worker. Screenshots and the privacy model are in
 
 ## Install the Python package
 
-**PyPI: [avail-omics](https://pypi.org/project/avail-omics/)** (latest: **v1.10.2**, MIT, Python **>=3.9**) &mdash; `pip install avail-omics`
+**PyPI: [avail-omics](https://pypi.org/project/avail-omics/)** (latest: **v1.10.3**, MIT, Python **>=3.9**) &mdash; `pip install avail-omics`
 
 **Colab:** [open the AVAIL-omics notebook](https://colab.research.google.com/github/busdel/avail-cloud-runner/blob/main/examples/AVAIL_Colab.ipynb) to run the CNP excerpt and the fusion advisor without a local install.
 
-**Release status:** PyPI currently serves **1.10.2**; this repository contains the **1.10.3** update (fold-internal fusion path and inner-CV fix). Earlier `1.0.x`–`1.9.2` releases are yanked; `1.9.3`, `1.9.4` and `1.9.5` remain available as prior stable releases.
+**Release status:** use **1.10.3** (fold-internal fusion path and inner-CV fix). Earlier `1.0.x`–`1.9.2` releases are yanked; `1.9.3`, `1.9.4` and `1.9.5` remain available as prior stable releases.
 
 
 ```bash
@@ -198,7 +198,7 @@ and the AI advisor report (with PubMed literature).
 
 Prebuilt OCI archives are currently published with the
 [v1.9.5 release](https://github.com/busdel/avail-cloud-runner/releases/tag/v1.9.5).
-PyPI currently serves 1.10.2; the repository contains 1.10.3. OCI archives will be rebuilt for the next image release.
+The PyPI package is 1.10.3; OCI archives will be rebuilt for the next image release.
 
 - **Core**: `avail-omics-1.9.5.oci.tar`
 - **Deep**: `avail-omics-deep-1.9.5.oci.tar` (split into three release parts)
