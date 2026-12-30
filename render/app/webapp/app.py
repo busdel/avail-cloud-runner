@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""AVAIL-AI web uploader.
+"""AVAIL Research Platform web uploader.
 
 People upload a ZIP with either the generic layout or the full study layout; the server
 automatically runs the full pipeline (base learners -> meta-learner
@@ -1967,7 +1967,7 @@ def api_ask():
         from avail_ai.llm import MultiLLMClient, build_clients
         llm = MultiLLMClient(build_clients())
         ans = llm.complete(
-            "You are an AI assistant explaining AVAIL-AI multimodal analysis "
+            "You are an AI assistant explaining AVAIL Research Platform multimodal analysis "
             "results. Answer concisely using only the provided context. Cite "
             "the sources (table names / PMIDs) that support each claim. If the "
             "context is insufficient for a claim, say so explicitly. Write plain "
@@ -2256,7 +2256,7 @@ def create_app():
 def main():
     create_app()
     port = int(os.environ.get("AVAIL_WEB_PORT", "8080"))
-    print(f"AVAIL-AI uploader on :{port} (root={BASE})", flush=True)
+    print(f"AVAIL Research Platform uploader on :{port} (root={BASE})", flush=True)
     app.run(host="0.0.0.0", port=port, threaded=True)
 
 

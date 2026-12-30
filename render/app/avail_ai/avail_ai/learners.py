@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL-AI learners: leak-free base learners + availability-aware meta-learners."""
+"""AVAIL Research Platform learners: leak-free base learners + availability-aware meta-learners."""
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier

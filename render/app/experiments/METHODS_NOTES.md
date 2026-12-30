@@ -1,4 +1,4 @@
-# AVAIL-AI — Methods & Robustness Notes (for the manuscript)
+# AVAIL Research Platform — Methods & Robustness Notes (for the manuscript)
 
 ## Prespecified primary analysis
 

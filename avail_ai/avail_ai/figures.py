@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-avail_figures — publication-quality multi-panel figure generator for AVAIL-AI.
+avail_figures — publication-quality multi-panel figure generator for AVAIL Research Platform.
 
 Bennett style (Brain Communications / high-impact journal aesthetic):
   - white background, Arial, no top/right spines, sns.despine()

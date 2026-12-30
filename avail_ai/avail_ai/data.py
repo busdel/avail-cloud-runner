@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL-AI data loading: labels, confounders, modalities (with feature names)."""
+"""AVAIL Research Platform data loading: labels, confounders, modalities (with feature names)."""
 import numpy as np
 import pandas as pd
 from pathlib import Path

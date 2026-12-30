@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software in academic work, please cite it as below."
-title: "AVAIL-AI reliability-dispersion advisor for availability-aware fusion in incomplete clinical cohorts"
+title: "AVAIL Research Platform for availability aware multimodal analytics in incomplete clinical cohorts"
 abstract: >-
-  AVAIL-AI is an availability-aware machine-learning framework for multimodal
+  AVAIL Research Platform is an availability-aware machine-learning framework for multimodal
   clinical cohorts with missing modalities. Its central decision is a
   reliability-dispersion advisor that chooses between equal weighting and
   reliability-weighted fusion; RWAF is a shrinkage family, not a universal

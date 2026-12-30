@@ -1,5 +1,5 @@
 #!/bin/bash
-# AVAIL-AI web interface entrypoint (Hugging Face Space / any Docker host).
+# AVAIL Research Platform web interface entrypoint (Hugging Face Space / any Docker host).
 set -eu
 
 if [ -z "${AVAIL_WEB_PASSWORD:-}" ]; then

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL-AI Advisor: LLM-driven model selection, hyperparameter guidance, and
+"""AVAIL Research Platform Advisor: LLM-driven model selection, hyperparameter guidance, and
 English interpretation of results.
 
 The advisor never runs the models itself; it reasons over the metrics you feed

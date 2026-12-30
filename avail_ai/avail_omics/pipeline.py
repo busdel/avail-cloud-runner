@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""AVAIL-AI pipeline orchestrator: full classification + reporting flow."""
+"""AVAIL Research Platform pipeline orchestrator: full classification + reporting flow."""
 import sys
 if sys.version_info < (3, 6):
-    raise RuntimeError('AVAIL-AI requires Python 3.6 or newer. Run with `python3`.')
+    raise RuntimeError('AVAIL Research Platform requires Python 3.6 or newer. Run with `python3`.')
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -18,7 +18,7 @@ def run_pipeline(data_root, out_dir, classes=('HC', 'MCI', 'PDD'),
                  residualize=False, min_prevalence=5, n_estimators=300,
                  meta_models=('SimpleMean', 'WSimpleMean', 'ElasticNetLR'),
                  cache_version='v3_kegg', use_cache=True, random_state=42):
-    """Run the core AVAIL-AI pipeline and return a results summary dict.
+    """Run the core AVAIL Research Platform pipeline and return a results summary dict.
 
     Parameters
     ----------

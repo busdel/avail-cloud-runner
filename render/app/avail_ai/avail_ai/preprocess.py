@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AVAIL-AI preprocessing: transforms, feature selectors, confounder handling."""
+"""AVAIL Research Platform preprocessing: transforms, feature selectors, confounder handling."""
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.preprocessing import StandardScaler, MinMaxScaler
 from sklearn.ensemble import RandomForestClassifier
