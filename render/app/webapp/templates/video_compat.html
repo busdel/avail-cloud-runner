@@ -47,17 +47,17 @@ footer,.foot,.footer{color:#5d6f82!important}
 <div class="top"><img src="/static/logo.png" alt="Dr. AVAIL"><b>Dr. AVAIL tour - compatibility playback</b>
 <div style="flex:1"></div><a href="/">&larr; back to the app</a> · <a href="/video">video page</a></div>
 <div class="card">
-<img id="tour" src="/static/avail_video_v5.png" alt="Dr. AVAIL interface tour (image-based playback)">
+<img id="tour" src="/static/avail_video_v6.png" alt="Dr. AVAIL interface tour (image-based playback)">
 <p>Image-based playback (no video decoding) - this renders even when a GPU driver
 shows a black video layer. It shows the current static tour poster.</p>
 <button class="btn" id="restart">Restart poster</button>
-<a class="btn" href="/static/avail_video_v5.png" download>Download poster (PNG)</a>
+<a class="btn" href="/static/avail_video_v6.png" download>Download poster (PNG)</a>
 </div>
 </div>
 <script>
 const img=document.getElementById('tour');
 document.getElementById('restart').addEventListener('click',()=>{
-  img.src='/static/avail_video_v5.png?t='+Date.now();
+  img.src='/static/avail_video_v6.png?t='+Date.now();
 });
 </script>
 </body></html>
